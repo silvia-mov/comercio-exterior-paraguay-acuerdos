@@ -5,6 +5,7 @@ Excel, con la diferencia frente al **Arancel Externo Común (AEC)** del MERCOSUR
 
 **Fuente principal:** "Arancel Nacional Vigente (ANV) actualizado a octubre 2025", Dirección General
 de Política Comercial e Integración, Ministerio de Economía y Finanzas (NCM 2022, 455 páginas).
+Obtenido como información pública a través del portal de Acceso a la Información Pública del Paraguay (Ley N.º 5282/2014), en las respuestas a las solicitudes [N.º 102257](https://informacionpublica.paraguay.gov.py/#!/ciudadano/solicitud/102257), [N.º 49476](https://informacionpublica.paraguay.gov.py/#!/ciudadano/solicitud/49476) y [N.º 43316](https://informacionpublica.paraguay.gov.py/#!/ciudadano/solicitud/43316).
 El propio documento aclara que es un documento de trabajo y no tiene fuerza legal. Este
 repositorio no está asociado al Ministerio ni cuenta con su participación o apoyo.
 
