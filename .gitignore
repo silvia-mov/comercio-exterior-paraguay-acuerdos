@@ -21,3 +21,8 @@ __pycache__/
 datos_comtrade/*
 !datos_comtrade/espejo/
 !datos_comtrade/LEEME.md
+.DS_Store
+Thumbs.db
+desktop.ini
+.ipynb_checkpoints/
+~$*
