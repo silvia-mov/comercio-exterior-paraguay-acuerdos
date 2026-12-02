@@ -198,7 +198,29 @@ def turismo_y_celulares():
             "UN Comtrade: importaciones de Paraguay, partida 8517.13, 2023.")
 
 
+def cuatro_series():
+    d = pd.read_csv(DATOS / "utilizacion_por_anio.csv", encoding="utf-8-sig")
+    nota, et = parcial(dict(zip(d["AÑO"], d["MESES"])))
+    w = pd.DataFrame({"Año": d["AÑO"].map(et),
+                      "BCP, exportaciones registradas": (d["BCP_SIN_ELECTRICIDAD_USD"] / 1e6).round(1),
+                      "DNIT, despachos": (d["DNIT_EXPORTADO_USD"] / 1e6).round(1),
+                      "Espejo, lo que declaran los socios": (d["ESPEJO_SIN_ELECTRICIDAD_USD_CIF"] / 1e6).round(1),
+                      "VUE, certificados de origen": (d["VUE_CERTIFICADOS_USD"] / 1e6).round(1)})
+    return grafico("cuatro_series", "d3-lines", "Cuatro fuentes, casi la misma cifra de exportaciones", w,
+                   {"intro": "Exportaciones de Paraguay sin electricidad, millones de USD.",
+                    "source-name": "DNIT; VUE (Ministerio de Industria y Comercio); BCP; UN Comtrade (cálculo propio)", "number-format": "0,0", "number-append": ""},
+                   {"custom-colors": {"BCP, exportaciones registradas": "#1d1a1c", "DNIT, despachos": VERDE,
+                                      "Espejo, lo que declaran los socios": "#a8722f", "VUE, certificados de origen": VIOLETA},
+                    "lines": {"Espejo, lo que declaran los socios": {"dash": "style2", "symbols": {"enabled": True, "on": "every", "style": "fill"}},
+                              "DNIT, despachos": {"symbols": {"enabled": True, "on": "every", "style": "fill"}},
+                              "VUE, certificados de origen": {"symbols": {"enabled": True, "on": "every", "style": "fill"}}},
+                    "labeling": "off", "show-color-key": True, "y-grid-format": "0,0", "tooltip-number-format": "0,0",
+                    "interpolation": "linear", "x-grid": "off", "plotHeightMode": "fixed", "plotHeightFixed": 300},
+                   (nota + " " if nota else "") + "DNIT, VUE y BCP en FOB; el espejo en CIF. El espejo de 2026 todavía no existe.")
+
+
 if __name__ == "__main__":
+    cuatro_series()
     destino_aduana_bcp()
     importaciones_ventaja()
     evolucion_acuerdos()
