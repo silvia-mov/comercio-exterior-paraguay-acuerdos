@@ -17,8 +17,8 @@ from openpyxl.styles import Alignment, Font, PatternFill
 
 RAIZ = Path(__file__).resolve().parent.parent
 CARPETA = RAIZ / "regimenes_tributos"
-CELESTE = PatternFill("solid", fgColor="F1E3C4")
-VERDE = PatternFill("solid", fgColor="B7D0CC")
+CELESTE = PatternFill("solid", fgColor="F2DDE1")
+VERDE = PatternFill("solid", fgColor="DCE6E7")
 
 
 def control(anio=2025):
