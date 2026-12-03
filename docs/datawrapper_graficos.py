@@ -20,7 +20,7 @@ API = "https://api.datawrapper.de/v3"
 H = {"Authorization": "Bearer " + os.environ.get("DATAWRAPPER_TOKEN", "proxy-injected")}
 FUENTE = {"source-name": "DNIT, despachos aduaneros (cálculo propio)",
           "source-url": "https://silvia-mov.github.io/comercio-exterior-paraguay-acuerdos/", "byline": ""}
-VERDE, VERDE2, MENTA, VIOLETA, LILA, GRIS = "#5e8f88", "#3f6b65", "#8db2ac", "#774d78", "#af8eb1", "#9a9097"
+VERDE, VERDE2, MENTA, VIOLETA, LILA, GRIS = "#3c6e71", "#284b63", "#8fb8ba", "#a4546b", "#d8a7b1", "#8c8486"
 PUBLICAR = {"blocks": {"logo": {"enabled": False}, "embed": False, "download-pdf": False, "download-svg": False,
                        "get-the-data": True, "download-image": True}, "autoDarkMode": True}
 MES = ["", "enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre"]
@@ -150,7 +150,7 @@ def diversificacion_y_toneladas():
             f"(en {int(tc.iloc[0]['AÑO'])}, el {coma(pc(tc.iloc[0]))}%)", w,
             {"intro": "Exportaciones de Paraguay en miles de toneladas (peso neto), con y sin acuerdo. Separa la cantidad del precio: "
                       "un año con soja cara sube los dólares, no las toneladas.", "number-format": "0,0"},
-            {"custom-colors": {"Con acuerdo": VERDE, "Sin acuerdo": "#c9b3ca"}, "stack-percentages": False, "grid-lines": "show",
+            {"custom-colors": {"Con acuerdo": VERDE, "Sin acuerdo": "#e3c3ca"}, "stack-percentages": False, "grid-lines": "show",
              "y-grid-format": "0,0", "value-label-format": "0,0", "show-color-key": True, "tooltip-number-format": "0,0"},
             nota, datos={"transpose": True})
 
@@ -180,7 +180,7 @@ def productos():
                 {"intro": f"Los 12 productos con más {'exportaciones' if op == 'EXPORTACION' else 'importaciones'} que usaron un acuerdo "
                           f"comercial, millones de USD {valor}, {anio}. Entre paréntesis, la parte de todo lo comerciado del producto que "
                           "usó un acuerdo. 4 dígitos de la NCM.", "number-format": "0,0"},
-                {"custom-colors": {"Usó el acuerdo": VERDE, "Sin acuerdo": "#c9b3ca"}, "show-color-key": True,
+                {"custom-colors": {"Usó el acuerdo": VERDE, "Sin acuerdo": "#e3c3ca"}, "show-color-key": True,
                  "value-label-format": "0,0", "tooltip-number-format": "0,0.[0]", "sort-bars": False, "thick": True},
                 "Despachos definitivos de la DNIT.")
 
@@ -209,8 +209,8 @@ def cuatro_series():
     return grafico("cuatro_series", "d3-lines", "Cuatro fuentes, casi la misma cifra de exportaciones", w,
                    {"intro": "Exportaciones de Paraguay sin electricidad, millones de USD.",
                     "source-name": "DNIT; VUE (Ministerio de Industria y Comercio); BCP; UN Comtrade (cálculo propio)", "number-format": "0,0", "number-append": ""},
-                   {"custom-colors": {"BCP, exportaciones registradas": "#1d1a1c", "DNIT, despachos": VERDE,
-                                      "Espejo, lo que declaran los socios": "#a8722f", "VUE, certificados de origen": VIOLETA},
+                   {"custom-colors": {"BCP, exportaciones registradas": "#3a3536", "DNIT, despachos": VERDE,
+                                      "Espejo, lo que declaran los socios": "#8c8486", "VUE, certificados de origen": VIOLETA},
                     "lines": {"Espejo, lo que declaran los socios": {"dash": "style2", "symbols": {"enabled": True, "on": "every", "style": "fill"}},
                               "DNIT, despachos": {"symbols": {"enabled": True, "on": "every", "style": "fill"}},
                               "VUE, certificados de origen": {"symbols": {"enabled": True, "on": "every", "style": "fill"}}},

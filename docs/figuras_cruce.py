@@ -14,7 +14,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-import tipografia  # noqa: E402,F401  (Fraunces + Source Sans 3)
+import tipografia  # noqa: E402,F401  (Public Sans)
 
 plt.rcParams["axes.facecolor"] = "none"  # el panel toma el fondo de la figura
 import matplotlib.ticker
@@ -25,12 +25,12 @@ IMG = RAIZ / "docs" / "img"
 IMG.mkdir(parents=True, exist_ok=True)
 
 # Fondo propio (no transparente): GitHub elige la versión clara u oscura según la computadora.
-FONDO = {"light": "#ffffff", "dark": "#0d1117"}
+FONDO = {"light": "#ffffff", "dark": "#282425"}
 TEMAS = {
-    "light": dict(texto="#1d1a1c", texto2="#5c5459", grilla="#ece6dc", eje="#c9c0b3",
-                  verde="#5e8f88", verde2="#3f6b65", rosa="#774d78", rosa_claro="#c7b0c8", menta="#8db2ac"),
-    "dark": dict(texto="#f5eef1", texto2="#bfb3b8", grilla="#2a2427", eje="#4a4044",
-                 verde="#5e8f88", verde2="#8db2ac", rosa="#af8eb1", rosa_claro="#6a546d", menta="#b7d0cc"),
+    "light": dict(texto="#3a3536", texto2="#615a5b", grilla="#efe7e8", eje="#c9bfc1",
+                  verde="#3c6e71", verde2="#284b63", rosa="#d8a7b1", rosa_claro="#f2dde1", menta="#8c8486"),
+    "dark": dict(texto="#f6f1f1", texto2="#bdb4b5", grilla="#2d2829", eje="#4a4445",
+                 verde="#5e9497", verde2="#9bb4c9", rosa="#e0a3b0", rosa_claro="#5a3f45", menta="#8c8486"),
 }
 
 

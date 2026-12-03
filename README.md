@@ -8,8 +8,8 @@ Por país, por producto y por acuerdo, con una [página web](https://silvia-mov.
 
 ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
 ![R](https://img.shields.io/badge/R-4.x-276DC3?logo=r&logoColor=white)
-![Datos](https://img.shields.io/badge/datos-DNIT%20·%20VUE%20·%20BCP%20·%20Comtrade-0b6e4f)
-![Licencia](https://img.shields.io/badge/licencia-MIT-green)
+![Datos](https://img.shields.io/badge/datos-DNIT%20·%20VUE%20·%20BCP%20·%20Comtrade-3c6e71)
+![Licencia](https://img.shields.io/badge/licencia-MIT-284b63)
 [![DOI](https://zenodo.org/badge/github/1454191248.svg)](https://doi.org/10.5281/zenodo.24783017)
 
 [Página web](https://silvia-mov.github.io/comercio-exterior-paraguay-acuerdos/) · [Utilización 2011–2026](#utilización-de-los-acuerdos-20112026) · [Para qué sirve](#para-qué-sirve) · [Inicio rápido](#inicio-rápido) · [Datos](#tres-formas-de-conseguir-los-datos) · [Glosario](docs/GLOSARIO.md)

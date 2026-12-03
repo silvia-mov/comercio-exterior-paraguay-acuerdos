@@ -15,7 +15,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-import tipografia  # noqa: E402,F401  (Fraunces + Source Sans 3)
+import tipografia  # noqa: E402,F401  (Public Sans)
 
 plt.rcParams["axes.facecolor"] = "none"
 import matplotlib.ticker
@@ -23,12 +23,12 @@ import pandas as pd
 
 RAIZ = Path(__file__).resolve().parent.parent
 IMG = RAIZ / "docs" / "img"
-FONDO = {"light": "#ffffff", "dark": "#0d1117"}
+FONDO = {"light": "#ffffff", "dark": "#282425"}
 TEMAS = {
-    "light": dict(texto="#1d1a1c", texto2="#5c5459", grilla="#ece6dc", eje="#c9c0b3",
-                  con="#5e8f88", socios="#c7b0c8", rosa="#774d78"),
-    "dark": dict(texto="#f5eef1", texto2="#bfb3b8", grilla="#2a2427", eje="#4a4044",
-                 con="#5e8f88", socios="#6a546d", rosa="#af8eb1"),
+    "light": dict(texto="#3a3536", texto2="#615a5b", grilla="#efe7e8", eje="#c9bfc1",
+                  con="#3c6e71", socios="#d8a7b1", rosa="#284b63"),
+    "dark": dict(texto="#f6f1f1", texto2="#bdb4b5", grilla="#2d2829", eje="#4a4445",
+                 con="#5e9497", socios="#7a5f66", rosa="#9bb4c9"),
 }
 # Nombres cortos y en lenguaje común de las partidas más frecuentes (config/nombres_cortos_ncm.csv)
 CORTOS = pd.read_csv(RAIZ / "config" / "nombres_cortos_ncm.csv", dtype=str).set_index("partida")["nombre_corto"].to_dict()
