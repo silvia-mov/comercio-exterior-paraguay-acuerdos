@@ -10,6 +10,7 @@ Por país, por producto y por acuerdo, con una [página web](https://silvia-mov.
 ![R](https://img.shields.io/badge/R-4.x-276DC3?logo=r&logoColor=white)
 ![Datos](https://img.shields.io/badge/datos-DNIT%20·%20VUE%20·%20BCP%20·%20Comtrade-0b6e4f)
 ![Licencia](https://img.shields.io/badge/licencia-MIT-green)
+[![DOI](https://zenodo.org/badge/github/1454191248.svg)](https://doi.org/10.5281/zenodo.24783017)
 
 [Página web](https://silvia-mov.github.io/comercio-exterior-paraguay-acuerdos/) · [Utilización 2011–2026](#utilización-de-los-acuerdos-20112026) · [Para qué sirve](#para-qué-sirve) · [Inicio rápido](#inicio-rápido) · [Datos](#tres-formas-de-conseguir-los-datos) · [Glosario](docs/GLOSARIO.md)
 
@@ -416,3 +417,9 @@ exportaciones por USD 8.877 millones (FOB) e importaciones por USD 12.842 millon
 ## Licencia
 
 Código bajo licencia [MIT](LICENSE): cualquiera puede usarlo, copiarlo y modificarlo citando la fuente.
+
+## Cómo citar
+
+> Ortiz Valenzano, S. M. (2026). *Comercio exterior de Paraguay por acuerdo comercial: datos de la DNIT, la VUE, el BCP y UN Comtrade, 2011–2026* [Software]. Zenodo. https://doi.org/10.5281/zenodo.24783017
+
+El DOI lleva siempre a la última versión archivada en Zenodo.
