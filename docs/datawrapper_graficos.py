@@ -275,7 +275,32 @@ def turismo_compras():
                    (nota + " " if nota else "") + "BCP: Anexo Estadístico, Cuadro 52a.")
 
 
+def con_y_sin_acuerdo():
+    """Gráfico principal: exportaciones con y sin acuerdo por año (antes era un SVG propio de la página)."""
+    d = pd.read_csv(DATOS / "utilizacion_por_anio.csv", encoding="utf-8-sig")
+    nota, et = parcial(dict(zip(d["AÑO"], d["MESES"])))
+    w = pd.DataFrame({"Año": d["AÑO"].map(et),
+                      "Con acuerdo": (d["DNIT_CON_ACUERDO_USD"] / 1e6).round(0).astype(int),
+                      "Sin acuerdo": (d["DNIT_SIN_ACUERDO_USD"] / 1e6).round(0).astype(int)})
+    p = d["TASA_UTILIZACION_PCT"]
+    completos = d[d["MESES"] == 12]
+    imax = completos["TASA_UTILIZACION_PCT"].idxmax()
+    return grafico("con_y_sin_acuerdo", "stacked-column-chart",
+                   f"Lo exportado con acuerdo pasó del {coma(p.iloc[0], 1)}% en {d['AÑO'].iloc[0]} "
+                   f"al {coma(p.iloc[-1], 1)}% en {d['AÑO'].iloc[-1]}", w,
+                   {"intro": "Exportaciones de Paraguay en millones de USD FOB, con y sin acuerdo comercial. "
+                             "Pasá el cursor (o tocá) una barra para ver los valores.", "number-format": "0,0"},
+                   {"custom-colors": {"Con acuerdo": VERDE, "Sin acuerdo": "#e3c3ca"}, "stack-percentages": False,
+                    "grid-lines": "show", "y-grid-format": "0,0", "value-label-format": "0,0", "show-color-key": True,
+                    "tooltip-number-format": "0,0"},
+                   (nota + " " if nota else "") + f"% exportado con acuerdo: máximo {coma(d.loc[imax, 'TASA_UTILIZACION_PCT'], 1)}% "
+                   f"en {d.loc[imax, 'AÑO']}. " + "; ".join(f"{a}{'*' if m < 12 else ''}: {coma(x, 1)}%"
+                                                          for a, m, x in zip(d["AÑO"], d["MESES"], p)) + ".",
+                   datos={"transpose": True})
+
+
 if __name__ == "__main__":
+    con_y_sin_acuerdo()
     cuatro_series()
     destino_aduana_bcp()
     importaciones_ventaja()
