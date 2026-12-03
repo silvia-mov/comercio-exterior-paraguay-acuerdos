@@ -1,0 +1,29 @@
+{
+  "title": "Comercio exterior de Paraguay por acuerdo comercial: datos de la DNIT, la VUE, el BCP y UN Comtrade, 2011–2026",
+  "upload_type": "software",
+  "description": "<p>Código abierto en Python y R y datos procesados para medir cuánto exporta e importa Paraguay usando efectivamente cada acuerdo comercial, con los datos abiertos de aduanas de la DNIT, los certificados de origen de la VUE (MIC), las estadísticas del BCP y los datos espejo de UN Comtrade, 2011–2026, por país, producto y acuerdo. Incluye la página con buscadores publicada en https://silvia-mov.github.io/comercio-exterior-paraguay-acuerdos/.</p><p>Fuentes: DNIT, VUE (MIC), BCP y UN Comtrade.</p>",
+  "creators": [
+    {
+      "name": "Ortiz Valenzano, Silvia Mercedes",
+      "orcid": "0009-0003-2557-7826"
+    }
+  ],
+  "license": "mit",
+  "language": "spa",
+  "keywords": [
+    "comercio exterior",
+    "acuerdos comerciales",
+    "utilización de preferencias",
+    "datos de aduana",
+    "datos abiertos",
+    "Paraguay",
+    "MERCOSUR"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://silvia-mov.github.io/comercio-exterior-paraguay-acuerdos/",
+      "relation": "isDocumentedBy",
+      "resource_type": "other"
+    }
+  ]
+}
