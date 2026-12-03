@@ -219,6 +219,62 @@ def cuatro_series():
                    (nota + " " if nota else "") + "DNIT, VUE y BCP en FOB; el espejo en CIF. El espejo de 2026 todavía no existe.")
 
 
+NOMBRES_CORTOS = {"MERCOSUR intrazona (ACE 18)": "MERCOSUR (ACE 18)", "ALADI Bilateral Argentina (AAP.CE 13)": "Argentina (AAP.CE 13)",
+                  "ALADI Bilateral Brasil (AAP.CE 74)": "Brasil (AAP.CE 74)", "ALADI Bilateral México (AAP.R 38)": "México (AAP.R 38)",
+                  "ALADI Preferencia Arancelaria Regional (PAR 4)": "ALADI PAR 4"}
+
+
+def acuerdos_ultimo_anio(anio=2025):
+    """El gráfico por acuerdo del año que se muestra al abrir la página (los demás años siguen como imágenes)."""
+    d = pd.read_csv(DATOS / "comercio_por_acuerdo.csv", encoding="utf-8-sig")
+    d = d[d["AÑO"] == anio].copy()
+    d["con"] = d["TIPO_ACUERDO"].isin(["PREFERENCIAL", "MERCOSUR_INTRAZONA"])
+    pct = {op: 100 * d.loc[(d["OPERACION"] == op) & d["con"], "VALOR_USD"].sum() / d.loc[d["OPERACION"] == op, "VALOR_USD"].sum()
+           for op in ("EXPORTACION", "IMPORTACION")}
+    d["Acuerdo"] = d["ACUERDO_CONSOLIDADO"].replace(NOMBRES_CORTOS)
+    w = d.pivot_table(index=["Acuerdo", "con"], columns="OPERACION", values="VALOR_USD", aggfunc="sum").reset_index()
+    w = w.rename(columns={"EXPORTACION": "Exportado (FOB)", "IMPORTACION": "Importado (CIF)"})
+    for c in ("Exportado (FOB)", "Importado (CIF)"):
+        w[c] = (w[c] / 1e6).round(1)
+    w = w[(w["Exportado (FOB)"].fillna(0) >= 1) | (w["Importado (CIF)"].fillna(0) >= 1)]
+    w["Tipo"] = w["con"].map({True: "Con acuerdo", False: "Sin acuerdo"})
+    w = w.sort_values(["con", "Exportado (FOB)"], ascending=[False, False])[["Acuerdo", "Tipo", "Exportado (FOB)", "Importado (CIF)"]]
+    col = {"showAsBar": True, "format": "0,0.0", "alignment": "right"}
+    return grafico("acuerdos_ultimo_anio", "tables",
+                   f"En {anio}, el {pct['EXPORTACION']:.0f}% de lo exportado y el {pct['IMPORTACION']:.0f}% de lo importado usaron un acuerdo comercial",
+                   w, {"intro": f"Comercio de Paraguay según el acuerdo usado en el despacho, {anio}. Millones de USD. Se puede ordenar "
+                                "cada columna y buscar un acuerdo. Solo acuerdos con al menos USD 1 millón en alguna de las dos columnas.",
+                       "number-format": "0,0.[0]"},
+                   {"columns": {"Exportado (FOB)": {**col, "barColor": VERDE}, "Importado (CIF)": {**col, "barColor": VERDE2},
+                                "Tipo": {"alignment": "left"}},
+                    "sortTable": True, "searchable": True, "pagination": {"enabled": False}, "perPage": 40,
+                    "striped": True, "showHeader": True, "compactMode": True},
+                   "Las barras son proporcionales al valor: el MERCOSUR es tan grande que los acuerdos chicos casi no se ven; "
+                   "por eso también se muestra la cifra.")
+
+
+def turismo_compras():
+    t = pd.read_csv(DATOS / "turismo_compras_por_anio.csv", encoding="utf-8-sig")
+    b = pd.read_csv(DATOS / "turismo_bcp_por_anio.csv", encoding="utf-8-sig").set_index("AÑO")
+    nota, et = parcial(dict(zip(t["AÑO"], t["MESES"])))
+    w = pd.DataFrame({"Año": t["AÑO"].map(et),
+                      "Lista actual (Decreto 2063/2024)": t["PCT_TURISMO_COMPRAS"].round(1),
+                      "Total con IVA reducido": (t["PCT_TURISMO_COMPRAS"] + t["PCT_IVA_REDUCIDO_OTRO"]).round(1),
+                      "BCP, Régimen de Turismo": t["AÑO"].map(b["PCT_REGIMEN_TURISMO"]).round(1)})
+    u = t.iloc[-1]
+    return grafico("turismo_compras", "d3-lines",
+                   f"Cerca de una quinta parte de lo importado entra con IVA reducido ({coma(u['PCT_TURISMO_COMPRAS'] + u['PCT_IVA_REDUCIDO_OTRO'], 1)}% en {et[u['AÑO']]})",
+                   w, {"intro": "Porcentaje del valor importado (CIF). La línea de la lista actual usa los códigos del Decreto 2063/2024; antes "
+                                "de 2022 los mismos productos tenían otros códigos y por eso esa línea baja, pero el total no. La línea "
+                                "punteada es el dato oficial del BCP.", "number-format": "0.0", "number-append": "%"},
+                   {"custom-colors": {"Lista actual (Decreto 2063/2024)": LILA, "Total con IVA reducido": VERDE, "BCP, Régimen de Turismo": "#3a3536"},
+                    "lines": {"BCP, Régimen de Turismo": {"dash": "style2"},
+                              "Total con IVA reducido": {"symbols": {"enabled": True, "on": "every", "style": "fill"}}},
+                    "labeling": "right", "label-colors": True, "label-margin": 170, "y-grid-format": "0", "tooltip-number-format": "0.0",
+                    "custom-range-y": [0, 30], "interpolation": "linear", "x-grid": "off", "plotHeightMode": "fixed", "plotHeightFixed": 300},
+                   (nota + " " if nota else "") + "BCP: Anexo Estadístico, Cuadro 52a.")
+
+
 if __name__ == "__main__":
     cuatro_series()
     destino_aduana_bcp()
@@ -227,3 +283,5 @@ if __name__ == "__main__":
     diversificacion_y_toneladas()
     productos()
     turismo_y_celulares()
+    acuerdos_ultimo_anio()
+    turismo_compras()
