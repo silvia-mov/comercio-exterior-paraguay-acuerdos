@@ -313,7 +313,7 @@ small { font-size: max(12px, .75em); }
         <source media="(prefers-color-scheme: dark)" srcset="img/importaciones_ventaja_dark.png">
         <img src="img/importaciones_ventaja_light.png" alt="Gráfico de líneas, 2011 a 2025: porcentaje de lo importado que usó un acuerdo y porcentaje que lo usó con ventaja arancelaria potencial; la diferencia es de unos 6 puntos por año" loading="lazy">
       </picture>
-      <p class="note">% de lo importado (CIF), años completos. La franja lila es lo que declaró un acuerdo para productos que ya entraban sin pagar arancel (Arancel Externo Común 0%, o el mismo producto importado sin acuerdo ese año casi no pagó arancel). Datos: <a href="datos/importaciones_acuerdo_ventaja.csv" download>CSV</a> · <a href="datos/importaciones_acuerdo_ventaja.xlsx" download>Excel</a>. Fuente: elaboración propia con datos abiertos de la DNIT y las versiones de la NCM (SAREM).</p>
+      <p class="note">% de lo importado (CIF), años completos. La franja rosa es lo que declaró un acuerdo para productos que ya entraban sin pagar arancel (Arancel Externo Común 0%, o el mismo producto importado sin acuerdo ese año casi no pagó arancel). Datos: <a href="datos/importaciones_acuerdo_ventaja.csv" download>CSV</a> · <a href="datos/importaciones_acuerdo_ventaja.xlsx" download>Excel</a>. Fuente: elaboración propia con datos abiertos de la DNIT y las versiones de la NCM (SAREM).</p>
     </div>
     <h3>Cuánto se ahorra con los acuerdos (estimación)</h3>
     <div class="kpis sin-anillo">
@@ -587,7 +587,7 @@ sel.addEventListener("change", () => {
 // Tabla
 const v1 = x => x === null ? "–" : fmt(x, 1);
 const UT = D.map(r => 100*r[1]/(r[1]+r[2])), uMin = Math.min(...UT), uMax = Math.max(...UT);
-const PAL = [[119,77,120],[175,142,177],[230,218,231],[183,208,204],[141,178,172],[94,143,136]];   // más bajo violeta, más alto verde agua
+const PAL = [[164,84,107],[216,167,177],[242,221,225],[220,230,231],[143,184,186],[60,110,113]];   // más bajo rosa oscuro, más alto verde azulado
 const tinta = c => { const L = c.map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }), l = .2126*L[0] + .7152*L[1] + .0722*L[2];
   return (1.05 / (l + .05)) >= ((l + .05) / (0.0107 + .05)) ? "#fff" : "#3a3536"; };   // el texto que más contrasta con el fondo
 const chip = u => { const t = (u - uMin) / (uMax - uMin || 1), x = t * (PAL.length - 1), k = Math.min(Math.floor(x), PAL.length - 2), f = x - k;
