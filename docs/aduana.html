@@ -121,7 +121,7 @@ footer { margin-top: 48px; padding: 28px 0 48px; border-top: 1px solid var(--lin
   a { color: inherit; text-decoration: none; }
   .tw { overflow: visible; }
 }
-.contador[hidden] { display: none; }
+.contador[hidden], .btn[hidden] { display: none; }
 .contador { display: inline-block; margin: 12px 0 0; padding: 4px 12px; border-radius: 99px; background: var(--tag, #efe7e8); color: var(--tagtext, #284b63); font-size: 13px; }
 .comentar { margin: 40px auto 0; max-width: 960px; padding: 0 16px; }
 .comentar .caja { border: 1.5px dashed #d8a7b1; border-radius: 12px; padding: 18px 20px; }
@@ -244,7 +244,7 @@ small { font-size: max(12px, .75em); }
         <a class="btn" id="dl-dnit-x" href="https://github.com/silvia-mov/dnit-datos-anuales/raw/main/datos/DNIT_2025_exportacion.xlsx">DNIT completo: exportaciones</a>
         <a class="btn" id="dl-dnit-m" href="https://github.com/silvia-mov/dnit-datos-anuales/raw/main/datos/DNIT_2025_importacion.xlsx">DNIT completo: importaciones</a>
       </div>
-      <p class="note">DNIT: exportaciones e importaciones sumadas por producto (NCM 8 dígitos), país y acuerdo, porque los despachos completos superan el millón de filas que admite Excel. BCP: exportaciones del SICEX a 8 dígitos. VUE: certificados de origen; origen de los datos: Ministerio de Industria y Comercio. DNIT completo: todos los regímenes y campos, sin el mes; para sumar sin contar dos veces, filtrar SE_CUENTA = SI (la mercadería que pasa por zona franca figura al entrar y al salir); la columna MOTIVO_ARANCEL explica por qué se pagó o no arancel. 2026: año incompleto.</p>
+      <p class="note">DNIT: exportaciones e importaciones sumadas por producto (NCM 8 dígitos), país y acuerdo, porque los despachos completos superan el millón de filas que admite Excel. BCP: exportaciones del SICEX a 8 dígitos. VUE: certificados de origen; origen de los datos: Ministerio de Industria y Comercio. DNIT completo: todos los regímenes y campos, sin el mes; para sumar sin contar dos veces, filtrar SE_CUENTA = SI (la mercadería que pasa por zona franca figura al entrar y al salir); la columna MOTIVO_ARANCEL explica por qué se pagó o no arancel. 2004–2010: solo DNIT completo; frente al Banco Central del Paraguay las importaciones coinciden y las exportaciones quedan entre 3% y 15% por debajo (detalle en la hoja Notas); antes de 2004 los datos abiertos están incompletos. 2026: año incompleto.</p>
     </div>
     <div class="dl">
       <div class="card">
@@ -324,7 +324,7 @@ small { font-size: max(12px, .75em); }
 <footer>
   <div class="wrap">
     Proyecto independiente de datos abiertos. Código con licencia MIT en <a href="https://github.com/silvia-mov/comercio-exterior-paraguay-acuerdos">GitHub</a>. No representa ni cuenta con el respaldo de la DNIT ni del Ministerio de Industria y Comercio.
-    <p class="cita">Cómo citar: Ortiz Valenzano, S. M. (2026). <i>Datos anuales de comercio exterior de Paraguay (DNIT), 2011–2026</i>. Zenodo. <a href="https://doi.org/10.5281/zenodo.24783054">https://doi.org/10.5281/zenodo.24783054</a></p>
+    <p class="cita">Cómo citar: Ortiz Valenzano, S. M. (2026). <i>Datos anuales de comercio exterior de Paraguay (DNIT), 2004–2026</i>. Zenodo. <a href="https://doi.org/10.5281/zenodo.24783054">https://doi.org/10.5281/zenodo.24783054</a></p>
     <p id="contador" class="contador" hidden></p>
     <p class="banderas"><a href="https://info.flagcounter.com/Kwpc" target="_blank" rel="noopener"><picture><source media="(prefers-color-scheme: dark)" srcset="https://s05.flagcounter.com/count2/Kwpc/bg_1D1A1B/txt_F6F1F1/border_3D3738/columns_3/maxflags_15/viewers_0/labels_1/pageviews_1/flags_0/percent_0/"><img src="https://s05.flagcounter.com/count2/Kwpc/bg_FCF9F9/txt_3A3536/border_E8DFE0/columns_3/maxflags_15/viewers_0/labels_1/pageviews_1/flags_0/percent_0/" alt="Visitas por país (Flag Counter)" loading="lazy" style="max-width:100%;height:auto;border:0"></picture></a></p>
   </div>
@@ -334,7 +334,7 @@ small { font-size: max(12px, .75em); }
 (function () {
   var sel = document.getElementById("dl-anio");
   if (!sel) return;
-  for (var a = 2026; a >= 2011; a--) {
+  for (var a = 2026; a >= 2004; a--) {
     var o = document.createElement("option"); o.value = a; o.textContent = a + (a === 2026 ? " (incompleto)" : "");
     if (a === 2025) o.selected = true; sel.appendChild(o);
   }
@@ -346,6 +346,7 @@ small { font-size: max(12px, .75em); }
     var base = "https://github.com/silvia-mov/dnit-datos-anuales/raw/main/datos/DNIT_" + a;
     document.getElementById("dl-dnit-x").href = base + "_exportacion.xlsx";
     document.getElementById("dl-dnit-m").href = base + "_importacion.xlsx";
+    ["dl-dnit", "dl-bcp", "dl-vue"].forEach(function (id) { document.getElementById(id).hidden = a < 2011; });
   }
   sel.addEventListener("change", poner); poner();
 })();

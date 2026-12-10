@@ -2,6 +2,9 @@
 
 ## 10 de diciembre de 2026
 
+- Excel anuales completos de la DNIT (dnit-datos-anuales) desde 2004 (antes 2011). Comparados con el BCP, las
+  importaciones coinciden (98–101 %) y las exportaciones quedan entre 85 % y 97 % (nota en cada archivo); antes de
+  2004 los datos abiertos están incompletos. El selector de año de la página de aduana llega a 2004 (solo «DNIT completo»).
 - Recuadro nuevo «¿Cuántas empresas exportan y cuántas siguen?» con la Exporter Dynamics Database del Banco Mundial
   (`python/edd_exportadores.py`, gráfico de Datawrapper 2i68P, datos en CSV y Excel).
 - Página de aduana y Excel anuales (dnit-datos-anuales): datos de la DNIT hasta noviembre de 2026. La página

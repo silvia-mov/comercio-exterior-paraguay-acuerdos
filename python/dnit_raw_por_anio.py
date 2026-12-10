@@ -26,6 +26,11 @@ MESES = ["ENERO", "FEBRERO", "MARZO", "ABRIL", "MAYO", "JUNIO", "JULIO", "AGOSTO
          "OCTUBRE", "NOVIEMBRE", "DICIEMBRE"]
 
 
+
+# FOB con SE_CUENTA = SI y sin electricidad (2716) / BCP (series por partida y país), en %; calculado el 10/12/2026.
+COBERTURA_BCP = {2004: (88, 100), 2005: (90, 98), 2006: (93, 98), 2007: (85, 98),
+                 2008: (91, 98), 2009: (96, 100), 2010: (97, 101)}
+
 def anio(a, carpeta):
     if not carpeta.exists() or not list(carpeta.rglob("*.csv")):
         subprocess.run([sys.executable, str(RAIZ / "python" / "descargar_dnit.py"), "--anios", str(a),
@@ -192,10 +197,10 @@ def main():
                      "ALERTA_PESO: compara el valor por kilo (FOB / KILO NETO) con la mediana del mismo NCM en el año (si hay al menos 10 filas). "
                      "Si es 50 veces mayor o menor, probablemente hay un error de carga en los kilos (por ejemplo 5 en vez de 50). Es una alerta, "
                      "no una corrección: los datos no se cambiaron.",
-                     ("COBERTURA: comparado con el Banco Central del Paraguay (series por partida y país, sin electricidad), las "
-                      "exportaciones de este año en los datos abiertos de la DNIT quedan entre 10% y 16% por debajo; las importaciones "
-                      "coinciden (95–101%). Antes de 2004 los datos abiertos están incompletos y no se publican aquí."
-                      if a <= 2006 else "") if a < 2011 else "",
+                     ("COBERTURA: comparado con el Banco Central del Paraguay (series por partida y país, sin electricidad), "
+                      f"en {a} los datos abiertos de la DNIT (SE_CUENTA = SI) suman el {COBERTURA_BCP[a][0]}% de las exportaciones "
+                      f"y el {COBERTURA_BCP[a][1]}% de las importaciones del BCP. Antes de 2004 los datos abiertos están "
+                      "incompletos y no se publican aquí." if a in COBERTURA_BCP else ""),
                      nota_listas,
                      "Valores en dólares, salvo IMPONIBLE GS y los impuestos (DERECHO a OTROS), en guaraníes."]
             with pd.ExcelWriter(salida / nombre, engine="xlsxwriter") as w:
