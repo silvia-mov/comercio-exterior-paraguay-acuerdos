@@ -29,7 +29,7 @@ MESES = ["ENERO", "FEBRERO", "MARZO", "ABRIL", "MAYO", "JUNIO", "JULIO", "AGOSTO
 def anio(a, carpeta):
     if not carpeta.exists() or not list(carpeta.rglob("*.csv")):
         subprocess.run([sys.executable, str(RAIZ / "python" / "descargar_dnit.py"), "--anios", str(a),
-                        "--fuente", "github", "--destino", str(carpeta)], check=True)
+                        "--fuente", "github" if a >= 2011 else "dnit", "--destino", str(carpeta)], check=True)
     rutas = sorted(carpeta.rglob("*_Nivel_Item.csv"), key=lambda p: MESES.index(p.stem.split("_")[1]))
     partes, items, desc, meses = [], 0, [], 0
     for r in rutas:
@@ -73,6 +73,8 @@ def listas_del_anio(a):
     for lista, g in LISTAS.groupby("LISTA"):
         fechas = sorted(g["FECHA_NOTIFICACION"].unique())
         previas = [f for f in fechas if f <= f"{a}-12-31"]
+        if not previas and a < 2011:            # antes de la primera notificación: no hay lista que usar
+            continue
         f = previas[-1] if previas else fechas[0]
         out[lista] = (set(g.loc[g["FECHA_NOTIFICACION"] == f, "NCM"]), f)
     return out
@@ -81,10 +83,12 @@ def listas_del_anio(a):
 def motivo_arancel(d, a):
     ls = listas_del_anio(a)
     cod = d["POSICION"].astype(str).str.replace(".", "", regex=False).str[:8]
-    aec = cod.map(AEC_ANIO[min(max(a, min(AEC_ANIO)), max(AEC_ANIO))])
+    # Antes de 2002 (NCM de 1996) no hay versiones de SAREM: queda "Sin dato de AEC"
+    aec = cod.map(AEC_ANIO[min(max(a, min(AEC_ANIO)), max(AEC_ANIO))]) if a >= min(AEC_ANIO) else pd.Series(float("nan"), index=d.index)
     m = pd.Series("Otra ley o régimen nacional (sin identificar)", index=d.index)
     for lista in ("RMP", "BIT", "BK", "LNE"):        # el último que se aplica tiene prioridad
-        m[cod.isin(ls[lista][0])] = NOMBRE_LISTA[lista]
+        if lista in ls:
+            m[cod.isin(ls[lista][0])] = NOMBRE_LISTA[lista]
     m[aec.isna()] = "Sin dato de AEC"
     m[aec == 0] = "AEC 0%"
     m[d["DERECHO"] > 0] = "Pagó arancel"
@@ -115,14 +119,15 @@ def alerta_peso(d):
 RTC = set(pd.read_csv(RAIZ / "config" / "lista_rtc.csv", dtype=str)["NCM"])
 
 
-def regimen_tributario(d):
+def regimen_tributario(d, a=None):
     """Clasifica por el IVA pagado sobre la base imponible (los dos en guaraníes)."""
     cod = d["POSICION"].astype(str).str.replace(".", "", regex=False).str[:8]
     tasa = (d["IVA"] / d["IMPONIBLE GS"].where(d["IMPONIBLE GS"] > 0)) * 100
     r = pd.Series("Sin base imponible", index=d.index)
     r[tasa == 0] = "Sin IVA (exento o suspendido)"
     r[(tasa > 0) & (tasa <= 2.2)] = "IVA reducido (otro)"
-    r[(tasa > 0) & (tasa <= 2.2) & cod.isin(RTC)] = "Turismo de Compras (IVA ≈ 1,25%)"
+    if a is None or a >= 2011:                      # el régimen es de 2019; antes de 2011 no se marca
+        r[(tasa > 0) & (tasa <= 2.2) & cod.isin(RTC)] = "Turismo de Compras (IVA ≈ 1,25%)"
     r[(tasa > 2.2) & (tasa <= 7.5)] = "IVA 5%"
     r[tasa > 7.5] = "IVA 10%"
     return r
@@ -154,16 +159,18 @@ def main():
             if op == "IMPORTACION":
                 motivo, fechas_listas = motivo_arancel(datos, a)
                 datos.insert(list(datos.columns).index("ACUERDO") + 1, "MOTIVO_ARANCEL", motivo)
-                datos.insert(list(datos.columns).index("MOTIVO_ARANCEL") + 1, "REGIMEN_TRIBUTARIO", regimen_tributario(datos))
+                datos.insert(list(datos.columns).index("MOTIVO_ARANCEL") + 1, "REGIMEN_TRIBUTARIO", regimen_tributario(datos, a))
                 nota_listas = ("MOTIVO_ARANCEL: por qué pagó o no arancel. 'Con acuerdo' = usó una preferencia; 'Con acuerdo, pero AEC 0%' = declaró un acuerdo pero el producto ya tiene arancel 0 para cualquier país, así que el acuerdo no le dio ventaja; 'Pagó arancel' = DERECHO > 0; "
                                "'AEC 0%' = el Arancel Externo Común ya es 0; luego, si el producto está en una lista de Paraguay notificada "
                                "al MERCOSUR (Bienes de Capital, Informática y Telecomunicaciones, Excepciones, Materias Primas); si no, "
                                "'Otra ley o régimen nacional'. AEC de la versión de la NCM vigente ese año (última versión publicada hasta fin de año que contiene el código). Listas usadas (fecha de notificación): "
-                               + ", ".join(f"{NOMBRE_LISTA[k]} {v}" for k, v in fechas_listas.items()) + ". "
+                               + (", ".join(f"{NOMBRE_LISTA[k]} {v}" for k, v in fechas_listas.items()) or "ninguna (no hay notificaciones de ese año o anteriores)") + ". "
                                "REGIMEN_TRIBUTARIO: según el IVA pagado sobre la base imponible. 'Turismo de Compras' = producto de la lista "
                                "del Decreto 2063/2024 (Régimen de Turismo de Compras, antes Decreto 1931/2019) con IVA cercano al 1,25% "
                                "(10% sobre el 12,5% de la base); no es un régimen aduanero, entra como importación común. "
-                               "Para años anteriores a 2024 se usa la misma lista de productos.")
+                               + ("Para años anteriores a 2024 se usa la misma lista de productos." if a >= 2011 else
+                                  "Antes de 2011 no se marca Turismo de Compras (el régimen empezó en 2019).")
+                               + ("" if a >= 2002 else " Antes de 2002 (NCM de 1996) no hay AEC por versión: MOTIVO_ARANCEL dice 'Sin dato de AEC' salvo que haya acuerdo o arancel pagado."))
             reg = reg.merge(REG[["codigo", "incluir", "tipo_dnit", "nota"]].rename(
                 columns={"codigo": "DESTINACION", "incluir": "SE_CUENTA", "tipo_dnit": "TIPO", "nota": "MOTIVO"}),
                 on="DESTINACION", how="left").fillna({"SE_CUENTA": "NO", "MOTIVO": "Régimen no informado en la tabla oficial"})
@@ -185,6 +192,10 @@ def main():
                      "ALERTA_PESO: compara el valor por kilo (FOB / KILO NETO) con la mediana del mismo NCM en el año (si hay al menos 10 filas). "
                      "Si es 50 veces mayor o menor, probablemente hay un error de carga en los kilos (por ejemplo 5 en vez de 50). Es una alerta, "
                      "no una corrección: los datos no se cambiaron.",
+                     ("COBERTURA: comparado con el Banco Central del Paraguay (series por partida y país, sin electricidad), las "
+                      "exportaciones de este año en los datos abiertos de la DNIT quedan entre 10% y 16% por debajo; las importaciones "
+                      "coinciden (95–101%). Antes de 2004 los datos abiertos están incompletos y no se publican aquí."
+                      if a <= 2006 else "") if a < 2011 else "",
                      nota_listas,
                      "Valores en dólares, salvo IMPONIBLE GS y los impuestos (DERECHO a OTROS), en guaraníes."]
             with pd.ExcelWriter(salida / nombre, engine="xlsxwriter") as w:
