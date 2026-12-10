@@ -385,6 +385,12 @@ small { font-size: max(12px, .75em); }
       </picture>
       <p class="note">Miles de toneladas de peso neto. Datos, con el valor por tonelada: <a href="datos/toneladas_por_anio.csv" download>CSV</a> · <a href="datos/toneladas_por_anio.xlsx" download>Excel</a>. Fuente: elaboración propia con datos abiertos de la DNIT.</p>
     </div>
+    <div class="card" id="empresas">
+      <h3 style="margin-top:0">¿Cuántas empresas exportan y cuántas siguen?</h3>
+      <p>Los despachos dicen qué y adónde se exporta, pero no cuántas empresas lo hacen. Para eso existe la Exporter Dynamics Database del Banco Mundial, armada con los registros de aduana empresa por empresa. Para Paraguay solo cubre de 2007 a 2012 y no incluye la electricidad. En esos años exportaban unas 720 empresas por año: cerca de 160 empezaban y otras tantas dejaban de exportar. De las que empezaban, 58 de cada 100 seguían al año siguiente y unas 30 al tercer año, más que en los otros siete países de la comparación. El valor estaba muy concentrado: el 5% de las empresas más grandes hacía el 81% de lo exportado.</p>
+      <iframe class="dw-embed" data-dw="https://datawrapper.dwcdn.net/2i68P/" title="Empresas nuevas que siguen exportando, Paraguay y otros países (gráfico interactivo)" aria-label="Gráfico interactivo" src="https://datawrapper.dwcdn.net/2i68P/" scrolling="no" frameborder="0" style="width:0;min-width:100% !important;border:none;" height="500" loading="lazy"></iframe>
+      <p class="note">Datos: <a href="datos/edd_exportadores_paraguay.csv" download>CSV (Paraguay, 2007–2012)</a> · <a href="datos/edd_exportadores_paraguay.xlsx" download>Excel</a> · <a href="datos/edd_comparacion_paises.csv" download>CSV (comparación de países)</a> · <a href="datos/edd_comparacion_paises.xlsx" download>Excel</a>. Fuente: Banco Mundial, Exporter Dynamics Database; Fernandes, Freund y Pierola (2016), <i>Journal of Development Economics</i> 119, 121–137.</p>
+    </div>
   </section>
 
   <section id="fuentes-comparadas">
@@ -488,6 +494,7 @@ python python/procesar_despachos.py --anios 2021</code></pre>
       <li>DNIT, tabla de regímenes aduaneros: <a href="https://www.dnit.gov.py/web/portal-institucional/reg%C3%ADmenes-aduaneros">dnit.gov.py</a></li>
       <li>Banco Central del Paraguay (BCP), Sistema Informático de Comercio Exterior (SICEX): <a href="https://www.bcp.gov.py">bcp.gov.py</a></li>
       <li>UN Comtrade, datos espejo (importaciones de los demás países desde Paraguay): <a href="https://comtradeplus.un.org">comtradeplus.un.org</a></li>
+      <li>Banco Mundial, Exporter Dynamics Database (empresas exportadoras, 2007–2012): <a href="https://www.worldbank.org/en/research/brief/exporter-dynamics-database">worldbank.org</a>. Fernandes, A., Freund, C. y Pierola, M. (2016). Exporter behavior, country size and stage of development: Evidence from the Exporter Dynamics Database. <i>Journal of Development Economics</i>, 119, 121–137.</li>
       <li>Ventanilla Única de Exportación (VUE), certificados de origen por categoría y país: <a href="https://www.vue.gov.py">vue.gov.py</a>. Origen de los datos: Ministerio de Industria y Comercio.</li>
     </ul>
   </section>

@@ -301,6 +301,25 @@ def con_y_sin_acuerdo():
                    datos={"transpose": True})
 
 
+def empresas_exportadoras():
+    """Recuadro de empresas exportadoras: Exporter Dynamics Database del Banco Mundial (python/edd_exportadores.py)."""
+    c = pd.read_csv(DATOS / "edd_comparacion_paises.csv", encoding="utf-8-sig")
+    col = "Nuevas que siguen al año siguiente (%)"
+    w = c[["País", col]].rename(columns={col: "Siguen exportando al año siguiente (%)"})
+    py = c[c["País"] == "Paraguay"].iloc[0]
+    grafico("empresas_exportadoras", "d3-bars",
+            f"De cada 100 empresas que empezaron a exportar, {coma(py[col])} siguieron al año siguiente en Paraguay, "
+            "más que en otros siete países de Sudamérica", w,
+            {"intro": "Empresas que empezaron a exportar y siguieron exportando al año siguiente, % de las que empezaron. "
+                      "Promedio de 2008 a 2011 o 2012, según el país.", "number-format": "0.0",
+             "source-name": "Banco Mundial, Exporter Dynamics Database (Fernandes, Freund y Pierola, 2016)",
+             "source-url": "https://www.worldbank.org/en/research/brief/exporter-dynamics-database"},
+            {"base-color": MENTA, "custom-colors": {"Paraguay": VERDE}, "show-values": True, "value-label-format": "0.0",
+             "sort-bars": False, "thick": False},
+            "Datos de aduana de cada país, empresa por empresa. No incluye combustibles ni electricidad (capítulo 27). "
+            "La base solo llega hasta 2012 para Paraguay.")
+
+
 if __name__ == "__main__":
     con_y_sin_acuerdo()
     cuatro_series()
@@ -312,3 +331,4 @@ if __name__ == "__main__":
     turismo_y_celulares()
     acuerdos_ultimo_anio()
     turismo_compras()
+    empresas_exportadoras()

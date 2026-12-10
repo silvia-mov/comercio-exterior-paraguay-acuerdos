@@ -2,6 +2,8 @@
 
 ## 10 de diciembre de 2026
 
+- Recuadro nuevo «¿Cuántas empresas exportan y cuántas siguen?» con la Exporter Dynamics Database del Banco Mundial
+  (`python/edd_exportadores.py`, gráfico de Datawrapper 2i68P, datos en CSV y Excel).
 - Página de aduana y Excel anuales (dnit-datos-anuales): datos de la DNIT hasta noviembre de 2026. La página
   principal sigue hasta septiembre de 2026 para poder compararla con el BCP.
 - `python/importaciones_ventaja.py`: los meses del año incompleto salen de la nota del Excel anual (antes se
