@@ -1,5 +1,13 @@
 # Versiones
 
+## 10 de diciembre de 2026
+
+- Página de aduana y Excel anuales (dnit-datos-anuales): datos de la DNIT hasta noviembre de 2026. La página
+  principal sigue hasta septiembre de 2026 para poder compararla con el BCP.
+- `python/importaciones_ventaja.py`: los meses del año incompleto salen de la nota del Excel anual (antes se
+  tomaban del CSV anterior y quedaban desactualizados).
+- Colores: gráficos y tabla de uso por socio con la paleta nueva (sin violeta).
+
 ## 20 de noviembre de 2026
 
 - Página de aduana: Turismo de Compras completo (anticipo IRE 1 %, reemplaza al Decreto 1931/2019); 98 % de los
