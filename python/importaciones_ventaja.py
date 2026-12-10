@@ -32,11 +32,16 @@ r=pd.DataFrame(R);
 for c in ["CA","AEC0","CERO_SIN","SIN_COMP"]: r[c+"%"]=r[c]/r.TOT*100
 r["VENT%"]=(r.CA-r.AEC0-r.CERO_SIN)/r.TOT*100
 print(r[["AÑO","CA%","AEC0%","CERO_SIN%","SIN_COMP%","VENT%"]].round(2).to_string())
-meses = {a: 12 for a in r["AÑO"]}
-try:
-    meses.update(pd.read_csv("docs/datos/importaciones_acuerdo_ventaja.csv", encoding="utf-8-sig").set_index("AÑO")["MESES"].to_dict())
-except FileNotFoundError:
-    pass
+def meses_del_excel(a):
+    """Meses del año según la hoja Notas del Excel anual ("... importaciones 2026 (11 meses)")."""
+    import re
+    from openpyxl import load_workbook
+    wb = load_workbook(f"salidas/dnit_anual/DNIT_{a}_importacion.xlsx", read_only=True)
+    texto = " ".join(str(c) for fila in wb["Notas"].iter_rows(max_row=3, values_only=True) for c in fila if c)
+    wb.close()
+    m = re.search(r"\((\d+) meses\)", texto)
+    return int(m.group(1)) if m else 12
+meses = {a: meses_del_excel(a) for a in r["AÑO"]}
 o = pd.DataFrame({"AÑO": r.AÑO, "MESES": r.AÑO.map(meses), "IMPORTACIONES_USD": r.TOT, "CON_ACUERDO_USD": r.CA,
                   "CON_ACUERDO_AEC0_USD": r.AEC0, "CON_ACUERDO_SIN_ACUERDO_PAGA_0_USD": r.CERO_SIN,
                   "CON_ACUERDO_SIN_COMPARACION_USD": r.SIN_COMP,
