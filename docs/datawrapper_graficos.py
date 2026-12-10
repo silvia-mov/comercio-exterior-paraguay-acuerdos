@@ -96,7 +96,7 @@ def importaciones_ventaja():
                     "lines": {"Usó un acuerdo": {"width": "style2"}, "Con ventaja arancelaria potencial": {"width": "style2"}},
                     "labeling": "right", "label-colors": True, "label-margin": 150, "x-tick-format": "YYYY", "tooltip-x-format": "YYYY",
                     "custom-range-y": ["15", "35"], "y-grid-format": "0%", "tooltip-number-format": "0.[0]%", "interpolation": "linear",
-                    "area-fills": [{"id": "f1", "from": "Usó un acuerdo", "to": "Con ventaja arancelaria potencial", "color": LILA,
+                    "custom-area-fills": [{"id": "f1", "from": "Usó un acuerdo", "to": "Con ventaja arancelaria potencial", "color": LILA,
                                     "colorNegative": LILA, "opacity": 0.35, "interpolation": "linear"}]},
                    "Años completos. Despachos definitivos de la DNIT.")
 
