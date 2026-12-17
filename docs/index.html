@@ -239,7 +239,7 @@ small { font-size: max(12px, .75em); }
     <div class="respuesta" aria-live="polite">
       <div id="c-texto">Cargando…</div>
       <div id="mini" role="img" aria-label="Ventas de Paraguay a este país por año, con y sin acuerdo"></div>
-      <p class="chica">Barras: lo que Paraguay le vendió a ese país cada año. <span style="color:var(--s1)">■</span> con acuerdo · <span style="color:var(--s2)">■</span> sin acuerdo. Valores de la mercadería al salir de Paraguay, según la aduana (DNIT).</p>
+      <p class="chica">Barras: lo que Paraguay le vendió a ese país cada año (arriba, el % que entró con acuerdo; pasá el mouse o el dedo por una barra para ver los montos). <span style="color:var(--s1)">■</span> con acuerdo · <span style="color:var(--s2)">■</span> sin acuerdo. Valores de la mercadería al salir de Paraguay, según la aduana (DNIT).</p>
     </div>
   </section>
 
@@ -653,19 +653,25 @@ document.getElementById("tabla").innerHTML =
         h += `<p class="chica">Ojo: el país que figura en la aduana no siempre es el destino final, porque parte de la mercadería pasa por puertos de Argentina o Uruguay y sigue viaje. Contando el destino final, el Banco Central registra ${usd(bcp)} para ${p.n}.</p>`;
     }
     document.getElementById("c-texto").innerHTML = h;
-    // mini gráfico
-    const host = document.getElementById("mini"), W = Math.max(host.clientWidth, 280), H = 110;
+    // mini gráfico: barras con el % que usó un acuerdo arriba de cada año y el valor del año elegido
+    const host = document.getElementById("mini"), W = host.clientWidth || 280, H = 160, angosto = W < 560;
     const svg = el("svg", {width: W, height: H, viewBox: `0 0 ${W} ${H}`});
     host.innerHTML = ""; host.appendChild(svg);
     const max = Math.max(...p.t.map(v => v || 0)) || 1, bw = W / C.anios.length;
+    const mill = v => v >= 1e9 ? `${fmt(v / 1e9, 1)} mil M` : v >= 1e7 ? `${fmt(v / 1e6)} M` : v >= 1e6 ? `${fmt(v / 1e6, 1)} M` : `${fmt(v / 1e3)} mil`;
     C.anios.forEach((an, k) => {
-      const tt = p.t[k] || 0, cc = p.a[k] || 0, x = k * bw + bw * .15, w = bw * .7, base = H - 18;
-      const hT = tt / max * (H - 30), hC = cc / max * (H - 30), op = k === i ? 1 : .6;
-      el("rect", {x, y: base - hT, width: w, height: hT - hC, fill: "var(--s2)", opacity: op, rx: 2}, svg);
-      el("rect", {x, y: base - hC, width: w, height: hC, fill: "var(--s1)", opacity: op, rx: 2}, svg);
-      const lejos = Math.abs(k - i) > (W < 500 ? 3 : 1);  // que las etiquetas no se pisen
-      if (k === i || ((k === 0 || k === C.anios.length - 1) && lejos))
-        el("text", {x: x + w / 2, y: H - 4, "text-anchor": "middle", "font-weight": k === i ? 700 : 400}, svg).textContent = an;
+      const tt = p.t[k] || 0, cc = p.a[k] || 0, x = k * bw + bw * .15, w = bw * .7, base = H - 18, alto = H - 58;
+      const hT = tt / max * alto, hC = cc / max * alto, op = k === i ? 1 : .6, yo = k === i;
+      const g = el("g", {}, svg), cx = Math.min(Math.max(x + w / 2, 14), W - 14);
+      el("title", {}, g).textContent = tt > 0 ? `${an}: USD ${mill(tt)}; con acuerdo USD ${mill(cc)} (${fmt(100 * cc / tt)}%)` : `${an}: sin ventas`;
+      el("rect", {x, y: base - hT, width: w, height: hT - hC, fill: "var(--s2)", opacity: op, rx: 2}, g);
+      el("rect", {x, y: base - hC, width: w, height: hC, fill: "var(--s1)", opacity: op, rx: 2}, g);
+      if (tt > 0 && (!angosto || yo || k % 2 === i % 2))
+        el("text", {x: cx, y: base - hT - 4, "text-anchor": "middle", "font-size": angosto ? 10 : 11, "font-weight": yo ? 700 : 400}, g).textContent = `${fmt(100 * cc / tt)}%`;
+      if (yo && tt > 0 && !angosto)
+        el("text", {x: Math.min(Math.max(x + w / 2, 40), W - 40), y: base - hT - 18, "text-anchor": "middle", "font-size": 12, "font-weight": 700}, g).textContent = `USD ${mill(tt)}`;
+      if (!angosto || yo || (k === 0 && i > 2) || (k === C.anios.length - 1 && i < C.anios.length - 3))
+        el("text", {x: cx, y: H - 4, "text-anchor": "middle", "font-size": angosto ? 10 : 11, "font-weight": yo ? 700 : 400}, g).textContent = angosto && !yo ? an : (yo ? an : `'${String(an).slice(2)}`);
     });
   }
   sp.addEventListener("change", mostrar); sa.addEventListener("change", mostrar);
@@ -721,7 +727,7 @@ document.getElementById("tabla").innerHTML =
     }
     h += `<p class="chica">${p.d}</p>`;
     res.innerHTML = h;
-    const host = document.getElementById("p-mini"), W = Math.max(host.clientWidth, 280), H = 100;
+    const host = document.getElementById("p-mini"), W = host.clientWidth || 280, H = 100;
     const svg = el("svg", {width: W, height: H, viewBox: `0 0 ${W} ${H}`}); host.innerHTML = ""; host.appendChild(svg);
     const max = Math.max(...p.t.map(v => v || 0)) || 1, bw = W / P.anios.length;
     P.anios.forEach((an, k) => {
