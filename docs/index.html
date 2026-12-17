@@ -305,7 +305,7 @@ small { font-size: max(12px, .75em); }
         <source id="src-acuerdo" media="(prefers-color-scheme: dark)" srcset="img/acuerdos_2025_dark.png">
         <img id="img-acuerdo" src="img/acuerdos_2025_light.png" alt="Comercio de Paraguay según el acuerdo usado" loading="lazy">
       </picture>
-      <p class="note">Escala logarítmica (puntos en lugar de barras, porque en esta escala el largo de una barra no es proporcional al valor): cada línea vertical es diez veces la anterior, para que se vean a la vez el MERCOSUR y los acuerdos chicos. 2026: enero a septiembre. Datos: <a href="datos/comercio_por_acuerdo.csv" download>CSV</a> · <a href="datos/comercio_por_acuerdo.xlsx" download>Excel</a>. Fuente: elaboración propia con datos abiertos de la DNIT.</p>
+      <p class="note">Al imprimir se usa una imagen con escala logarítmica (cada línea vertical es diez veces la anterior), para que se vean a la vez el MERCOSUR y los acuerdos chicos. 2026: enero a septiembre. Datos: <a href="datos/comercio_por_acuerdo.csv" download>CSV</a> · <a href="datos/comercio_por_acuerdo.xlsx" download>Excel</a>. Fuente: elaboración propia con datos abiertos de la DNIT.</p>
     </div>
     <div class="card">
       <iframe class="dw-embed" data-dw="https://datawrapper.dwcdn.net/K0vyX/" title="Importaciones con acuerdo y con ventaja arancelaria (gráfico interactivo)" aria-label="Gráfico interactivo" src="https://datawrapper.dwcdn.net/K0vyX/" scrolling="no" frameborder="0" style="width:0;min-width:100% !important;border:none;" height="500" loading="lazy"></iframe>
@@ -582,12 +582,11 @@ addEventListener("beforeprint", dibujar);
 const sel = document.getElementById("anio");
 for (let a = 2026; a >= 2011; a--) sel.add(new Option(a === 2026 ? "2026 (ene–sep)" : String(a), a));
 sel.value = 2025;
+const DW_ACUERDO = {"2011": "nkZ8f", "2012": "x63yi", "2013": "l6yOB", "2014": "SMWUX", "2015": "3n9Co", "2016": "lQXso", "2017": "DUpei", "2018": "MnHyc", "2019": "jPmPJ", "2020": "gUDVf", "2021": "CsrXV", "2022": "RT5ws", "2023": "pr1OQ", "2024": "1BUO7", "2025": "nMp8P", "2026": "JyHYX"};   // una tabla interactiva por año
 sel.addEventListener("change", () => {
-  // 2025: tabla interactiva de Datawrapper; los otros años, la imagen de siempre
-  const dw = sel.value === "2025";
-  document.getElementById("dw-acuerdo").style.display = dw ? "" : "none";
-  document.getElementById("pic-acuerdo").classList.toggle("dw-print", dw);
-  document.getElementById("img-acuerdo").src = `img/acuerdos_${sel.value}_light.png`;
+  const f = document.getElementById("dw-acuerdo"), u = `https://datawrapper.dwcdn.net/${DW_ACUERDO[sel.value]}/`;
+  f.src = u; f.dataset.dw = u; f.title = `Comercio de Paraguay según el acuerdo usado, ${sel.value} (tabla interactiva)`;
+  document.getElementById("img-acuerdo").src = `img/acuerdos_${sel.value}_light.png`;   // imagen para imprimir
   document.getElementById("src-acuerdo").srcset = `img/acuerdos_${sel.value}_dark.png`;
 });
 

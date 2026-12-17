@@ -227,7 +227,7 @@ NOMBRES_CORTOS = {"MERCOSUR intrazona (ACE 18)": "MERCOSUR (ACE 18)", "ALADI Bil
 
 
 def acuerdos_ultimo_anio(anio=2025):
-    """El gráfico por acuerdo del año que se muestra al abrir la página (los demás años siguen como imágenes)."""
+    """Tabla interactiva por acuerdo de un año (una por año, 2011-2026; la de 2025 se muestra al abrir la página)."""
     d = pd.read_csv(DATOS / "comercio_por_acuerdo.csv", encoding="utf-8-sig")
     d = d[d["AÑO"] == anio].copy()
     d["con"] = d["TIPO_ACUERDO"].isin(["PREFERENCIAL", "MERCOSUR_INTRAZONA"])
@@ -242,10 +242,11 @@ def acuerdos_ultimo_anio(anio=2025):
     w["Tipo"] = w["con"].map({True: "Con acuerdo", False: "Sin acuerdo"})
     w = w.sort_values(["con", "Exportado (FOB)"], ascending=[False, False])[["Acuerdo", "Tipo", "Exportado (FOB)", "Importado (CIF)"]]
     col = {"showAsBar": True, "format": "0,0.0", "alignment": "right"}
-    return grafico("acuerdos_ultimo_anio", "tables",
+    return grafico("acuerdos_ultimo_anio" if anio == 2025 else f"acuerdos_{anio}", "tables",
                    f"En {anio}, el {pct['EXPORTACION']:.0f}% de lo exportado y el {pct['IMPORTACION']:.0f}% de lo importado usaron un acuerdo comercial",
                    w, {"intro": f"Comercio de Paraguay según el acuerdo usado en el despacho, {anio}. Millones de USD. Se puede ordenar "
-                                "cada columna y buscar un acuerdo. Solo acuerdos con al menos USD 1 millón en alguna de las dos columnas.",
+                                "cada columna y buscar un acuerdo. Solo acuerdos con al menos USD 1 millón en alguna de las dos columnas."
+                                + (" 2026: enero a septiembre." if anio == 2026 else ""),
                        "number-format": "0,0.[0]"},
                    {"columns": {"Exportado (FOB)": {**col, "barColor": VERDE}, "Importado (CIF)": {**col, "barColor": VERDE2},
                                 "Tipo": {"alignment": "left"}},
@@ -329,6 +330,7 @@ if __name__ == "__main__":
     diversificacion_y_toneladas()
     productos()
     turismo_y_celulares()
-    acuerdos_ultimo_anio()
+    for a in range(2011, 2027):
+        acuerdos_ultimo_anio(a)
     turismo_compras()
     empresas_exportadoras()
