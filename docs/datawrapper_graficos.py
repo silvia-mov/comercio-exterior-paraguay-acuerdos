@@ -67,11 +67,11 @@ def destino_aduana_bcp():
     ult = d[d["AÑO"] == d["AÑO"].max()].set_index("PAIS")["DIFERENCIA_USD"] / 1e6
     w["Año"] = w["Año"].astype(str)
     return grafico("destino_aduana_bcp", "d3-lines",
-                   f"En {d['AÑO'].max()}, USD {coma(ult['ARGENTINA'])} millones declarados hacia Argentina y {coma(ult['URUGUAY'])} "
-                   "hacia Uruguay tuvieron otro destino final", w,
+                   f"En {d['AÑO'].max()}, la aduana anotó USD {coma(ult['ARGENTINA'])} millones más hacia Argentina que el BCP, y "
+                   f"{coma(ult['URUGUAY'])} más hacia Uruguay", w,
                    {"intro": "Exportaciones de Paraguay sin electricidad, millones de USD FOB. Línea llena: destino declarado en el despacho "
-                             "(DNIT). Línea punteada: destino según el certificado de origen (BCP). La distancia entre las dos es lo que pasa "
-                             "por ese país pero termina en otro.", "number-format": "0,0", "number-append": ""},
+                             "(DNIT). Línea punteada: destino según el certificado de origen (BCP). La distancia entre las dos es, sobre todo, lo "
+                             "que se descarga en ese país y sigue viaje a otro.", "number-format": "0,0", "number-append": ""},
                    {"custom-colors": {"Argentina: destino en la aduana": VERDE, "Argentina: destino final (BCP)": VERDE,
                                       "Uruguay: destino en la aduana": VIOLETA, "Uruguay: destino final (BCP)": VIOLETA},
                     "lines": {"Argentina: destino final (BCP)": {"dash": "style2"}, "Uruguay: destino final (BCP)": {"dash": "style2"}},
