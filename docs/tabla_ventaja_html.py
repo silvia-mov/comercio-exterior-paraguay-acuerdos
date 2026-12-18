@@ -28,8 +28,9 @@ def main():
             f'<tr><td>{anio}</td><td class="anid"><span class="nest">'
             f'<i class="n1" style="width:{a / tope * 100:.1f}%"></i><i class="n3" style="width:{v / tope * 100:.1f}%"></i>'
             f'</span></td><td>{coma(a)}%</td><td>{coma(v)}%</td><td>{coma(sin, 0)}</td></tr>')
-    tabla = ('<thead><tr><th>Año</th><th></th><th>Usó un acuerdo</th><th>Con ventaja potencial</th>'
-             '<th>Sin ventaja (mill. USD)</th></tr></thead>\n        <tbody>' + "".join(filas) + "</tbody>")
+    tabla = ('<thead><tr><th>Año</th><th class="anid-ley">Barra = usó un acuerdo (escala hasta 40%)</th>'
+             '<th>Usó un acuerdo</th><th><i class="chip n3"></i>Con ventaja potencial</th>'
+             '<th><i class="chip n1"></i>Sin ventaja (mill. USD)</th></tr></thead>\n        <tbody>' + "".join(filas) + "</tbody>")
     s = HTML.read_text(encoding="utf-8")
     s, n = re.subn(r'<thead><tr><th>Año</th><th>(?:Importaciones con acuerdo|</th><th>Usó un acuerdo).*?</tbody>', tabla, s, count=1, flags=re.S)
     assert n == 1
