@@ -13,10 +13,13 @@ Método (aproximación):
   mercadería que no cumple las reglas de origen.
 - Exportaciones al MERCOSUR: Argentina, Brasil y Uruguay aplican el AEC a terceros (salvo sus excepciones nacionales);
   con ventaja potencial = el AEC del producto ese año es mayor a 0.
+- 2022: el arancel de noviembre es una estimación (python/arancel_nov_2022.py), porque la DNIT lo publicó en 0.
 """
 from pathlib import Path
 
 import pandas as pd
+
+import arancel_nov_2022
 
 RAIZ = Path(__file__).resolve().parent.parent
 MERCOSUR = {"ARGENTINA", "BRASIL", "URUGUAY"}
@@ -39,7 +42,10 @@ def main():
         if not ruta.exists():
             continue
         d = pd.read_excel(ruta, sheet_name="Datos", engine="calamine",
-                          usecols=["SE_CUENTA", "PAIS ORIGEN", "POSICION", "MOTIVO_ARANCEL", "IMPONIBLE DOLAR", "IMPONIBLE GS", "DERECHO"])
+                          usecols=["SE_CUENTA", "DESTINACION", "PAIS ORIGEN", "POSICION", "ACUERDO", "MOTIVO_ARANCEL",
+                                   "IMPONIBLE DOLAR", "IMPONIBLE GS", "DERECHO"])
+        if a == 2022:                               # la DNIT publicó en 0 el arancel de noviembre de 2022
+            d["DERECHO"] = arancel_nov_2022.sumar_a(d)
         d = d[d["SE_CUENTA"] == "SI"].copy()
         d["NCM"] = ncm(d["POSICION"])
         cot = d["IMPONIBLE GS"].sum() / d["IMPONIBLE DOLAR"].sum()          # guaraníes por dólar del año

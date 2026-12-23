@@ -6,16 +6,19 @@ Lo importado con acuerdo NO tiene ventaja potencial cuando:
   2. el mismo producto (NCM 8 dígitos), importado SIN acuerdo ese año, casi no pagó arancel
      (derecho aduanero menor al 0,5% de la base imponible): listas nacionales, otras leyes o regímenes.
 Es una aproximación: no ve exoneraciones propias de cada importador ni preferencias parciales.
+2022: el arancel de noviembre es una estimación (python/arancel_nov_2022.py), porque la DNIT lo publicó en 0.
 
 Uso (desde la raíz del repositorio):  python python/importaciones_ventaja.py
 Salida: docs/datos/importaciones_acuerdo_ventaja.csv
 """
 import pandas as pd, sys
 sys.path.insert(0,"python")
+import arancel_nov_2022
 R=[]
 for a in range(2011,2027):
     d=pd.read_excel(f"salidas/dnit_anual/DNIT_{a}_importacion.xlsx",sheet_name="Datos",engine="calamine",
-        usecols=["SE_CUENTA","POSICION","ACUERDO","MOTIVO_ARANCEL","FOB DOLAR","FLETE DOLAR","SEGURO DOLAR","DERECHO","IMPONIBLE GS"])
+        usecols=["SE_CUENTA","DESTINACION","PAIS ORIGEN","POSICION","ACUERDO","MOTIVO_ARANCEL","FOB DOLAR","FLETE DOLAR","SEGURO DOLAR","DERECHO","IMPONIBLE GS"])
+    if a==2022: d["DERECHO"]=arancel_nov_2022.sumar_a(d)   # la DNIT publicó en 0 el arancel de noviembre de 2022
     d=d[d.SE_CUENTA=="SI"].copy()
     d["NCM"]=d.POSICION.astype(str).str.replace(".","",regex=False).str[:8]
     d["V"]=d["FOB DOLAR"]+d["FLETE DOLAR"]+d["SEGURO DOLAR"]
