@@ -32,6 +32,9 @@ f"En exportaciones, solo mercadería de origen paraguayo. Las reexportaciones de
 'Versión completa por año: https://github.com/silvia-mov/dnit-datos-anuales',
 'Despachos originales: https://datosabiertos.aduana.gov.py',
 'Código y explicación: https://github.com/silvia-mov/comercio-exterior-paraguay-acuerdos']
+if 'ARANCEL_NOV_2022_ESTIMADO_GS' in g:
+    i=[k for k,x in enumerate(n) if x.startswith('KILO_NETO')][0]+1
+    n[i:i]=['Noviembre de 2022: la DNIT publicó el arancel en 0 en todas las importaciones de ese mes, y ARANCEL_PAGADO_GS lo deja así. ARANCEL_NOV_2022_ESTIMADO_GS es una estimación propia de lo que falta, no un dato de la DNIT (sale de la columna OTROS, donde quedó sumado). Arancel del año = la suma de las dos columnas. Probado con octubre de 2022: el total difiere 0,2 %; en una fila suelta puede fallar. SITUACION_ARANCEL ya tiene en cuenta esta estimación.']
 with pd.ExcelWriter(W+f'comp/DNIT_{Y}_compacto.xlsx',engine='xlsxwriter') as w:
     b=w.book;b.formats[0].set_font_name('Calibri');b.formats[0].set_font_size(10);F=lambda **k:b.add_format({'font_name':'Calibri','font_size':10,**k})
     H=F(bold=True,bg_color='#DCE6E7');N=F(num_format='#,##0');T=F();W=F(text_wrap=True,valign='top');TI=F(bold=True,font_color='#3C6E71')

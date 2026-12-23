@@ -39,14 +39,16 @@ d['MOTIVO_ARANCEL']=d.MOTIVO_ARANCEL.str.replace('0%','0 %',regex=False)
 M=d.MOTIVO_ARANCEL.where(~exp,'No aplica (exportación)')
 mal=(~exp)&(d.CON_ACUERDO!='Con acuerdo')&M.str.startswith('Con acuerdo')
 print('motivo corregido',mal.sum(),d[mal]['FOB DOLAR'].sum())
-M=M.mask(mal&(d.DERECHO>0),'Pagó arancel').mask(mal&(d.DERECHO<=0),'No pagó arancel (motivo sin identificar)')
+NOV='ARANCEL_NOV_2022_ESTIMADO_GS'  # solo 2022, ver python/arancel_nov_2022.py
+pago=d.DERECHO+(d[NOV].fillna(0) if NOV in d else 0)
+M=M.mask(mal&(pago>0),'Pagó arancel').mask(mal&(pago<=0),'No pagó arancel (motivo sin identificar)')
 d['SITUACION_ARANCEL']=M
 p=d.POSICION.str.replace('.','',regex=False)
 d['NCM_8']=p.str[:4]+'.'+p.str[4:6]+'.'+p.str[6:8];d['NCM_6']=d.NCM_8.str[:7];d['NCM_4']=d.NCM_8.str[:4]
 d['FOB_USD']=d['FOB DOLAR'];d['CIF_USD']=d[['FOB DOLAR','FLETE DOLAR','SEGURO DOLAR']].sum(axis=1)
 d['VALOR_USD']=d.FOB_USD.where(exp,d.CIF_USD)
 K=['AÑO','OPERACION','NCM_8','NCM_6','NCM_4','PAIS_ORIGEN','PAIS_PROCEDENCIA_DESTINO','CON_ACUERDO','ACUERDO_','SITUACION_ARANCEL']
-g=d.groupby(K,as_index=False).agg(VALOR_USD=('VALOR_USD','sum'),FOB_USD=('FOB_USD','sum'),KILO_NETO=('KILO NETO','sum'),ARANCEL_PAGADO_GS=('DERECHO','sum'),ITEMS=('ITEMS','sum')).rename(columns={'ACUERDO_':'ACUERDO'})
+g=d.groupby(K,as_index=False).agg(VALOR_USD=('VALOR_USD','sum'),FOB_USD=('FOB_USD','sum'),KILO_NETO=('KILO NETO','sum'),ARANCEL_PAGADO_GS=('DERECHO','sum'),**({NOV:(NOV,'sum')} if NOV in d else {}),ITEMS=('ITEMS','sum')).rename(columns={'ACUERDO_':'ACUERDO'})
 g[['VALOR_USD','FOB_USD','KILO_NETO']]=g[['VALOR_USD','FOB_USD','KILO_NETO']].round(2)
 # descripciones
 D=pd.concat([S['Descripciones'] for S in R.values()]).drop_duplicates('POSICION').fillna('')
@@ -59,7 +61,7 @@ def une(L,n0=110,n=230):
 D8=D.groupby('N').P.agg(lambda s:cp(list(s)) or list(s)[0][:1])
 D6=D.groupby(D.N.str[:7]).P.agg(lambda s:cp(list(s)) or list(s)[0][:1]);D4=D.groupby(D.N.str[:4]).P.agg(lambda s:list(s)[0][:1])
 g['DESCRIPCION_8']=g.NCM_8.map(D8).map(une);g['DESCRIPCION_6']=g.NCM_6.map(D6).map(une);g['DESCRIPCION_4']=g.NCM_4.map(D4).map(une)
-g=g[['AÑO','OPERACION','NCM_8','DESCRIPCION_8','NCM_6','DESCRIPCION_6','NCM_4','DESCRIPCION_4']+K[5:8]+['ACUERDO','SITUACION_ARANCEL','VALOR_USD','FOB_USD','KILO_NETO','ARANCEL_PAGADO_GS','ITEMS']]
+g=g[['AÑO','OPERACION','NCM_8','DESCRIPCION_8','NCM_6','DESCRIPCION_6','NCM_4','DESCRIPCION_4']+K[5:8]+['ACUERDO','SITUACION_ARANCEL','VALOR_USD','FOB_USD','KILO_NETO','ARANCEL_PAGADO_GS']+([NOV] if NOV in g else [])+['ITEMS']]
 print(bruto,len(g),g.OPERACION.value_counts().to_dict(),g.isna().sum().sum(),(g=='').sum().sum())
 print(g.groupby('OPERACION')[['VALOR_USD','FOB_USD','KILO_NETO','ITEMS']].sum().to_string())
 print(g.groupby(['OPERACION','CON_ACUERDO']).VALOR_USD.sum()/1e6);print(g.SITUACION_ARANCEL.value_counts())

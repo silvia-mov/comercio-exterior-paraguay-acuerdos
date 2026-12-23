@@ -6,6 +6,8 @@
   ese mes, y el monto quedó en OTROS (comprobado contra el original de la DNIT). Se estima aparte con
   `python/arancel_nov_2022.py`, sin modificar los datos de la DNIT. Cambia solo 2022: arancel pagado, de USD 360 a 397 millones;
   ahorro estimado por los acuerdos, de USD 314 a 349 millones; importaciones con ventaja potencial, de 20,4 % a 20,5 %.
+  En los Excel de 2022 (con tablas dinámicas y completo de importaciones) se agrega la columna ARANCEL_NOV_2022_ESTIMADO_GS y se
+  corrige el motivo del arancel en las filas que figuraban sin pago (`python/excel_arancel_nov_2022.py`). El dato de la DNIT queda igual.
 - Excel nuevo por año, 2004–2026, con tablas dinámicas ya armadas (por acuerdo, por país, a 6 y a 8 dígitos):
   `docs/descargas/compacto/`, primer botón en la página de aduana. Programas en `python/compacto/`.
 - Despachos de la DNIT sin país: figuraban como Sudán (o Sudán como "sin dato") porque los dos usaban el código SD.
