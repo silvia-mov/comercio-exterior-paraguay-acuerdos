@@ -2,7 +2,7 @@
 
 En el archivo 2022_NOVIEMBRE_Nivel_Item.csv de la DNIT la columna DERECHO está en 0 en todos los ítems de importación,
 y OTROS trae unos 257.000 millones de guaraníes de más. Este programa estima el arancel de cada ítem a partir de OTROS.
-NO modifica los datos de la DNIT: guarda la estimación aparte y la usan ahorro_arancelario.py e importaciones_ventaja.py.
+NO modifica los datos de la DNIT: guarda la estimación aparte y la usan ahorro_arancelario.py, importaciones_ventaja.py y dnit_raw_por_anio.py.
 
 Cálculo propio (no es un dato de la DNIT), por ítem:
     OTROS = arancel + 0,4% x (IMPONIBLE GS + arancel + ISC + SERVICIO) + un monto chico por despacho
@@ -27,6 +27,12 @@ RAIZ = Path(__file__).resolve().parent.parent
 SALIDA = RAIZ / "config" / "arancel_nov_2022.csv"
 CLAVES = ["DESTINACION", "PAIS ORIGEN", "POSICION", "ACUERDO"]
 NUM = ["IMPONIBLE GS", "DERECHO", "ISC", "SERVICIO", "OTROS"]
+COL = "ARANCEL_NOV_2022_ESTIMADO_GS"   # columna de los Excel de 2022 (dnit_raw_por_anio.py)
+NOTA = ("Noviembre de 2022: la DNIT publicó DERECHO (arancel) en 0 en todas las importaciones de ese mes y el monto quedó sumado en "
+        "OTROS. DERECHO y OTROS están aquí tal como los publicó la DNIT. " + COL + " es una estimación propia de este proyecto, no un "
+        "dato de la DNIT: lo que OTROS tiene por encima del anticipo de 0,4%, llevado a la tasa más cercana. Arancel del año = DERECHO + "
+        + COL + "; el mismo monto está también dentro de OTROS, no sumarlo dos veces. Probado con octubre de 2022: el total difiere 0,2%; "
+        "en una fila suelta puede fallar. En las filas sin acuerdo con arancel estimado y DERECHO en 0, MOTIVO_ARANCEL dice 'Pagó arancel'.")
 
 
 def leer(ruta):

@@ -106,8 +106,8 @@ bash python/compacto/hacer.sh 2025                                    # un año
 python python/compacto/verifica.py 2025
 ```
 
-El Excel completo de importaciones de 2022 lleva un paso más, `python/excel_arancel_nov_2022.py`: la DNIT publicó en 0 el arancel
-de noviembre de ese año.
+En el Excel completo de importaciones de 2022 el arancel de noviembre, que la DNIT publicó en 0, va estimado en una columna aparte
+(`python/arancel_nov_2022.py`).
 
 La tabla dinámica la arma `python/tabla_dinamica.py` con LibreOffice (requiere `soffice` y `python3-uno`).
 

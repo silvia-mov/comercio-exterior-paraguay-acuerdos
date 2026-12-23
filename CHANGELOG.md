@@ -7,7 +7,7 @@
   `python/arancel_nov_2022.py`, sin modificar los datos de la DNIT. Cambia solo 2022: arancel pagado, de USD 360 a 397 millones;
   ahorro estimado por los acuerdos, de USD 314 a 349 millones; importaciones con ventaja potencial, de 20,4% a 20,5%.
   En los Excel de 2022 (con tablas dinámicas y completo de importaciones) se agrega la columna ARANCEL_NOV_2022_ESTIMADO_GS y se
-  corrige el motivo del arancel en las filas que figuraban sin pago (`python/excel_arancel_nov_2022.py`). El dato de la DNIT queda igual.
+  corrige el motivo del arancel en las filas que figuraban sin pago (`python/dnit_raw_por_anio.py`). El dato de la DNIT queda igual.
 - **Excel de 2025** (con tablas dinámicas y completo de importaciones): el motivo del arancel y el tipo de IVA se clasifican ítem por ítem antes de
   sumar. Antes cada fila juntaba varios ítems y quedaba con una sola etiqueta. "Pagó arancel" pasa de USD 7.394 a 7.090 millones y "Sin IVA"
   de 2.595 a 3.245 (valor imponible). Los totales, los países, los productos y los acuerdos no cambian. Faltan los demás años.

@@ -15,6 +15,8 @@ from pathlib import Path
 
 import pandas as pd
 
+import arancel_nov_2022 as nov
+
 RAIZ = Path(__file__).resolve().parent.parent
 CLAVES = ["AÑO", "OPERACION", "DESTINACION", "REGIMEN", "ADUANA", "MEDIO TRANSPORTE", "PAIS ORIGEN",
           "PAIS PROCEDENCIA/DESTINO", "USO", "UNIDAD MEDIDA ESTADISTICA", "POSICION", "ACUERDO"]
@@ -38,6 +40,8 @@ def anio(a, carpeta):
                         "--fuente", "github" if a >= 2011 else "dnit", "--destino", str(carpeta)], check=True)
     rutas = sorted(carpeta.rglob("*_Nivel_Item.csv"), key=lambda p: MESES.index(p.stem.split("_")[1]))
     partes, items, desc, meses = [], 0, [], 0
+    num = NUM + ([nov.COL] if a == 2022 else [])
+    num.insert(num.index("DERECHO") + 1, num.pop()) if a == 2022 else None
     for r in rutas:
         d = pd.read_csv(r, dtype=str, keep_default_na=False, encoding="utf-8")
         d.columns = [c.strip() for c in d.columns]
@@ -50,20 +54,27 @@ def anio(a, carpeta):
         imp = d["OPERACION"] == "IMPORTACION"
         for c in PROPIAS:
             d[c] = ""
-        d.loc[imp, "MOTIVO_ARANCEL"] = motivo_arancel(d[imp], a)[0]
+        pago = d["DERECHO"]
+        if a == 2022:      # noviembre: la DNIT publicó DERECHO en 0; la estimación va en una columna aparte
+            d[nov.COL] = 0.0
+            if "_NOVIEMBRE_" in r.name:
+                assert (d.loc[imp, "DERECHO"] == 0).all()
+                d.loc[imp, nov.COL] = nov.estimar(d[imp], d.loc[imp, "OTROS"])
+            pago = pago + d[nov.COL]
+        d.loc[imp, "MOTIVO_ARANCEL"] = motivo_arancel(d[imp].assign(DERECHO=pago[imp]), a)[0]
         d.loc[imp, "REGIMEN_TRIBUTARIO"] = regimen_tributario(d[imp], a)
         g = d.groupby(CLAVES + PROPIAS, sort=False)
-        x = g[NUM].sum()
+        x = g[num].sum()
         x["ITEMS"] = g.size()
         x["_DESP"] = g["DESPACHO CIFRADO"].agg(lambda s: set(s))
         partes.append(x)
     t = pd.concat(partes).groupby(level=list(range(len(CLAVES + PROPIAS))), sort=False)
-    out = t[NUM + ["ITEMS"]].sum()
+    out = t[num + ["ITEMS"]].sum()
     out["DESPACHOS"] = t["_DESP"].agg(lambda s: len(set().union(*s)))
     out = out.reset_index()
     descr = pd.concat(desc).drop_duplicates("POSICION")
     out = out.merge(descr, on="POSICION", how="left")
-    cols = CLAVES[:11] + DESCRIP + ["ACUERDO"] + PROPIAS + ["ITEMS", "DESPACHOS"] + NUM
+    cols = CLAVES[:11] + DESCRIP + ["ACUERDO"] + PROPIAS + ["ITEMS", "DESPACHOS"] + num
     return out[cols], items, meses
 
 
@@ -169,7 +180,7 @@ def main():
             datos["ALERTA_PESO"] = alerta_peso(datos)
             nota_listas = ""
             if op == "EXPORTACION":
-                datos = datos.drop(columns=PROPIAS)
+                datos = datos.drop(columns=PROPIAS + [c for c in datos if c == nov.COL])
             if op == "IMPORTACION":
                 fechas_listas = {k: v[1] for k, v in listas_del_anio(a).items()}
                 nota_listas = ("MOTIVO_ARANCEL (columna calculada, no viene de la DNIT; es una estimación): por qué pagó o no arancel. 'Con acuerdo' = declaró una preferencia; 'Con acuerdo, pero AEC 0%' = declaró un acuerdo pero el producto ya tiene arancel 0 para cualquier país, así que el acuerdo no le dio ventaja; 'Pagó arancel' = DERECHO > 0; "
@@ -211,6 +222,7 @@ def main():
                       f"y el {COBERTURA_BCP[a][1]}% de las importaciones del BCP. Antes de 2004 los datos abiertos están "
                       "incompletos y no se publican aquí." if a in COBERTURA_BCP else ""),
                      nota_listas,
+                     nov.NOTA if a == 2022 and op == "IMPORTACION" else "",
                      "Valores en dólares, salvo IMPONIBLE GS y los impuestos (DERECHO a OTROS), en guaraníes."]
             with pd.ExcelWriter(salida / nombre, engine="xlsxwriter") as w:
                 b = w.book
