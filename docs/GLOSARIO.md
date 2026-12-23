@@ -47,8 +47,10 @@ nombre único (`ACUERDO_CONSOLIDADO`) y a un **tipo**:
 | `SIN_ACUERDO` | No se declaró una preferencia. No quiere decir que se haya pagado arancel. | No |
 
 **"Con acuerdo" significa que el despacho declara un acuerdo preferencial** en la columna `ACUERDO` de la
-DNIT, no solo que el país socio tiene un acuerdo con Paraguay. No se encontró una definición de esa columna en
-el portal de datos abiertos (el diccionario solo da su nombre y tipo). En exportaciones, la preferencia la aplica la aduana del país de destino, y ese dato
+DNIT, no solo que el país socio tiene un acuerdo con Paraguay. El diccionario del portal de datos abiertos
+solo da el nombre y el tipo de esa columna. En 2023, la entonces Dirección Nacional de Aduanas la definió así: "es una documentación de
+facilitación del comercio" (respuesta a la [solicitud de información pública 69.246](https://informacionpublica.paraguay.gov.py/#!/ciudadano/solicitud/69246));
+no explicó qué quiere decir `SIN ACUERDO`. En exportaciones, la preferencia la aplica la aduana del país de destino, y ese dato
 no está aquí. Por ejemplo, una venta a Chile declarada `SIN ACUERDO`
 cuenta como *sin acuerdo*. Los datos no dicen el motivo.
 

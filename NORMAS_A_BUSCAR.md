@@ -45,5 +45,6 @@ normas de 2023 en adelante), histórico de la ex DNA (digesto.aduana.gov.py, ca�
 | 21 | Resolución DNA 285/2017 (exportación menor simplificada) | DSEM |
 | 22 | Normas de materiales aeronáuticos (asistencia y salvamento ya resuelto: Código Aduanero arts. 239-240) | IMAR, IDMA, ICMA, ERMA, SPA1 |
 | 23 | ~~Qué son los códigos AFC1, DAAR y TZF1~~ **Resuelto:** AFC1 = aprovisionamiento fraccionado complementario (Instructivo GGA 06/2024); DAAR = aprovisionamiento de repuestos y rancho; TZF1 = traspaso dentro de zona franca | Columna SE_CUENTA |
+| 24 | Resolución DNA 525/2006 (canon informático en importaciones menores). Figura en el histórico de la ex DNA (digesto.aduana.gov.py), que no respondió el 23/12/2026 | Columna OTROS, IM04 |
 
 Detalle con las destinaciones de cada norma: `regimenes_tributos/normas_faltantes.csv`.
