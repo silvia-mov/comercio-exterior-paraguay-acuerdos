@@ -248,16 +248,17 @@ small { font-size: max(12px, .75em); }
     <p>Los resultados de esta página y las fuentes originales, libres para usar. Si los usa, cite las fuentes (ver las notas de cada archivo).</p>
     <div class="card anual">
       <h3>Un Excel por año, listo para usar</h3>
-      <p>Cada archivo trae la hoja <b>Datos</b> (la tabla completa del año, con filtros) y la hoja <b>Notas</b> (fuente y qué es cada columna).</p>
+      <p>El primero trae <b>tablas dinámicas ya armadas</b> (por acuerdo, por país, a 6 y a 8 dígitos) para cambiar filas, columnas y filtros con un clic. Todos traen la hoja <b>Datos</b> (con filtros) y la hoja <b>Notas</b> (fuente y qué es cada columna).</p>
       <label>Año <select id="dl-anio" aria-label="Año del archivo"></select></label>
       <div class="btns">
-        <a class="btn primary" id="dl-dnit" href="descargas/dnit/DNIT_2025.xlsx" download>DNIT: por producto, país y acuerdo</a>
+        <a class="btn primary" id="dl-comp" href="descargas/compacto/DNIT_2025_compacto.xlsx" download>DNIT con tablas dinámicas</a>
+        <a class="btn" id="dl-dnit" href="descargas/dnit/DNIT_2025.xlsx" download>DNIT: por producto, país y acuerdo</a>
         <a class="btn" id="dl-bcp" href="descargas/bcp/BCP_2025.xlsx" download>BCP: por mes, producto y país</a>
         <a class="btn" id="dl-vue" href="descargas/vue/VUE_2025.xlsx" download>VUE: los 12 meses juntos</a>
         <a class="btn" id="dl-dnit-x" href="https://github.com/silvia-mov/dnit-datos-anuales/raw/main/datos/DNIT_2025_exportacion.xlsx">DNIT completo: exportaciones</a>
         <a class="btn" id="dl-dnit-m" href="https://github.com/silvia-mov/dnit-datos-anuales/raw/main/datos/DNIT_2025_importacion.xlsx">DNIT completo: importaciones</a>
       </div>
-      <p class="note">DNIT: exportaciones e importaciones sumadas por producto (NCM 8 dígitos), país y acuerdo, porque los despachos completos superan el millón de filas que admite Excel. BCP: exportaciones del SICEX a 8 dígitos. VUE: certificados de origen; origen de los datos: Ministerio de Industria y Comercio. DNIT completo: todos los regímenes y campos, sin el mes; para sumar sin contar dos veces, filtrar SE_CUENTA = SI (la mercadería que pasa por zona franca figura al entrar y al salir); la columna MOTIVO_ARANCEL explica por qué se pagó o no arancel. 2004–2010: solo DNIT completo; frente al Banco Central del Paraguay las importaciones coinciden y las exportaciones quedan entre 3% y 15% por debajo (detalle en la hoja Notas); antes de 2004 los datos abiertos están incompletos. 2026: año incompleto.</p>
+      <p class="note">DNIT con tablas dinámicas (2004–2026): exportaciones de origen paraguayo e importaciones, solo regímenes definitivos, con país de origen y de procedencia o destino, y si se pagó arancel; pesa entre 5 y 12 MB. 2026: enero a noviembre. DNIT por producto, país y acuerdo: exportaciones e importaciones sumadas por producto (NCM 8 dígitos), país y acuerdo, porque los despachos completos superan el millón de filas que admite Excel. BCP: exportaciones del SICEX a 8 dígitos. VUE: certificados de origen; origen de los datos: Ministerio de Industria y Comercio. DNIT completo: todos los regímenes y campos, sin el mes; para sumar sin contar dos veces, filtrar SE_CUENTA = SI (la mercadería que pasa por zona franca figura al entrar y al salir); la columna MOTIVO_ARANCEL explica por qué se pagó o no arancel. 2004–2010: solo los archivos de la DNIT con tablas dinámicas y completo; frente al Banco Central del Paraguay las importaciones coinciden y las exportaciones quedan entre 3% y 15% por debajo (detalle en la hoja Notas del DNIT completo); antes de 2004 los datos abiertos están incompletos. 2026: año incompleto.</p>
     </div>
     <div class="dl">
       <div class="card">
@@ -353,6 +354,7 @@ small { font-size: max(12px, .75em); }
   }
   function poner() {
     var a = sel.value;
+    document.getElementById("dl-comp").href = "descargas/compacto/DNIT_" + a + "_compacto.xlsx";
     document.getElementById("dl-dnit").href = "descargas/dnit/DNIT_" + a + ".xlsx";
     document.getElementById("dl-bcp").href = "descargas/bcp/BCP_" + a + ".xlsx";
     document.getElementById("dl-vue").href = "descargas/vue/VUE_" + a + ".xlsx";

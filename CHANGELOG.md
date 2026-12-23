@@ -2,6 +2,8 @@
 
 ## 23 de diciembre de 2026
 
+- Excel nuevo por año, 2004–2026, con tablas dinámicas ya armadas (por acuerdo, por país, a 6 y a 8 dígitos):
+  `docs/descargas/compacto/`, primer botón en la página de aduana. Programas en `python/compacto/`.
 - Despachos de la DNIT sin país: figuraban como Sudán (o Sudán como "sin dato") porque los dos usaban el código SD.
   Ahora "sin dato de país" es S/D. Los totales no cambian. El mayor monto es de importaciones de 2011 (USD 7,4 millones).
 - Buscador por país y dos Excel (exportaciones por país y utilización por socio): se rehicieron con los mismos datos

@@ -95,6 +95,17 @@ producto y país. VUE: los 12 archivos mensuales unidos, sin cambiar los valores
 python python/excel_descargas.py      # después de docs/datos_web.py y python/productos_acuerdos.py
 ```
 
+En `docs/descargas/compacto/` hay además un Excel por año (2004–2026) de la DNIT con cuatro tablas dinámicas
+(por acuerdo, por país, a 6 y a 8 dígitos), con país de origen y de procedencia o destino y la situación del arancel.
+Se rehacen desde los Excel completos del repositorio
+[dnit-datos-anuales](https://github.com/silvia-mov/dnit-datos-anuales):
+
+```bash
+python python/compacto/lee.py <carpeta datos de dnit-datos-anuales>   # todos los años
+bash python/compacto/hacer.sh 2025                                    # un año
+python python/compacto/verifica.py 2025
+```
+
 La tabla dinámica la arma `python/tabla_dinamica.py` con LibreOffice (requiere `soffice` y `python3-uno`).
 
 ## Comercio según el acuerdo usado, año por año
@@ -173,6 +184,7 @@ terceros y acuerdos ALADI. Sin electricidad (no pasa por la aduana). Detalle en 
 ├── docs/datos_web.py              # archivos para descargar desde la página (docs/datos/)
 ├── docs/descargas/                # un Excel por año y fuente, con tabla dinámica
 ├── python/excel_descargas.py      # arma esos Excel (python/tabla_dinamica.py agrega la tabla)
+├── python/compacto/               # Excel por año de la DNIT con cuatro tablas dinámicas (docs/descargas/compacto/)
 ├── datos_ejemplo/                 # muestra pequeña y real (enero 2025) para probar
 └── datos_dnit/                    # AQUÍ van sus archivos reales (no se suben a GitHub)
 ```
