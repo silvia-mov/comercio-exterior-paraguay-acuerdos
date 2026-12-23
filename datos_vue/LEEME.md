@@ -5,7 +5,7 @@ Copia de los archivos mensuales que publica la **Ventanilla Única de Exportaci�
 (<https://www.vue.gov.py/datos-de-exportaciones-con-certificados-de-origen-por-categoria-y-pais-destino/>).
 
 Una carpeta por año (2011 a 2026) con un archivo Excel por mes, **tal como está en el servidor de
-la VUE**, con su nombre original (copiados en noviembre de 2026). Pesan poco, por eso están
+la VUE**, con su nombre original (copiados en noviembre de 2026; noviembre de 2026, el 23/12/2026). Pesan poco, por eso están
 en el repositorio y no en una release.
 
 **Origen de los datos: Ministerio de Industria y Comercio.** Datos publicados por la VUE (MIC)

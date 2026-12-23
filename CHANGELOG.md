@@ -8,6 +8,8 @@
   Ahora "sin dato de país" es S/D. Los totales no cambian. El mayor monto es de importaciones de 2011 (USD 7,4 millones).
 - Buscador por país y dos Excel (exportaciones por país y utilización por socio): se rehicieron con los mismos datos
   que los CSV; no tenían la corrección de los acuerdos que no corresponden al destino.
+- **VUE**: certificados de origen de noviembre de 2026 (USD 801,7 millones) en `datos_vue/2026/` y en `VUE_2026.xlsx`.
+  Los gráficos siguen en septiembre, el último mes del BCP.
 - Otros seis Excel con el mismo atraso, rehechos desde su CSV: comercio por acuerdo, concentración, toneladas por año,
   utilización por año y productos a 4 y a 8 dígitos. Las columnas HHI y de cantidad de productos quedan como número.
 - Textos: "con acuerdo" es lo que declara el despacho (antes decía "usó efectivamente la preferencia"; el
