@@ -40,7 +40,7 @@ def main():
         "DNIT: regímenes definitivos, origen paraguayo, destino declarado en el despacho.",
         "VUE: certificados de origen (todos, con y sin preferencia), destino final.",
         "BCP: estadística oficial (SICEX), todos los regímenes, destino final; incluye electricidad (NCM 2716).",
-        "Por acuerdo: exportaciones (FOB) e importaciones (CIF) según el acuerdo usado en el despacho (DNIT); "
+        "Por acuerdo: exportaciones (FOB) e importaciones (CIF) según el acuerdo declarado en el despacho (DNIT); "
         "el año en curso tiene los meses publicados por la DNIT.",
         "Espejo: lo que los demás países declaran haber importado desde Paraguay (UN Comtrade), solo total anual.",
         "Fuentes: DNIT (datos abiertos de aduanas); VUE (origen de los datos: Ministerio de Industria y "

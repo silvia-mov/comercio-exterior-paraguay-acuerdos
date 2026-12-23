@@ -125,8 +125,8 @@ def main():
 
     notas = pd.DataFrame({"Nota": [
         "Valores en dólares: exportaciones FOB, importaciones CIF. Despachos definitivos de la DNIT.",
-        "CON_ACUERDO_USD: comercio que usó una preferencia arancelaria (MERCOSUR y demás acuerdos).",
-        "CON_ACUERDO_PCT = CON_ACUERDO_USD / TOTAL_USD: de todo lo comerciado del producto, qué parte usó un acuerdo.",
+        "CON_ACUERDO_USD: comercio que declaró una preferencia arancelaria (MERCOSUR y demás acuerdos).",
+        "CON_ACUERDO_PCT = CON_ACUERDO_USD / TOTAL_USD: de todo lo comerciado del producto, qué parte declaró un acuerdo.",
         "ACUERDO_PRINCIPAL: el acuerdo con más valor comerciado de ese producto ese año.",
         "Sale del campo 'acuerdo' de cada despacho. No se usan las listas de productos con preferencia de cada "
         "acuerdo: un % bajo puede deberse a que el producto no tiene rebaja, a que el arancel ya es cero para todos, "

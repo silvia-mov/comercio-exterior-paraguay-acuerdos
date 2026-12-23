@@ -173,7 +173,7 @@ def main():
         nom = lambda x: TILDES.get(x.title(), x.title())
         titulo(fig, t, f"En {a_comp}, con {nom(orden[0])} el {ult[orden[0]]:.0f}% usa el acuerdo; "
                f"con {nom(orden[-1])}, solo el {ult[orden[-1]]:.0f}%",
-               "Participación del comercio con acuerdo: % de lo exportado a cada país que usó una preferencia arancelaria. Los 6 socios "
+               "Participación del comercio con acuerdo: % de lo exportado a cada país que declaró una preferencia arancelaria. Los 6 socios "
                f"con más exportaciones con acuerdo (DNIT). Los números son de {a_comp}, último año completo.")
         if nota_parcial:
             fig.text(0.07, 0.01, nota_parcial, fontsize=8.5, color=t["texto2"])

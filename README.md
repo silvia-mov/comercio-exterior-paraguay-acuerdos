@@ -69,7 +69,7 @@ están en [`datos_bcp/`](datos_bcp/LEEME.md) y los datos espejo de UN Comtrade e
   <img alt="Los 12 productos con más exportaciones que usaron un acuerdo comercial" src="docs/img/productos_exportacion_light.png">
 </picture>
 
-Para cada producto (4 y 8 dígitos de la NCM) y año: cuánto se comerció, qué parte usó un acuerdo y
+Para cada producto (4 y 8 dígitos de la NCM) y año: cuánto se comerció, qué parte declaró un acuerdo y
 cuál fue el acuerdo principal. Sale directamente del campo "acuerdo" de cada despacho; no usa las
 listas de productos con preferencia de cada acuerdo, así que no dice qué productos *podrían* usar un
 acuerdo y no lo usan. En la [página web](https://silvia-mov.github.io/comercio-exterior-paraguay-acuerdos/#productos)
@@ -110,7 +110,7 @@ La tabla dinámica la arma `python/tabla_dinamica.py` con LibreOffice (requiere 
 
 ## Comercio según el acuerdo usado, año por año
 
-Un gráfico por año, de exportaciones (FOB) e importaciones (CIF) según el acuerdo usado en el despacho:
+Un gráfico por año, de exportaciones (FOB) e importaciones (CIF) según el acuerdo declarado en el despacho:
 [2011](docs/img/acuerdos_2011_light.png) · [2012](docs/img/acuerdos_2012_light.png) · [2013](docs/img/acuerdos_2013_light.png) · [2014](docs/img/acuerdos_2014_light.png) · [2015](docs/img/acuerdos_2015_light.png) · [2016](docs/img/acuerdos_2016_light.png) · [2017](docs/img/acuerdos_2017_light.png) · [2018](docs/img/acuerdos_2018_light.png) · [2019](docs/img/acuerdos_2019_light.png) · [2020](docs/img/acuerdos_2020_light.png) · [2021](docs/img/acuerdos_2021_light.png) · [2022](docs/img/acuerdos_2022_light.png) · [2023](docs/img/acuerdos_2023_light.png) · [2024](docs/img/acuerdos_2024_light.png) · [2025](docs/img/acuerdos_2025_light.png) · [2026](docs/img/acuerdos_2026_light.png) (2026: enero a septiembre). También en la [página web](https://silvia-mov.github.io/comercio-exterior-paraguay-acuerdos/#por-acuerdo), con un selector de años.
 
 Se generan con `python docs/figuras.py` a partir de `salidas/por_acuerdo/` (un resumen por año de `procesar_despachos.py`).
@@ -145,10 +145,10 @@ producen el mismo reporte (verificado con los 12 meses de 2021: mismos valores e
 
 | | Con acuerdo | Sin acuerdo | Total | % con acuerdo |
 |---|---:|---:|---:|---:|
-| **Exportaciones** (FOB) | USD 5.299 M | USD 3.578 M | USD 8.877 M | **59,7 %** |
+| **Exportaciones** (FOB) | USD 5.289 M | USD 3.588 M | USD 8.877 M | **59,6 %** |
 | **Importaciones** (CIF) | USD 3.732 M | USD 9.110 M | USD 12.842 M | **29,1 %** |
 
-<sub>"Con acuerdo" = el despacho usó una preferencia: MERCOSUR (ACE 18), acuerdos del MERCOSUR con
+<sub>"Con acuerdo" = el despacho declara una preferencia: MERCOSUR (ACE 18), acuerdos del MERCOSUR con
 terceros y acuerdos ALADI. Sin electricidad (no pasa por la aduana). Detalle en el [Glosario](docs/GLOSARIO.md).</sub>
 
 ## Estructura

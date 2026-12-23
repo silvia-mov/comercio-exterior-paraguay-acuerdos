@@ -35,8 +35,8 @@ programa. Si algo del reporte no se entiende, la respuesta debería estar aquí.
 
 ## 2. Con acuerdo y sin acuerdo
 
-Cada ítem trae en la columna `ACUERDO` de la DNIT el acuerdo comercial bajo el que **se pidió
-la preferencia arancelaria** (si se pidió). El archivo [`config/acuerdos.csv`](../config/acuerdos.csv)
+Cada ítem trae en la columna `ACUERDO` de la DNIT el acuerdo comercial **declarado en el
+despacho** (si se declaró). El archivo [`config/acuerdos.csv`](../config/acuerdos.csv)
 traduce los nombres de la DNIT (que cambian según el año: `MERCOCHILE`, `ACE 35`, etc.) a un
 nombre único (`ACUERDO_CONSOLIDADO`) y a un **tipo**:
 
@@ -59,9 +59,9 @@ Dentro del tipo `SIN_ACUERDO` el reporte distingue tres etiquetas, porque **no s
 | Etiqueta en el reporte | Qué trae la DNIT | Qué significa |
 |---|---|---|
 | **Sin acuerdo** | `SIN ACUERDO` | El despacho no declara ninguna preferencia. Es una lectura de la columna `ACUERDO`, no una definición oficial de la DNIT. No quiere decir que se haya pagado arancel: puede ser 0 % para todos, o el producto puede estar en una lista o un régimen nacional. En 2025, el 45 % del valor importado sin acuerdo no pagó arancel. |
-| **OMC (sin preferencia)** | `OMC` | La DNIT usa un código aparte, `OMC`. La OMC **no es un acuerdo preferencial** como los ACE o los TLC: lo que se aplica entre miembros de la OMC es el trato de nación más favorecida (NMF), es decir, el arancel general. Por eso se cuenta como *sin acuerdo*, pero se muestra separado. En 2021 fueron USD 70 millones de importaciones (sobre todo desde Estados Unidos, Países Bajos y México) y casi nada en exportaciones. La DNIT no publica la regla con la que asigna este código. |
+| **OMC (sin preferencia)** | `OMC` | La DNIT usa un código aparte, `OMC`. La OMC **no es un acuerdo preferencial** como los ACE o los TLC: lo que se aplica entre miembros de la OMC es el trato de nación más favorecida (NMF), es decir, el arancel general. Por eso se cuenta como *sin acuerdo*, pero se muestra separado. En 2021 fueron USD 70 millones de importaciones (sobre todo desde Estados Unidos, Países Bajos y México) y casi nada en exportaciones. No encontramos publicada la regla con la que se asigna este código. |
 | **Sin dato de acuerdo** | Celda vacía (o `NULL`, `NAN`, etc.) | El despacho **no informa** el acuerdo. No quiere decir que no se usó ninguno: el dato falta. En 2021 no hubo ningún caso. |
-| **Acuerdo que no corresponde al destino** | (se calcula) | Exportación declarada con un acuerdo que no vale para el país de destino: por ejemplo, el acuerdo del MERCOSUR hacia Singapur, el de México hacia Estados Unidos o el de Chile hacia Brasil. Son errores de carga del despacho y se cuentan como *sin acuerdo*. La lista de países de cada acuerdo está en `config/acuerdos_paises.csv` (Venezuela cuenta como MERCOSUR de 2012 a 2016). Solo se controla en exportaciones: en importaciones la DNIT da el país de procedencia, no el de origen. Entre 2011 y 2026, USD 164 millones (0,25% de lo exportado con acuerdo). |
+| **Acuerdo que no corresponde al destino** | (se calcula) | Exportación declarada con un acuerdo que no vale para el país de destino: por ejemplo, el acuerdo del MERCOSUR hacia Singapur, el de México hacia Estados Unidos o el de Chile hacia Brasil. Probablemente son errores de carga del despacho y se cuentan como *sin acuerdo*. La lista de países de cada acuerdo está en `config/acuerdos_paises.csv` (Venezuela cuenta como MERCOSUR de 2012 a 2016). Solo se controla en exportaciones: en importaciones la DNIT da el país de procedencia, no el de origen. Entre 2011 y 2026, USD 164 millones (0,25% de lo exportado con acuerdo). |
 
 ### Vacío no es lo mismo que cero
 
@@ -185,8 +185,8 @@ Las columnas de valores se eligen en [`config/columnas.csv`](../config/columnas.
 |---|---|
 | `AÑO`, `MES` | Período del despacho según la DNIT. |
 | `OPERACION` | `IMPORTACION` o `EXPORTACION`. |
-| `TIPO_ACUERDO` | `PREFERENCIAL`, `MERCOSUR_INTRAZONA` o `SIN_ACUERDO` (ver sección 2). |
-| `ACUERDO_CONSOLIDADO` | Nombre único del acuerdo usado (ver sección 2). |
+| `TIPO_ACUERDO` | `PREFERENCIAL`, `MERCOSUR_INTRAZONA` o `SIN_ACUERDO` (ver sección 2). Clasificación propia, no es una columna de la DNIT. |
+| `ACUERDO_CONSOLIDADO` | Nombre único del acuerdo declarado (ver sección 2). Lo arma este proyecto a partir de la columna `ACUERDO`. |
 | `PAIS_PROC_DEST` | País de **procedencia** (importación) o de **destino** (exportación). |
 | `PAIS_ORIGEN` | País donde se produjo la mercadería (puede diferir del de procedencia). |
 | `MEDIO_TRANSPORTE` | Camión, barcaza, avión, etc. |

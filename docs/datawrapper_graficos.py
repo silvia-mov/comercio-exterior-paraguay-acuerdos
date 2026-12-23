@@ -244,7 +244,7 @@ def acuerdos_ultimo_anio(anio=2025):
     col = {"showAsBar": True, "format": "0,0.0", "alignment": "right"}
     return grafico("acuerdos_ultimo_anio" if anio == 2025 else f"acuerdos_{anio}", "tables",
                    f"En {anio}, el {pct['EXPORTACION']:.0f}% de lo exportado y el {pct['IMPORTACION']:.0f}% de lo importado usaron un acuerdo comercial",
-                   w, {"intro": f"Comercio de Paraguay según el acuerdo usado en el despacho, {anio}. Millones de USD. Se puede ordenar "
+                   w, {"intro": f"Comercio de Paraguay según el acuerdo declarado en el despacho, {anio}. Millones de USD. Se puede ordenar "
                                 "cada columna y buscar un acuerdo. Solo acuerdos con al menos USD 1 millón en alguna de las dos columnas."
                                 + (" 2026: enero a septiembre." if anio == 2026 else ""),
                        "number-format": "0,0.[0]"},

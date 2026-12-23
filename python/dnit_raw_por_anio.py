@@ -165,7 +165,7 @@ def main():
                 motivo, fechas_listas = motivo_arancel(datos, a)
                 datos.insert(list(datos.columns).index("ACUERDO") + 1, "MOTIVO_ARANCEL", motivo)
                 datos.insert(list(datos.columns).index("MOTIVO_ARANCEL") + 1, "REGIMEN_TRIBUTARIO", regimen_tributario(datos, a))
-                nota_listas = ("MOTIVO_ARANCEL: por qué pagó o no arancel. 'Con acuerdo' = usó una preferencia; 'Con acuerdo, pero AEC 0%' = declaró un acuerdo pero el producto ya tiene arancel 0 para cualquier país, así que el acuerdo no le dio ventaja; 'Pagó arancel' = DERECHO > 0; "
+                nota_listas = ("MOTIVO_ARANCEL (columna calculada, no viene de la DNIT; es una estimación): por qué pagó o no arancel. 'Con acuerdo' = declaró una preferencia; 'Con acuerdo, pero AEC 0%' = declaró un acuerdo pero el producto ya tiene arancel 0 para cualquier país, así que el acuerdo no le dio ventaja; 'Pagó arancel' = DERECHO > 0; "
                                "'AEC 0%' = el Arancel Externo Común ya es 0; luego, si el producto está en una lista de Paraguay notificada "
                                "al MERCOSUR (Bienes de Capital, Informática y Telecomunicaciones, Excepciones, Materias Primas); si no, "
                                "'Otra ley o régimen nacional'. AEC de la versión de la NCM vigente ese año (última versión publicada hasta fin de año que contiene el código). Listas usadas (fecha de notificación): "

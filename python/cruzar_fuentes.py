@@ -201,7 +201,7 @@ def main():
         "Valores en dólares. DNIT, VUE y BCP en FOB; ESPEJO en CIF del país comprador (incluye flete y seguro).",
         "Desde 2011, el primer año con las cuatro fuentes. El año en curso usa solo los meses que tiene el BCP "
         "(columna MESES), también en la DNIT y la VUE.",
-        "UTILIZACION_PCT = DNIT con acuerdo / DNIT total: parte de lo exportado que usó una preferencia arancelaria.",
+        "UTILIZACION_PCT = DNIT con acuerdo / DNIT total: parte de lo exportado que declaró una preferencia arancelaria.",
         "CON_ACUERDO_SOBRE_BCP_PCT = DNIT con acuerdo / BCP sin electricidad (denominador oficial, más amplio: "
         "incluye todos los regímenes).",
         "Electricidad (NCM 2716): solo en el BCP y en el espejo; no pasa por la aduana ni tiene certificado de origen. "

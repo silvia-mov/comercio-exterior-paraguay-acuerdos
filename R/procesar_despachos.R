@@ -53,7 +53,7 @@ MESES_ELEGIDOS <- "TODOS"
 # Para analizar SOLO lo negociado por acuerdo, deje únicamente "PREFERENCIAL".
 TIPOS_ACUERDO_INCLUIDOS <- c("PREFERENCIAL", "MERCOSUR_INTRAZONA", "SIN_ACUERDO")
 
-# "Con acuerdo" = comercio que usó una preferencia (ver docs/GLOSARIO.md).
+# "Con acuerdo" = comercio que declaró una preferencia (ver docs/GLOSARIO.md).
 TIPOS_CON_ACUERDO <- c("PREFERENCIAL", "MERCOSUR_INTRAZONA")
 
 # En exportaciones, conservar solo mercadería de origen paraguayo

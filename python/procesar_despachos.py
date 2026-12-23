@@ -160,7 +160,7 @@ DIMENSIONES_ELEGIBLES = {"AÑO": "AÑO_INT", "MES": "MES_NUM", "OPERACION": "OPE
                          "DESCRIPCION_PRODUCTO": "DESCRIPCION_PRODUCTO"}
 MEDIDAS_ELEGIBLES = MEDIDAS + ["CONTEO_DESPACHOS", "CONTEO_ITEMS", "PRESION_ARANCELARIA_EFECTIVA_PCT",
                                "PRESION_INTERNA_EFECTIVA_PCT", "PRESION_TRIBUTARIA_TOTAL_PCT"]
-# "Con acuerdo" = comercio que usó una preferencia: acuerdos de MERCOSUR con terceros,
+# "Con acuerdo" = comercio que declaró una preferencia: acuerdos de MERCOSUR con terceros,
 # acuerdos ALADI y el propio MERCOSUR (ACE 18). Ver docs/GLOSARIO.md.
 TIPOS_CON_ACUERDO = ["PREFERENCIAL", "MERCOSUR_INTRAZONA"]
 
