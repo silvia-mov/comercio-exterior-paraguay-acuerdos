@@ -8,6 +8,9 @@
   ahorro estimado por los acuerdos, de USD 314 a 349 millones; importaciones con ventaja potencial, de 20,4 % a 20,5 %.
   En los Excel de 2022 (con tablas dinámicas y completo de importaciones) se agrega la columna ARANCEL_NOV_2022_ESTIMADO_GS y se
   corrige el motivo del arancel en las filas que figuraban sin pago (`python/excel_arancel_nov_2022.py`). El dato de la DNIT queda igual.
+- **Turismo de Compras**: la serie 2011 a 2026 se cuenta ítem por ítem y en FOB. Antes usaba filas agrupadas, que juntaban compras con y sin IVA reducido,
+  y valores CIF. En 2025 pasa de USD 3.603 a 3.167 millones (BCP: 3.154) y de 20,0 % a 18,9 % de lo importado. Los celulares de 2025 con IVA reducido
+  pasan de 98 % a 76 %. Cambian los nombres de las columnas del CSV (`python/turismo_compras_serie.py`).
 - **Aranceles de más de 35 % del valor declarado**: revisados de 1997 a noviembre de 2026 (`regimenes_tributos/arancel_alto.py`, CSV y Excel por año).
   Casi todos son ropa, calzado y pelotas de origen asiático y coinciden con el uso de valores referenciales; falta la lista oficial de valores.
   No cambia ningún dato publicado.

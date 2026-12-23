@@ -267,15 +267,15 @@ def turismo_compras():
     u = t.iloc[-1]
     return grafico("turismo_compras", "d3-lines",
                    f"Cerca de una quinta parte de lo importado entra con IVA reducido ({coma(u['PCT_TURISMO_COMPRAS'] + u['PCT_IVA_REDUCIDO_OTRO'], 1)}% en {et[u['AÑO']]})",
-                   w, {"intro": "Porcentaje del valor importado (CIF). La línea de la lista actual usa los códigos del Decreto 2063/2024; antes "
+                   w, {"intro": "Porcentaje del valor importado (FOB). La línea de la lista actual usa los códigos del Decreto 2063/2024; antes "
                                 "de 2022 los mismos productos tenían otros códigos y por eso esa línea baja, pero el total no. La línea "
-                                "punteada es el dato oficial del BCP.", "number-format": "0.0", "number-append": "%"},
+                                "punteada es el Régimen de Turismo según el BCP.", "number-format": "0.0", "number-append": "%"},
                    {"custom-colors": {"Lista actual (Decreto 2063/2024)": LILA, "Total con IVA reducido": VERDE, "BCP, Régimen de Turismo": "#3a3536"},
                     "lines": {"BCP, Régimen de Turismo": {"dash": "style2"},
                               "Total con IVA reducido": {"symbols": {"enabled": True, "on": "every", "style": "fill"}}},
                     "labeling": "right", "label-colors": True, "label-margin": 170, "y-grid-format": "0", "tooltip-number-format": "0.0",
                     "custom-range-y": [0, 30], "interpolation": "linear", "x-grid": "off", "plotHeightMode": "fixed", "plotHeightFixed": 300},
-                   (nota + " " if nota else "") + "BCP: Anexo Estadístico, Cuadro 52a.")
+                   (nota + " " if nota else "") + "BCP: Anexo Estadístico, Cuadro 52a; divide por la importación registrada, un total mayor que el de los despachos definitivos.")
 
 
 def con_y_sin_acuerdo():

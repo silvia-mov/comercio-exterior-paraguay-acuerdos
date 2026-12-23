@@ -48,8 +48,8 @@ def turismo():
         ax.set_xticks(list(d["AÑO"])[::3], [str(a) if m == 12 else f"{a}*" for a, m in zip(d["AÑO"][::3], d["MESES"][::3])])
         estilo(ax, t)
         titulo(fig, t, f"Cerca de una quinta parte de lo importado entra con IVA reducido ({coma(tot[ult.name], 0)}% en {int(ult['AÑO'])})",
-               "% de lo importado (CIF, despachos definitivos de la DNIT) que pagó IVA de hasta 2,2% de la base. "
-               "Antes de 2022 la NCM usaba otros códigos: parte del turismo de compras queda en rosa. Línea: dato oficial del BCP (FOB)." + nota)
+               "% de lo importado (FOB, despachos definitivos de la DNIT) que pagó IVA de hasta 2,2% de la base. "
+               "Antes de 2022 la NCM usaba otros códigos: parte del turismo de compras queda en rosa. Línea: Régimen de Turismo según el BCP." + nota)
         leyenda(fig, t, 0.07, 0.72, [("Lista del Decreto 2063/2024 (Turismo de Compras)", t["verde"], "■"),
                                      ("Otros con IVA reducido", t["rosa"], "■"),
                                      ("Dato del BCP: Régimen de Turismo", t["texto"], "━")])
