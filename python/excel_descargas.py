@@ -69,7 +69,7 @@ def escribir(destino, datos, notas):
 # --- DNIT: resumen por producto, país y acuerdo -------------------------------------------------
 def nombres_paises():
     p = pd.read_csv(RAIZ / "config" / "paises_dnit.csv", dtype=str, keep_default_na=False)
-    return p.drop_duplicates("codigo_dnit").set_index("codigo_dnit")["pais_dnit"]
+    return p.drop_duplicates("codigo_dnit").set_index("codigo_dnit")["pais_dnit"].replace("ESPA A", "ESPAÑA")
 
 
 def dnit(anio):
@@ -97,7 +97,8 @@ def dnit(anio):
              "VALOR_USD: valor FOB en dólares (exportaciones) o valor declarado (importaciones), como lo publica la DNIT.",
              "PESO_NETO_KG: peso neto en kilos.",
              "TIPO_ACUERDO y ACUERDO_CONSOLIDADO: preferencia arancelaria declarada en el despacho. 'OMC' y "
-             "'Sin acuerdo' pagan el arancel general.",
+             "'Sin acuerdo': no se declaró una preferencia; no quiere decir que se haya pagado arancel "
+             "(puede ser 0 % para todos, o haber una lista o un régimen nacional).",
              "PAIS: destino (exportación) o procedencia (importación), columna PAIS PROCEDENCIA/DESTINO de la DNIT. "
              "La procedencia puede ser distinta del país de origen.",
              "Código y explicación: https://github.com/silvia-mov/comercio-exterior-paraguay-acuerdos"]

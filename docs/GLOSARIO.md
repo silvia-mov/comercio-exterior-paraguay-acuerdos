@@ -44,13 +44,13 @@ nombre único (`ACUERDO_CONSOLIDADO`) y a un **tipo**:
 |---|---|:---:|
 | `MERCOSUR_INTRAZONA` | Comercio con Argentina, Brasil y Uruguay bajo el MERCOSUR (ACE 18). | Sí |
 | `PREFERENCIAL` | Acuerdos del MERCOSUR con terceros (Chile, Bolivia, Perú, Colombia, Israel, Egipto, etc.) y acuerdos ALADI (bilaterales AAP.CE 13 y 74, AAP.R 38, Preferencia Arancelaria Regional). | Sí |
-| `SIN_ACUERDO` | Sin preferencia: se pagó el arancel general (NMF / OMC). | No |
+| `SIN_ACUERDO` | No se declaró una preferencia. No quiere decir que se haya pagado arancel. | No |
 
 **"Con acuerdo" significa que el despacho declara un acuerdo preferencial** en la columna `ACUERDO` de la
 DNIT, no solo que el país socio tiene un acuerdo con Paraguay. No se encontró una definición de esa columna en
 el portal de datos abiertos (el diccionario solo da su nombre y tipo). En exportaciones, la preferencia la aplica la aduana del país de destino, y ese dato
 no está aquí. Por ejemplo, una venta a Chile declarada `SIN ACUERDO`
-(porque el exportador no presentó el certificado de origen) cuenta como *sin acuerdo*.
+cuenta como *sin acuerdo*. Los datos no dicen el motivo.
 
 ### "OMC", "Sin acuerdo" y "Sin dato de acuerdo"
 
@@ -58,7 +58,7 @@ Dentro del tipo `SIN_ACUERDO` el reporte distingue tres etiquetas, porque **no s
 
 | Etiqueta en el reporte | Qué trae la DNIT | Qué significa |
 |---|---|---|
-| **Sin acuerdo** | `SIN ACUERDO` | El despacho no pidió ninguna preferencia: se pagó el arancel general. |
+| **Sin acuerdo** | `SIN ACUERDO` | El despacho no declara ninguna preferencia. No quiere decir que se haya pagado arancel: puede ser 0 % para todos, o el producto puede estar en una lista o un régimen nacional. En 2025, el 45 % del valor importado sin acuerdo no pagó arancel. |
 | **OMC (sin preferencia)** | `OMC` | La DNIT usa un código aparte, `OMC`. La OMC **no es un acuerdo preferencial** como los ACE o los TLC: lo que se aplica entre miembros de la OMC es el trato de nación más favorecida (NMF), es decir, el arancel general. Por eso se cuenta como *sin acuerdo*, pero se muestra separado. En 2021 fueron USD 70 millones de importaciones (sobre todo desde Estados Unidos, Países Bajos y México) y casi nada en exportaciones. La DNIT no publica la regla con la que asigna este código. |
 | **Sin dato de acuerdo** | Celda vacía (o `NULL`, `NAN`, etc.) | El despacho **no informa** el acuerdo. No quiere decir que no se usó ninguno: el dato falta. En 2021 no hubo ningún caso. |
 | **Acuerdo que no corresponde al destino** | (se calcula) | Exportación declarada con un acuerdo que no vale para el país de destino: por ejemplo, el acuerdo del MERCOSUR hacia Singapur, el de México hacia Estados Unidos o el de Chile hacia Brasil. Son errores de carga del despacho y se cuentan como *sin acuerdo*. La lista de países de cada acuerdo está en `config/acuerdos_paises.csv` (Venezuela cuenta como MERCOSUR de 2012 a 2016). Solo se controla en exportaciones: en importaciones la DNIT da el país de procedencia, no el de origen. Entre 2011 y 2026, USD 164 millones (0,25% de lo exportado con acuerdo). |

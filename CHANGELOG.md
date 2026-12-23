@@ -12,7 +12,8 @@
   utilización por año y productos a 4 y a 8 dígitos. Las columnas HHI y de cantidad de productos quedan como número.
 - Textos: "con acuerdo" es lo que declara el despacho (antes decía "usó efectivamente la preferencia"; no se
   encontró una definición de esa columna en el portal de la DNIT). En las Notas de `DNIT_<año>.xlsx`, el país de las importaciones es el de
-  procedencia (decía origen). Los números no cambian.
+  procedencia (decía origen). "Sin acuerdo" ya no se explica como "se pagó el arancel general": en 2025, el 45 % del
+  valor importado sin acuerdo no pagó arancel. España ya no figura como "ESPA A". Los números no cambian.
 
 ## 10 de diciembre de 2026
 
