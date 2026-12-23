@@ -8,6 +8,9 @@
   ahorro estimado por los acuerdos, de USD 314 a 349 millones; importaciones con ventaja potencial, de 20,4 % a 20,5 %.
   En los Excel de 2022 (con tablas dinámicas y completo de importaciones) se agrega la columna ARANCEL_NOV_2022_ESTIMADO_GS y se
   corrige el motivo del arancel en las filas que figuraban sin pago (`python/excel_arancel_nov_2022.py`). El dato de la DNIT queda igual.
+- **Aranceles de más de 35 % del valor declarado**: revisados de 1997 a noviembre de 2026 (`regimenes_tributos/arancel_alto.py`, CSV y Excel por año).
+  Casi todos son ropa, calzado y pelotas de origen asiático y coinciden con el uso de valores referenciales; falta la lista oficial de valores.
+  No cambia ningún dato publicado.
 - Excel nuevo por año, 2004–2026, con tablas dinámicas ya armadas (por acuerdo, por país, a 6 y a 8 dígitos):
   `docs/descargas/compacto/`, primer botón en la página de aduana. Programas en `python/compacto/`.
 - Despachos de la DNIT sin país: figuraban como Sudán (o Sudán como "sin dato") porque los dos usaban el código SD.

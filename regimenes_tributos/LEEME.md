@@ -58,6 +58,44 @@ dejó de exigirse la legalización consular de los documentos de carga (Ley 7196
 encontramos una norma que lo diga. RENTA también cambió: 0,6 % de 2006 a septiembre de 2018, casi vacía hasta agosto de 2024
 y 1 % desde septiembre de 2024 (Turismo de Compras).
 
+## Aranceles que superan el 35 % del valor declarado
+
+El arancel más alto es 35 %, pero desde 2003 hay ítems donde DERECHO dividido por IMPONIBLE GS da más, a veces más de 100 %.
+Se revisaron todos los meses publicados de 1997 a noviembre de 2026 (`arancel_alto_por_anio.csv` y `.xlsx`, programa `arancel_alto.py`).
+De 1997 a 2002 no hay ninguno. En 2025 son 7.667 ítems de más de 35 % (1.669 de más de 100 %), con el 1,8 % del arancel del año.
+
+**Comprobado en los datos**
+
+- Desde 2008, entre el 95 y el 100 % es ropa, textiles de hogar, calzado y pelotas (capítulos 61 a 64 y NCM 9506.6).
+- En los octubres de 2010 a 2026 y en todo 2025, casi todo es de origen asiático y sin acuerdo.
+- El arancel es casi el mismo por unidad en cada producto, aunque cambie el valor declarado. Ejemplo: vestidos NCM 6204.43.00, unos
+  USD 0,92 por unidad en 2022 y en 2025, que con la tasa de 25 % equivale a un valor de USD 3,69.
+- El IVA publicado sale de ese mismo valor y no del declarado en el 89 a 99 % de los casos desde 2007 (2 % de tolerancia).
+- En los 70 productos con más casos de 2025, los ítems declarados por encima de ese valor pagan la tasa normal en el 98,7 % de los casos;
+  los declarados por debajo pagan más en el 88,4 %. No sabemos por qué el resto (11,6 %) paga la tasa normal.
+
+**Razón más probable (lectura de este proyecto): valores referenciales de la aduana**
+
+La [Resolución SET 578/2005](https://www.dnit.gov.py/documents/20123/267367/Resoluci%C3%B3n+N%C2%B0+0578_05.pdf/a46f0898-6c13-03d1-1d95-6da326407bab?t=1684192195477)
+fijó valores referenciales mínimos para prendas de vestir, calzados y balones deportivos de origen o procedencia asiática, y reemplazó a otras
+dos de 2004. Quien declara por debajo debe dar una garantía por la diferencia de tributos. La OMC describe el mismo mecanismo
+([informe de 2017, párrs. 3.21 y 3.22](https://www.wto.org/spanish/tratop_s/tpr_s/s360_s.pdf); [informe siguiente, párr. 3.17](https://www.wto.org/spanish/tratop_s/tpr_s/s463_s.pdf)):
+si el importador justifica el precio en 30 días, la garantía se devuelve. Las fechas también encajan: en ropa los casos aparecen desde septiembre
+de 2004 y aumentan desde noviembre de 2009. En 2016, año de la Resolución DNA 323/2016, sube el valor de 10 de 18 productos comparables.
+
+La tasa no sería mayor: sería la misma, aplicada sobre un valor más alto que el que figura en IMPONIBLE GS.
+
+**Otras razones, en pocos casos**
+
+- Valor declarado de centavos por toda la carga (posible error de carga): en 2025, camisas por USD 0,04 dan más de 800.000 %.
+  Los ítems de más de 1.000 % son 40 en 2025.
+- De 2004 a 2006, cerca de la mitad no se explica así y abarca electrónica, máquinas y otros productos. No identificamos el motivo.
+
+**Por verificar**
+
+- La lista de valores por producto: no encontramos el anexo de ninguna resolución, así que no pudimos comparar valor por valor.
+- Si DERECHO incluye garantías que después se devuelven. Los datos no lo dicen.
+
 ## Cobros y regímenes especiales (por ley)
 
 `Cobros_y_regimenes_especiales.xlsx`: 45 cobros, regímenes que los bajan o eximen y listas del arancel, con la norma,
