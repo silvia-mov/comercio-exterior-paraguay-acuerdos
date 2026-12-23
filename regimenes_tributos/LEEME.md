@@ -30,9 +30,9 @@ Las 27 restantes no tuvieron despachos en 2025.
 **Normas:** todas las citas sin asterisco se leyeron en el texto. Código Aduanero (Ley 2422/04,
 publicado en el digesto aduanero de la DNIT): regímenes, exenciones y tasa de valoración del 0,5 %
 (arts. 263 y 393). IVA, ISC y anticipo de IRE: Ley 6380/19 y Decretos 3107, 3109 y 3182 de 2019.
-Maquila: Ley 7547/25. Una norma con asterisco (*) todavía no se tiene: faltan, sobre todo, el
-Decreto 4672/05 completo, el decreto del arancel, la Ley 523/95 y qué agrupa "Otros". La lista
-está en `normas_faltantes.csv`.
+Maquila: Ley 7547/25. Una norma con asterisco (*) no se leyó para armar esta
+tabla. Varias ya se consiguieron (carpeta `normas/` y release `normas_aduanas`) y falta revisar la cita.
+Las que siguen sin aparecer están en `normas_faltantes.csv`; la principal duda es qué agrupa "Otros".
 
 ## Cobros y regímenes especiales (por ley)
 
