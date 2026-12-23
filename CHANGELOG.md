@@ -42,8 +42,8 @@
   utilización por año y productos a 4 y a 8 dígitos. Las columnas HHI y de cantidad de productos quedan como número.
 - Textos: "con acuerdo" es lo que declara el despacho (antes decía "usó efectivamente la preferencia"; el
   portal de la DNIT no define esa columna; se agregó al glosario lo que Aduanas respondió en 2023). En las Notas de `DNIT_<año>.xlsx`, el país de las importaciones es el de
-  procedencia (decía origen). "Sin acuerdo" ya no se explica como "se pagó el arancel general": en 2025, el 45% del
-  valor importado sin acuerdo no pagó arancel. España ya no figura como "ESPA A". En toda la página, "usar un acuerdo"
+  procedencia (decía origen). "Sin acuerdo" ya no se explica como "se pagó el arancel general": en 2025, el 47% del
+  valor importado sin acuerdo no pagó arancel (contado ítem por ítem). España ya no figura como "ESPA A". En toda la página, "usar un acuerdo"
   es declararlo en el despacho, y se aclara qué columnas calcula este proyecto y no vienen de la DNIT.
   README: exportaciones con acuerdo de 2021, USD 5.289 M (decía 5.299, sin la corrección de noviembre). Los demás números no cambian.
 
