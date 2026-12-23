@@ -23,7 +23,8 @@ FONDO = PatternFill("solid", fgColor="DCE6E7")
 
 
 def a_numero(col):
-    if TEXTO.search(col.name):
+    # HHI_PRODUCTOS_... y PRODUCTOS_CON_... son cantidades, no códigos
+    if TEXTO.search(col.name) and not re.match(r"HHI_|PRODUCTOS_", col.name):
         return col
     n = pd.to_numeric(col, errors="coerce")
     return n if n.notna().sum() == col.replace("", pd.NA).notna().sum() else col

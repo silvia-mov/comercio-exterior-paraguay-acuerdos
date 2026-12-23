@@ -6,6 +6,8 @@
   Ahora "sin dato de país" es S/D. Los totales no cambian. El mayor monto es de importaciones de 2011 (USD 7,4 millones).
 - Buscador por país y dos Excel (exportaciones por país y utilización por socio): se rehicieron con los mismos datos
   que los CSV; no tenían la corrección de los acuerdos que no corresponden al destino.
+- Otros seis Excel con el mismo atraso, rehechos desde su CSV: comercio por acuerdo, concentración, toneladas por año,
+  utilización por año y productos a 4 y a 8 dígitos. Las columnas HHI y de cantidad de productos quedan como número.
 
 ## 10 de diciembre de 2026
 
