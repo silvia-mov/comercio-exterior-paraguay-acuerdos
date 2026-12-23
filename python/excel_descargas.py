@@ -80,7 +80,7 @@ def dnit(anio):
     desc = pd.read_csv(RAIZ / "salidas" / "productos" / f"descripciones_ncm_{anio}.csv", dtype=str)
     desc = desc.drop_duplicates("NCM").set_index("NCM")["DESCRIPCION_COMPLETA"].map(descripcion_legible)
     filas = len(d)
-    d["PAIS"] = d["CODIGO_PAIS"].map(nombres_paises()).fillna(d["CODIGO_PAIS"])
+    d["PAIS"] = d["CODIGO_PAIS"].map(nombres_paises()).fillna(d["CODIGO_PAIS"]).replace("S/D", "SIN DATO DE PAIS")
     d["PARTIDA"] = d["NCM"].str[:4]
     d["DESCRIPCION"] = d["NCM"].map(desc)
     meses = int(d["MESES"].max())

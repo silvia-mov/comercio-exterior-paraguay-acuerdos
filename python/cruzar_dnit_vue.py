@@ -114,9 +114,9 @@ def resumen_dnit_anio(carpeta, anio, regimenes_si, acuerdos):
     if sin.any():
         tabla = codigos_por_nombre()
         d.loc[sin, "CODIGO_PAIS"] = d.loc[sin, "DNIT_NOMBRE_PAIS"].map(normalizar).map(tabla)
-        # Despachos sin país de destino: se conservan como "SD" (sin dato) para no perder su valor
+        # Despachos sin país de destino: se conservan como "S/D" (sin dato; "SD" es Sudán)
         vacio = d["DNIT_NOMBRE_PAIS"].str.strip() == ""
-        d.loc[vacio, "CODIGO_PAIS"] = "SD"
+        d.loc[vacio, "CODIGO_PAIS"] = "S/D"
         d.loc[vacio, "DNIT_NOMBRE_PAIS"] = "SIN DATO DE PAIS"
         faltan = sorted(d.loc[d["CODIGO_PAIS"].isna(), "DNIT_NOMBRE_PAIS"].unique())
         if faltan:

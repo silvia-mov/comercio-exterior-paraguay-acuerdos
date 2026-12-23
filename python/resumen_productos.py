@@ -52,7 +52,7 @@ def resumen_anio(carpeta, anio):
     if sin.any():
         nombres = d.loc[sin, "PAIS_PROC_DEST"].str.replace(r"^[A-Z0-9]{2} - ", "", regex=True)
         d.loc[sin, "CODIGO_PAIS"] = nombres.map(normalizar).map(codigos_por_nombre())
-        d.loc[sin & (nombres.str.strip() == ""), "CODIGO_PAIS"] = "SD"
+        d.loc[sin & (nombres.str.strip() == ""), "CODIGO_PAIS"] = "S/D"   # "SD" es Sudán
     d["CODIGO_PAIS"] = d["CODIGO_PAIS"].fillna("??")
     d = pd_dnit.marcar_acuerdo_no_corresponde(d)
     d["NCM"] = d["POSICION_NCM"].str.replace(r"\D", "", regex=True).str[:8].replace("", "sin_dato")

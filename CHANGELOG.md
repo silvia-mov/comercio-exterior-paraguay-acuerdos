@@ -1,5 +1,12 @@
 # Versiones
 
+## 23 de diciembre de 2026
+
+- Despachos de la DNIT sin país: figuraban como Sudán (o Sudán como "sin dato") porque los dos usaban el código SD.
+  Ahora "sin dato de país" es S/D. Los totales no cambian. El mayor monto es de importaciones de 2011 (USD 7,4 millones).
+- Buscador por país y dos Excel (exportaciones por país y utilización por socio): se rehicieron con los mismos datos
+  que los CSV; no tenían la corrección de los acuerdos que no corresponden al destino.
+
 ## 10 de diciembre de 2026
 
 - Excel anuales completos de la DNIT (dnit-datos-anuales) desde 2004 (antes 2011). Comparados con el BCP, las

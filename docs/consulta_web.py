@@ -37,7 +37,7 @@ NOMBRES = {
     "CIUDAD DEL VATICANO": "Ciudad del Vaticano", "COSTA DE MARFIL": "Costa de Marfil",
     "ANTILLAS NEERLANDESAS": "Antillas Neerlandesas", "CURACAO": "Curazao", "REUNION": "Reunión",
     "RUMANIA": "Rumania", "PAPUA NUEVA GUINEA": "Papúa Nueva Guinea", "SAN PEDRO Y MIQUELON": "San Pedro y Miquelón",
-    "TAHITI": "Tahití", "HONG KONG": "Hong Kong", "SRI LANKA": "Sri Lanka", "TRINIDAD Y TOBAGO": "Trinidad y Tobago",
+    "TAHITI": "Tahití", "SUDAN": "Sudán", "HONG KONG": "Hong Kong", "SRI LANKA": "Sri Lanka", "TRINIDAD Y TOBAGO": "Trinidad y Tobago",
     "ANTIGUA Y BARBUDA": "Antigua y Barbuda", "GUINEA BISSAU": "Guinea-Bisáu", "ISLAS MARSHALL": "Islas Marshall",
 }
 EXCLUIR = {"PARAGUAY", "SIN DATO DE PAIS", "ZA FRCA GLOBAL", "ZA FRCA TRANSTRADE", "REGIONES POLARES"}
