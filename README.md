@@ -31,7 +31,7 @@ Por país, por producto y por acuerdo, con una [página web](https://silvia-mov.
 </picture>
 
 La **tasa de utilización** es la parte de lo exportado cuyo despacho declara una preferencia de un
-acuerdo comercial: pasó de **40 % en 2011 a 56–65 % desde 2016**. Se calcula con los despachos de
+acuerdo comercial: pasó de **40% en 2011 a 56–65% desde 2016**. Se calcula con los despachos de
 la DNIT (numerador y denominador de la misma fuente). 2026: enero a septiembre.
 
 ### Las cuatro fuentes coinciden
@@ -48,8 +48,8 @@ la DNIT (numerador y denominador de la misma fuente). 2026: enero a septiembre.
 | **BCP** (SICEX) | Estadística oficial: todos los regímenes, destino final, incluye electricidad | NCM 8 dígitos |
 | **Espejo** (UN Comtrade) | Lo que cada país declara haber comprado a Paraguay (CIF) | SA 6 dígitos |
 
-Sin electricidad, la DNIT queda entre el 94 % y el 101 % del total oficial del BCP en todos los
-años, y el espejo entre el 94 % y el 106 %: los datos abiertos de aduanas sirven para medir el
+Sin electricidad, la DNIT queda entre el 94% y el 101% del total oficial del BCP en todos los
+años, y el espejo entre el 94% y el 106%: los datos abiertos de aduanas sirven para medir el
 comercio. La VUE se aparta en 2022 (valores atípicos en sus archivos) y desde 2023 cubre menos.
 
 ```bash
@@ -148,8 +148,8 @@ producen el mismo reporte (verificado con los 12 meses de 2021: mismos valores e
 
 | | Con acuerdo | Sin acuerdo | Total | % con acuerdo |
 |---|---:|---:|---:|---:|
-| **Exportaciones** (FOB) | USD 5.289 M | USD 3.588 M | USD 8.877 M | **59,6 %** |
-| **Importaciones** (CIF) | USD 3.732 M | USD 9.110 M | USD 12.842 M | **29,1 %** |
+| **Exportaciones** (FOB) | USD 5.289 M | USD 3.588 M | USD 8.877 M | **59,6%** |
+| **Importaciones** (CIF) | USD 3.732 M | USD 9.110 M | USD 12.842 M | **29,1%** |
 
 <sub>"Con acuerdo" = el despacho declara una preferencia: MERCOSUR (ACE 18), acuerdos del MERCOSUR con
 terceros y acuerdos ALADI. Sin electricidad (no pasa por la aduana). Detalle en el [Glosario](docs/GLOSARIO.md).</sub>

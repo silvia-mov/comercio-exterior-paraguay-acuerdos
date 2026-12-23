@@ -35,7 +35,7 @@ cod={v:k for k,v in P.items()};cod.update({pais(x):x[:2] for x in S if re.match(
 t=pd.DataFrame({'TIPO_ACUERDO':a.map(A.tipo),'ACUERDO_CONSOLIDADO':d.ACUERDO_,'OPERACION':d.OPERACION,'CODIGO_PAIS':d.PAIS_PROCEDENCIA_DESTINO.map(cod).fillna('??'),'AÑO_INT':d['AÑO']})
 BI={n_:c_ for n_,c_ in EX.values()};bi=t.ACUERDO_CONSOLIDADO.isin(BI);t0=t[bi].copy();t=PD.marcar_acuerdo_no_corresponde(t.copy());ok=t0.ACUERDO_CONSOLIDADO.map(BI)==t0.CODIGO_PAIS;t.loc[t0.index[ok],'ACUERDO_CONSOLIDADO']=t0.ACUERDO_CONSOLIDADO[ok];nc=t.ACUERDO_CONSOLIDADO!=d.ACUERDO_;0 and print('no corresponde',d[nc].groupby(['ACUERDO_','PAIS_PROCEDENCIA_DESTINO'])['FOB DOLAR'].sum().to_string())
 d['ACUERDO_']=t.ACUERDO_CONSOLIDADO;d.loc[nc,'CON_ACUERDO']='Sin acuerdo'
-d['MOTIVO_ARANCEL']=d.MOTIVO_ARANCEL.str.replace('0%','0 %',regex=False)
+d['MOTIVO_ARANCEL']=d.MOTIVO_ARANCEL.str.replace('0 %','0%',regex=False)
 M=d.MOTIVO_ARANCEL.where(~exp,'No aplica (exportación)')
 mal=(~exp)&(d.CON_ACUERDO!='Con acuerdo')&M.str.startswith('Con acuerdo')
 print('motivo corregido',mal.sum(),d[mal]['FOB DOLAR'].sum())

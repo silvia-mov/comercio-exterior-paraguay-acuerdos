@@ -19,12 +19,12 @@ repositorio no está asociado al Ministerio ni cuenta con su participación o ap
 | Listas | Qué es cada lista del PDF (BK, BIT, LNE, AUT, AZ*, Decisiones CMC 08/22, 37/07, 29/15 y 30/15) |
 | Arancel | Una fila por línea arancelaria: AEC, ANV, diferencia ANV − AEC y control con la NCM de noviembre 2026 |
 | Historia_BK, Historia_BIT, Historia_LNE | Códigos de cada lista según las notificaciones de Paraguay al MERCOSUR, 2018 a enero 2026 |
-| Materias_primas | Códigos del Régimen de Materias Primas por año, 2018 a 2025 (arancel 0 % dentro del régimen) |
+| Materias_primas | Códigos del Régimen de Materias Primas por año, 2018 a 2025 (arancel 0% dentro del régimen) |
 | Estructura | Todas las filas del PDF en orden (partidas, subpartidas, ítems, códigos y desgloses) |
 | NCM_nov2026 | NCM de noviembre 2026 de SAREM (`../NCM_2026_11.xlsx`), solo para control |
 
-Resultado: el 38 % de las líneas tiene un ANV menor que el AEC (8,2 puntos menos en promedio),
-el 61 % igual y 38 líneas mayor.
+Resultado: el 38% de las líneas tiene un ANV menor que el AEC (8,2 puntos menos en promedio),
+el 61% igual y 38 líneas mayor.
 
 ## Controles
 
@@ -32,7 +32,7 @@ el 61 % igual y 38 líneas mayor.
    distintos se revisaron en el PDF y son cambios reales.
 2. Con la notificación de Paraguay al 31/07/2025: las listas BK (1.257), BIT (361) y LNE (715)
    coinciden código por código y arancel por arancel.
-3. Con la Decisión CMC 08/22 (rebaja del 10 %): 1.089 de 1.095 líneas cumplen ANV = AEC × 0,9.
+3. Con la Decisión CMC 08/22 (rebaja del 10%): 1.089 de 1.095 líneas cumplen ANV = AEC × 0,9.
    Las 6 restantes están anotadas en la hoja Leeme del Excel.
 
 ## Programas

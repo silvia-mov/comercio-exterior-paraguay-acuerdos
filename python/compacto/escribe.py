@@ -23,7 +23,7 @@ f"En exportaciones, solo mercadería de origen paraguayo. Las reexportaciones de
 'CON_ACUERDO y ACUERDO: acuerdo declarado en el despacho. OMC cuenta como sin acuerdo. Sin dato: el despacho no informa acuerdo.',
 'En importaciones muestra la preferencia pedida al ingresar a Paraguay. En exportaciones es el acuerdo declarado al salir; la preferencia se aplica en la aduana del país de destino.',
 'Acuerdo que no corresponde al destino: exportaciones declaradas con un acuerdo que no rige con ese país. Cuentan como sin acuerdo.',
-'SITUACION_ARANCEL (solo importaciones): si pagó arancel, entró con acuerdo o no pagó por otro motivo. "Con acuerdo, pero AEC 0 %": el arancel general ya era cero, así que el acuerdo no daba ventaja. Salvo el pago y el acuerdo, los motivos son una estimación propia.',
+'SITUACION_ARANCEL (solo importaciones): si pagó arancel, entró con acuerdo o no pagó por otro motivo. "Con acuerdo, pero AEC 0%": el arancel general ya era cero, así que el acuerdo no daba ventaja. Salvo el pago y el acuerdo, los motivos son una estimación propia.',
 'VALOR_USD: FOB en exportaciones y CIF (FOB más flete y seguro) en importaciones. FOB_USD: valor FOB en ambos casos.',
 'KILO_NETO: peso neto en kilos, como figura en la DNIT; puede haber errores de carga. ARANCEL_PAGADO_GS: derecho aduanero en guaraníes.',
 'ITEMS: cantidad de ítems de despacho sumados en la fila (un despacho puede tener varios ítems).',
@@ -34,7 +34,7 @@ f"En exportaciones, solo mercadería de origen paraguayo. Las reexportaciones de
 'Código y explicación: https://github.com/silvia-mov/comercio-exterior-paraguay-acuerdos']
 if 'ARANCEL_NOV_2022_ESTIMADO_GS' in g:
     i=[k for k,x in enumerate(n) if x.startswith('KILO_NETO')][0]+1
-    n[i:i]=['Noviembre de 2022: la DNIT publicó el arancel en 0 en todas las importaciones de ese mes, y ARANCEL_PAGADO_GS lo deja así. ARANCEL_NOV_2022_ESTIMADO_GS es una estimación propia de lo que falta, no un dato de la DNIT (sale de la columna OTROS, donde quedó sumado). Arancel del año = la suma de las dos columnas. Probado con octubre de 2022: el total difiere 0,2 %; en una fila suelta puede fallar. SITUACION_ARANCEL ya tiene en cuenta esta estimación.']
+    n[i:i]=['Noviembre de 2022: la DNIT publicó el arancel en 0 en todas las importaciones de ese mes, y ARANCEL_PAGADO_GS lo deja así. ARANCEL_NOV_2022_ESTIMADO_GS es una estimación propia de lo que falta, no un dato de la DNIT (sale de la columna OTROS, donde quedó sumado). Arancel del año = la suma de las dos columnas. Probado con octubre de 2022: el total difiere 0,2%; en una fila suelta puede fallar. SITUACION_ARANCEL ya tiene en cuenta esta estimación.']
 with pd.ExcelWriter(W+f'comp/DNIT_{Y}_compacto.xlsx',engine='xlsxwriter') as w:
     b=w.book;b.formats[0].set_font_name('Calibri');b.formats[0].set_font_size(10);F=lambda **k:b.add_format({'font_name':'Calibri','font_size':10,**k})
     H=F(bold=True,bg_color='#DCE6E7');N=F(num_format='#,##0');T=F();W=F(text_wrap=True,valign='top');TI=F(bold=True,font_color='#3C6E71')

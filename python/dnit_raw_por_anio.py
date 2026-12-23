@@ -18,6 +18,7 @@ import pandas as pd
 RAIZ = Path(__file__).resolve().parent.parent
 CLAVES = ["AÑO", "OPERACION", "DESTINACION", "REGIMEN", "ADUANA", "MEDIO TRANSPORTE", "PAIS ORIGEN",
           "PAIS PROCEDENCIA/DESTINO", "USO", "UNIDAD MEDIDA ESTADISTICA", "POSICION", "ACUERDO"]
+PROPIAS = ["MOTIVO_ARANCEL", "REGIMEN_TRIBUTARIO"]   # calculadas aquí, no vienen de la DNIT (solo importaciones)
 DESCRIP = ["RUBRO", "DESC CAPITULO", "DESC PARTIDA", "DESC POSICION"]
 NUM = ["CANTIDAD ESTADISTICA", "KILO NETO", "KILO BRUTO", "FOB DOLAR", "FLETE DOLAR", "SEGURO DOLAR",
        "IMPONIBLE DOLAR", "IMPONIBLE GS", "AJUSTE A INCLUIR", "AJUSTE A DEDUCIR",
@@ -45,18 +46,24 @@ def anio(a, carpeta):
         items += len(d)
         meses += 1
         desc.append(d.drop_duplicates("POSICION")[["POSICION"] + DESCRIP])
-        g = d.groupby(CLAVES, sort=False)
+        # El motivo del arancel y el IVA se clasifican ítem por ítem, antes de agrupar: así ninguna fila mezcla casos distintos
+        imp = d["OPERACION"] == "IMPORTACION"
+        for c in PROPIAS:
+            d[c] = ""
+        d.loc[imp, "MOTIVO_ARANCEL"] = motivo_arancel(d[imp], a)[0]
+        d.loc[imp, "REGIMEN_TRIBUTARIO"] = regimen_tributario(d[imp], a)
+        g = d.groupby(CLAVES + PROPIAS, sort=False)
         x = g[NUM].sum()
         x["ITEMS"] = g.size()
         x["_DESP"] = g["DESPACHO CIFRADO"].agg(lambda s: set(s))
         partes.append(x)
-    t = pd.concat(partes).groupby(level=list(range(len(CLAVES))), sort=False)
+    t = pd.concat(partes).groupby(level=list(range(len(CLAVES + PROPIAS))), sort=False)
     out = t[NUM + ["ITEMS"]].sum()
     out["DESPACHOS"] = t["_DESP"].agg(lambda s: len(set().union(*s)))
     out = out.reset_index()
     descr = pd.concat(desc).drop_duplicates("POSICION")
     out = out.merge(descr, on="POSICION", how="left")
-    cols = CLAVES[:11] + DESCRIP + ["ACUERDO", "ITEMS", "DESPACHOS"] + NUM
+    cols = CLAVES[:11] + DESCRIP + ["ACUERDO"] + PROPIAS + ["ITEMS", "DESPACHOS"] + NUM
     return out[cols], items, meses
 
 
@@ -161,10 +168,10 @@ def main():
                          datos["DESTINACION"].map(CUENTA).fillna("NO"))
             datos["ALERTA_PESO"] = alerta_peso(datos)
             nota_listas = ""
+            if op == "EXPORTACION":
+                datos = datos.drop(columns=PROPIAS)
             if op == "IMPORTACION":
-                motivo, fechas_listas = motivo_arancel(datos, a)
-                datos.insert(list(datos.columns).index("ACUERDO") + 1, "MOTIVO_ARANCEL", motivo)
-                datos.insert(list(datos.columns).index("MOTIVO_ARANCEL") + 1, "REGIMEN_TRIBUTARIO", regimen_tributario(datos, a))
+                fechas_listas = {k: v[1] for k, v in listas_del_anio(a).items()}
                 nota_listas = ("MOTIVO_ARANCEL (columna calculada, no viene de la DNIT; es una estimación): por qué pagó o no arancel. 'Con acuerdo' = declaró una preferencia; 'Con acuerdo, pero AEC 0%' = declaró un acuerdo pero el producto ya tiene arancel 0 para cualquier país, así que el acuerdo no le dio ventaja; 'Pagó arancel' = DERECHO > 0; "
                                "'AEC 0%' = el Arancel Externo Común ya es 0; luego, si el producto está en una lista de Paraguay notificada "
                                "al MERCOSUR (Bienes de Capital, Informática y Telecomunicaciones, Excepciones, Materias Primas); si no, "
@@ -184,12 +191,14 @@ def main():
                      "Fuente: Dirección Nacional de Ingresos Tributarios (DNIT), https://datosabiertos.aduana.gov.py. Elaboración propia.",
                      f"{int(datos['ITEMS'].sum()):,} ítems de despacho agrupados en {len(datos):,} filas.".replace(",", "."),
                      "Se sumaron los ítems que coinciden en todos los campos, salvo los que cambian en cada despacho: número de despacho, "
-                     "oficialización, cancelación, mes, ítem, cotización, canal, mercadería y marca.",
+                     "oficialización, cancelación, mes, ítem, cotización, canal, mercadería y marca."
+                     + (" MOTIVO_ARANCEL y REGIMEN_TRIBUTARIO se calculan en cada ítem antes de sumar: una fila nunca mezcla casos distintos."
+                        if op == "IMPORTACION" else ""),
                      "No se filtró ningún régimen ni se agrupó ningún acuerdo: están todas las operaciones (incluidos depósitos, tránsitos, "
                      "zonas francas, admisiones temporales).",
                      "IMPORTANTE, columna SE_CUENTA: para sumar el comercio sin contar dos veces, filtrar SE_CUENTA = SI (solo regímenes "
                      "definitivos). La mercadería que pasa por una zona franca figura al entrar (ZF01, SE_CUENTA = NO) y al salir al país "
-                     "(ZF2I, SE_CUENTA = SI). Ej.: celulares 8517.13 en 2023: USD 3.100 millones sumando todo, 1.722 con SE_CUENTA = SI "
+                     "(ZF2I, SE_CUENTA = SI). Ej.: celulares 8517.13 en 2023: USD 3.034 millones sumando todo, 1.687 con SE_CUENTA = SI "
                      "(cifra oficial de Paraguay en UN Comtrade: 1.729 CIF). La hoja 'Regímenes' explica cada código.",
                      "Hoja 'Descripciones': textos de cada POSICION (los del primer ítem). Hoja 'Regímenes': nombre de cada código DESTINACION.",
                      "Se quitaron TOTAL (= DERECHO + ISC + SERVICIO + RENTA + IVA + OTROS), los ajustes a incluir/deducir y el kilo bruto.",

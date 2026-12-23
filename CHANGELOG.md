@@ -5,13 +5,16 @@
 - **Arancel de noviembre de 2022**: el archivo de la DNIT trae la columna DERECHO en 0 en los 96.387 ítems de importación de
   ese mes, y el monto quedó en OTROS (comprobado contra el original de la DNIT). Se estima aparte con
   `python/arancel_nov_2022.py`, sin modificar los datos de la DNIT. Cambia solo 2022: arancel pagado, de USD 360 a 397 millones;
-  ahorro estimado por los acuerdos, de USD 314 a 349 millones; importaciones con ventaja potencial, de 20,4 % a 20,5 %.
+  ahorro estimado por los acuerdos, de USD 314 a 349 millones; importaciones con ventaja potencial, de 20,4% a 20,5%.
   En los Excel de 2022 (con tablas dinámicas y completo de importaciones) se agrega la columna ARANCEL_NOV_2022_ESTIMADO_GS y se
   corrige el motivo del arancel en las filas que figuraban sin pago (`python/excel_arancel_nov_2022.py`). El dato de la DNIT queda igual.
+- **Excel de 2025** (con tablas dinámicas y completo de importaciones): el motivo del arancel y el tipo de IVA se clasifican ítem por ítem antes de
+  sumar. Antes cada fila juntaba varios ítems y quedaba con una sola etiqueta. "Pagó arancel" pasa de USD 7.394 a 7.090 millones y "Sin IVA"
+  de 2.595 a 3.245 (valor imponible). Los totales, los países, los productos y los acuerdos no cambian. Faltan los demás años.
 - **Turismo de Compras**: la serie 2011 a 2026 se cuenta ítem por ítem y en FOB. Antes usaba filas agrupadas, que juntaban compras con y sin IVA reducido,
-  y valores CIF. En 2025 pasa de USD 3.603 a 3.167 millones (BCP: 3.154) y de 20,0 % a 18,9 % de lo importado. Los celulares de 2025 con IVA reducido
-  pasan de 98 % a 76 %. Cambian los nombres de las columnas del CSV (`python/turismo_compras_serie.py`).
-- **Aranceles de más de 35 % del valor declarado**: revisados de 1997 a noviembre de 2026 (`regimenes_tributos/arancel_alto.py`, CSV y Excel por año).
+  y valores CIF. En 2025 pasa de USD 3.603 a 3.167 millones (BCP: 3.154) y de 20,0% a 18,9% de lo importado. Los celulares de 2025 con IVA reducido
+  pasan de 98% a 76%. Cambian los nombres de las columnas del CSV (`python/turismo_compras_serie.py`).
+- **Aranceles de más de 35% del valor declarado**: revisados de 1997 a noviembre de 2026 (`regimenes_tributos/arancel_alto.py`, CSV y Excel por año).
   Casi todos son ropa, calzado y pelotas de origen asiático y coinciden con el uso de valores referenciales; falta la lista oficial de valores.
   No cambia ningún dato publicado.
 - Excel nuevo por año, 2004–2026, con tablas dinámicas ya armadas (por acuerdo, por país, a 6 y a 8 dígitos):
@@ -23,11 +26,11 @@
 - **Normas**: `NORMAS_A_BUSCAR.md` separa lo que falta de lo ya conseguido. Se agregan las resoluciones DNA 448/2014,
   136/2018, 550/2022, 908/2022 y la parte II de la 1252/2020. La norma de la remesa expresa de importación (IRE1 a
   IRE3) es la 448/2014; la 136/2018, que se citaba antes, es de exportación.
-- **Tributos por régimen**: la columna OTROS de las importaciones coincide con el anticipo del IRE de 0,4 % (prueba con los
+- **Tributos por régimen**: la columna OTROS de las importaciones coincide con el anticipo del IRE de 0,4% (prueba con los
   12 meses de 2025). Antes decía que se pagaban los dos por separado. Es lectura de este proyecto; la DNIT no define la columna.
-  La hoja de control se rehízo ítem por ítem: antes usaba filas agrupadas, que mezclaban tasas (OTROS pasa de 90,6 % a 77,8 %
-  del valor importado que lo pagó, y RENTA fuera de Turismo de Compras de 4,2 % a 0,8 %).
-- **OTROS y RENTA desde 1997**: hoja nueva `OTROS_y_RENTA_por_periodo` y `regimenes_tributos/otros_por_periodo.csv`. El 0,4 % en OTROS
+  La hoja de control se rehízo ítem por ítem: antes usaba filas agrupadas, que mezclaban tasas (OTROS pasa de 90,6% a 77,8%
+  del valor importado que lo pagó, y RENTA fuera de Turismo de Compras de 4,2% a 0,8%).
+- **OTROS y RENTA desde 1997**: hoja nueva `OTROS_y_RENTA_por_periodo` y `regimenes_tributos/otros_por_periodo.csv`. El 0,4% en OTROS
   aparece recién en octubre de 2018; hasta octubre de 2023 lleva además un monto chico por despacho; antes la columna era otra cosa.
 - **Canon informático**: se agrega la escala general (Res. DNA 549/2014), que también alcanza a las exportaciones. Antes decía
   que la exportación general no pagaba.
@@ -39,7 +42,7 @@
   utilización por año y productos a 4 y a 8 dígitos. Las columnas HHI y de cantidad de productos quedan como número.
 - Textos: "con acuerdo" es lo que declara el despacho (antes decía "usó efectivamente la preferencia"; el
   portal de la DNIT no define esa columna; se agregó al glosario lo que Aduanas respondió en 2023). En las Notas de `DNIT_<año>.xlsx`, el país de las importaciones es el de
-  procedencia (decía origen). "Sin acuerdo" ya no se explica como "se pagó el arancel general": en 2025, el 45 % del
+  procedencia (decía origen). "Sin acuerdo" ya no se explica como "se pagó el arancel general": en 2025, el 45% del
   valor importado sin acuerdo no pagó arancel. España ya no figura como "ESPA A". En toda la página, "usar un acuerdo"
   es declararlo en el despacho, y se aclara qué columnas calcula este proyecto y no vienen de la DNIT.
   README: exportaciones con acuerdo de 2021, USD 5.289 M (decía 5.299, sin la corrección de noviembre). Los demás números no cambian.
@@ -47,7 +50,7 @@
 ## 10 de diciembre de 2026
 
 - Excel anuales completos de la DNIT (dnit-datos-anuales) desde 2004 (antes 2011). Comparados con el BCP, las
-  importaciones coinciden (98–101 %) y las exportaciones quedan entre 85 % y 97 % (nota en cada archivo); antes de
+  importaciones coinciden (98–101%) y las exportaciones quedan entre 85% y 97% (nota en cada archivo); antes de
   2004 los datos abiertos están incompletos. El selector de año de la página de aduana llega a 2004 (solo «DNIT completo»).
 - Recuadro nuevo «¿Cuántas empresas exportan y cuántas siguen?» con la Exporter Dynamics Database del Banco Mundial
   (`python/edd_exportadores.py`, gráfico de Datawrapper 2i68P, datos en CSV y Excel).
@@ -59,13 +62,13 @@
 
 ## 20 de noviembre de 2026
 
-- Página de aduana: Turismo de Compras completo (anticipo IRE 1 %, reemplaza al Decreto 1931/2019); 98 % de los
-  celulares en 2025 (antes decía 92 %, con datos previos a la regeneración); ejemplo de celulares 2023 actualizado
+- Página de aduana: Turismo de Compras completo (anticipo IRE 1%, reemplaza al Decreto 1931/2019); 98% de los
+  celulares en 2025 (antes decía 92%, con datos previos a la regeneración); ejemplo de celulares 2023 actualizado
   (3.100 / 1.722 / 1.729); lista de 4 pasos; fecha de corte; glosario de regímenes; gráficos de IVA reducido 2011–2026
   y del doble conteo (`python/turismo_compras_serie.py`, `docs/figuras_turismo.py`).
 - Página: "participación del comercio con acuerdo" (no es la tasa de utilización de preferencias de los estudios,
   que divide por el comercio elegible); comparación contra las exportaciones registradas del BCP (sin reexportaciones).
-- Importaciones con **ventaja arancelaria potencial** (`python/importaciones_ventaja.py`): sin AEC 0 % ni productos que,
+- Importaciones con **ventaja arancelaria potencial** (`python/importaciones_ventaja.py`): sin AEC 0% ni productos que,
   importados sin acuerdo ese año, casi no pagaron arancel. Gráfico nuevo 2011–2025.
 - AEC de la versión de la NCM vigente cada año (`config/aec_por_anio.csv.gz`, 63 versiones de SAREM).
 - 2026 hasta septiembre en toda la página; títulos con el último año completo (2025).

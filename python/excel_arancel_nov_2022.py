@@ -20,8 +20,8 @@ CLAVES = ["AÑO", "OPERACION", "DESTINACION", "ADUANA", "MEDIO TRANSPORTE", "PAI
           "UNIDAD MEDIDA ESTADISTICA", "POSICION", "ACUERDO"]
 NOTA = ("Noviembre de 2022: la DNIT publicó DERECHO (arancel) en 0 en todas las importaciones de ese mes y el monto quedó sumado en "
         "OTROS. DERECHO y OTROS están aquí tal como los publicó la DNIT. " + COL + " es una estimación propia de este proyecto, no un "
-        "dato de la DNIT: lo que OTROS tiene por encima del anticipo de 0,4 %, llevado a la tasa más cercana. Arancel del año = DERECHO + "
-        + COL + "; el mismo monto está también dentro de OTROS, no sumarlo dos veces. Probado con octubre de 2022: el total difiere 0,2 %; "
+        "dato de la DNIT: lo que OTROS tiene por encima del anticipo de 0,4%, llevado a la tasa más cercana. Arancel del año = DERECHO + "
+        + COL + "; el mismo monto está también dentro de OTROS, no sumarlo dos veces. Probado con octubre de 2022: el total difiere 0,2%; "
         "en una fila suelta puede fallar. En las filas sin acuerdo con arancel estimado y DERECHO en 0, MOTIVO_ARANCEL dice 'Pagó arancel'.")
 
 

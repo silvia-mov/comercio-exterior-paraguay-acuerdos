@@ -6,7 +6,7 @@ Uso (desde la raíz del repositorio), con los archivos mensuales en datos_dnit/<
 
 Se cuenta ítem por ítem (no por filas agrupadas, que juntan compras con y sin IVA reducido) y en FOB, como el BCP.
 Solo despachos definitivos. La DNIT no tiene un campo que diga "Turismo de Compras": se deduce del IVA.
-TURISMO_COMPRAS: IVA de hasta 2,2 % de la base imponible, en productos de la lista del Decreto 2063/2024.
+TURISMO_COMPRAS: IVA de hasta 2,2% de la base imponible, en productos de la lista del Decreto 2063/2024.
 IVA_REDUCIDO_OTRO: lo mismo, en productos que no están en la lista con los códigos de hoy (antes de 2022 la NCM usaba otros).
 No incluye las compras a intermediarias (art. 11 del decreto): figuran con IVA en 0 y la DNIT no las identifica.
 """

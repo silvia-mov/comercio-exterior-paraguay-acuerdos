@@ -98,7 +98,7 @@ def dnit(anio):
              "PESO_NETO_KG: peso neto en kilos.",
              "TIPO_ACUERDO y ACUERDO_CONSOLIDADO: preferencia arancelaria declarada en el despacho. 'OMC' y "
              "'Sin acuerdo': no se declaró una preferencia; no quiere decir que se haya pagado arancel "
-             "(puede ser 0 % para todos, o haber una lista o un régimen nacional).",
+             "(puede ser 0% para todos, o haber una lista o un régimen nacional).",
              "PAIS: destino (exportación) o procedencia (importación), columna PAIS PROCEDENCIA/DESTINO de la DNIT. "
              "La procedencia puede ser distinta del país de origen.",
              "Código y explicación: https://github.com/silvia-mov/comercio-exterior-paraguay-acuerdos"]

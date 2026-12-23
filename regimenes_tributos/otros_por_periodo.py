@@ -5,8 +5,8 @@ Uso (desde la raíz del repositorio), con los archivos mensuales en datos_dnit/<
 
 Cada año que se corre reemplaza sus filas en regimenes_tributos/otros_por_periodo.csv. Los años con un cambio a mitad de
 año van partidos (CORTES). Solo importaciones definitivas, un ítem por fila.
-Base de las tasas: IMPONIBLE GS + DERECHO + ISC + SERVICIO, sin IVA. Coincide con 0,4 % = diferencia de hasta 1 %
-(mínimo 50 guaraníes). Excedente: OTROS del despacho menos 0,4 % de su base, solo en despachos que llegan al 0,4 %.
+Base de las tasas: IMPONIBLE GS + DERECHO + ISC + SERVICIO, sin IVA. Coincide con 0,4% = diferencia de hasta 1%
+(mínimo 50 guaraníes). Excedente: OTROS del despacho menos 0,4% de su base, solo en despachos que llegan al 0,4%.
 """
 import sys
 from concurrent.futures import ProcessPoolExecutor

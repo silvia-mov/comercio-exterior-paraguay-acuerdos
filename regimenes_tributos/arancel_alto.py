@@ -1,11 +1,11 @@
-"""Importaciones cuyo arancel supera el tope del 35 % del valor declarado, por año, y prueba de los valores referenciales.
+"""Importaciones cuyo arancel supera el tope del 35% del valor declarado, por año, y prueba de los valores referenciales.
 
 Uso (desde la raíz del repositorio), con los archivos mensuales en datos_dnit/<año> (python/descargar_dnit.py):
     python regimenes_tributos/arancel_alto.py 2003-2026
 
 Prueba: si la aduana liquidó sobre un valor de referencia (V) y no sobre el declarado, V = DERECHO / tasa normal del producto,
-y el IVA publicado tiene que dar 10 % de (V + DERECHO + ISC + SERVICIO), con hasta 2 % de diferencia. En Turismo de Compras el
-IVA es más bajo (entre 1,3 % y 1,55 % de esa base). Tasa normal: la más repetida del producto (8 dígitos) en el año, hasta 35 %.
+y el IVA publicado tiene que dar 10% de (V + DERECHO + ISC + SERVICIO), con hasta 2% de diferencia. En Turismo de Compras el
+IVA es más bajo (entre 1,3% y 1,55% de esa base). Tasa normal: la más repetida del producto (8 dígitos) en el año, hasta 35%.
 Solo importaciones definitivas con arancel, un ítem por fila. Noviembre de 2022 no entra: la DNIT publicó DERECHO en 0.
 """
 import sys
@@ -18,7 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from completar_cobros import CARPETA, RAIZ, leer_mes  # noqa: E402
 
 SALIDA = CARPETA / "arancel_alto_por_anio.csv"
-TOPE = 35.5  # 35 % más el redondeo
+TOPE = 35.5  # 35% más el redondeo
 
 
 def pct(x):

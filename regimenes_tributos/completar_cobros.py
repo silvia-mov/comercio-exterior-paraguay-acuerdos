@@ -62,17 +62,17 @@ def control(d):
     w = d["IMPONIBLE DOLAR"]
     iva = d["IVA"] / d["IMPONIBLE GS"]
     rtc_ncm = set(pd.read_csv(RAIZ / "config" / "lista_rtc.csv", dtype=str)["NCM"])
-    # Turismo de Compras: producto de la lista del decreto con IVA de hasta 2,2 % de la base (python/dnit_raw_por_anio.py).
+    # Turismo de Compras: producto de la lista del decreto con IVA de hasta 2,2% de la base (python/dnit_raw_por_anio.py).
     rtc = (iva > 0) & (iva <= 0.022) & d["POSICION"].str.replace(".", "", regex=False).str.strip().str[:8].isin(rtc_ncm)
     filas = []
     for nombre, col, m, norma in [
-        ("Servicio de valoración", "SERVICIO", None, "Ley 2422/2004, arts. 263 y 393 a) (0,5 %)"),
-        ("Otros (en la importación)", "OTROS", None, "La DNIT no define la columna. Coincide con el anticipo del IRE de 0,4 % "
+        ("Servicio de valoración", "SERVICIO", None, "Ley 2422/2004, arts. 263 y 393 a) (0,5%)"),
+        ("Otros (en la importación)", "OTROS", None, "La DNIT no define la columna. Coincide con el anticipo del IRE de 0,4% "
          "(Decreto 3182/2019, art. 87): ver hoja OTROS_y_RENTA_2025. Lectura de este proyecto"),
-        ("IVA, tasa general y reducida", "IVA", ~rtc & (iva > 0.03), "Ley 6380/2019, art. 90 (10 % y 5 %)"),
-        ("IVA de Turismo de Compras", "IVA", rtc, "Decreto 2063/2024, art. 7 (10 % sobre el 12,5 % de la base = 1,25 %)"),
+        ("IVA, tasa general y reducida", "IVA", ~rtc & (iva > 0.03), "Ley 6380/2019, art. 90 (10% y 5%)"),
+        ("IVA de Turismo de Compras", "IVA", rtc, "Decreto 2063/2024, art. 7 (10% sobre el 12,5% de la base = 1,25%)"),
         ("RENTA fuera de lo marcado como Turismo de Compras", "RENTA", ~rtc, "Ver hoja OTROS_y_RENTA_2025"),
-        ("RENTA, Turismo de Compras", "RENTA", rtc, "Decreto 2063/2024, art. 7 (1 %)"),
+        ("RENTA, Turismo de Compras", "RENTA", rtc, "Decreto 2063/2024, art. 7 (1%)"),
     ]:
         m = (d[col] > 0) if m is None else (m & (d[col] > 0))
         tasa = d.loc[m, col] / d.loc[m, "IMPONIBLE GS"] * 100
@@ -99,12 +99,12 @@ def otros_y_renta(d):
         return filas
 
     si = pd.Series(True, index=d.index)
-    ire, inter = "Decreto 3182/2019, art. 87", "Decreto 2063/2024, art. 11 (IVA de 10 % sobre el 7,5 % de la base)"
-    filas = tabla("OTROS", [("0,4 %", ire, 0.004 * base, si), ("0,75 %", inter, 0.0075 * base, si),
-                            ("0,4 % + 0,75 %", f"{ire}; {inter}", 0.0115 * base, si),
-                            ("0,4 % + 0,25 % del imponible, en carnes", f"{ire}; Ley 808/1996, art. 14 c), y Res. CIEFA 3/2021",
+    ire, inter = "Decreto 3182/2019, art. 87", "Decreto 2063/2024, art. 11 (IVA de 10% sobre el 7,5% de la base)"
+    filas = tabla("OTROS", [("0,4%", ire, 0.004 * base, si), ("0,75%", inter, 0.0075 * base, si),
+                            ("0,4% + 0,75%", f"{ire}; {inter}", 0.0115 * base, si),
+                            ("0,4% + 0,25% del imponible, en carnes", f"{ire}; Ley 808/1996, art. 14 c), y Res. CIEFA 3/2021",
                              0.004 * base + 0.0025 * d["IMPONIBLE GS"], carne)])
-    filas += tabla("RENTA", [("1 %", "Decreto 2063/2024, art. 7", 0.01 * base, si), ("0,4 %", ire, 0.004 * base, si)])
+    filas += tabla("RENTA", [("1%", "Decreto 2063/2024, art. 7", 0.01 * base, si), ("0,4%", ire, 0.004 * base, si)])
     return filas, int(((d["OTROS"] > 0) & (d["RENTA"] > 0)).sum())
 
 
@@ -393,7 +393,7 @@ def main():
     for f in filas:
         ho.append(f)
     for t in ["Importaciones definitivas de 2025 (12 meses), un ítem por fila. Base de cada fórmula: valor imponible + arancel + ISC + "
-              "servicio de valoración, sin IVA. Coincide = diferencia de hasta 1 % (mínimo 50 guaraníes).",
+              "servicio de valoración, sin IVA. Coincide = diferencia de hasta 1% (mínimo 50 guaraníes).",
               f"Ítems con OTROS y RENTA a la vez: {ambos:,}.".replace(",", "."),
               "La coincidencia con las fórmulas es un cálculo. Que OTROS sea el anticipo del IRE es lectura de este proyecto: la DNIT "
               "no explica qué conceptos suma esa columna. Otros años: hoja OTROS_y_RENTA_por_periodo. En las exportaciones OTROS es otra cosa (carne y zona franca).",
@@ -409,16 +409,16 @@ def main():
     # Hoja: las mismas columnas desde 1997 (otros_por_periodo.py).
     hp = wb.create_sheet("OTROS_y_RENTA_por_periodo")
     hp.append(["Año", "Período", "Ítems de importación", "% de ítems con OTROS", "OTROS (millones de Gs.)", "Tasa más común de OTROS (% de la base)",
-               "% de ítems con esa tasa", "% de ítems que coincide con 0,4 %", "% de despachos que llega a 0,4 %",
-               "Excedente mediano por despacho sobre 0,4 % (Gs.)", "% de ítems con RENTA", "RENTA (millones de Gs.)",
+               "% de ítems con esa tasa", "% de ítems que coincide con 0,4%", "% de despachos que llega a 0,4%",
+               "Excedente mediano por despacho sobre 0,4% (Gs.)", "% de ítems con RENTA", "RENTA (millones de Gs.)",
                "Tasa más común de RENTA (% de la base)", "% de ítems con esa tasa"])
     serie = pd.read_csv(CARPETA / "otros_por_periodo.csv", encoding="utf-8-sig")
     for f in serie.astype(object).where(serie.notna(), None).values.tolist():
         hp.append(f)
     for t in ["Importaciones definitivas, un ítem por fila. Base: valor imponible + arancel + ISC + servicio de valoración, sin IVA. Tasas "
-              "redondeadas a dos decimales. Coincide = diferencia de hasta 1 % (mínimo 50 guaraníes). El excedente se calcula solo si más "
-              "de la mitad de los despachos llega al 0,4 %; hasta 1999 varios llegan por montos fijos en despachos chicos, no por esa tasa.",
-              "El 0,4 % aparece en octubre de 2018, cuando lo creó el Decreto 332/2018 (leído en un sitio privado; falta la copia oficial); "
+              "redondeadas a dos decimales. Coincide = diferencia de hasta 1% (mínimo 50 guaraníes). El excedente se calcula solo si más "
+              "de la mitad de los despachos llega al 0,4%; hasta 1999 varios llegan por montos fijos en despachos chicos, no por esa tasa.",
+              "El 0,4% aparece en octubre de 2018, cuando lo creó el Decreto 332/2018 (leído en un sitio privado; falta la copia oficial); "
               "lo mantuvo el Decreto 3182/2019, art. 87. Antes OTROS es otra cosa: no identificamos qué cobro.",
               "De octubre de 2018 a octubre de 2023 hay además un monto chico por despacho. Desaparece en noviembre de 2023, cuando dejó de "
               "exigirse la legalización consular de los documentos de carga (Ley 7196/2023). No encontramos una norma que los vincule.",
@@ -449,14 +449,14 @@ def main():
     for c in le["A"]:
         if c.value in ("Agregado en el repositorio (20/11/2026)",):
             c.font = Font(name="Arial", bold=True)
-    # Formato del repositorio: Calibri 10 y "0,5 %" con espacio.
+    # Formato del repositorio: Calibri 10 y porcentaje pegado al número.
     for hoja in wb:
         for celda_ in (c for f_ in hoja.iter_rows() for c in f_ if c.value is not None):
             letra = copy(celda_.font)
             celda_.font = Font(name="Calibri", size=letra.sz if (letra.sz or 10) > 11 else 10, bold=letra.b, italic=letra.i,
                                color=letra.color, underline=letra.u)
             if isinstance(celda_.value, str) and not celda_.value.startswith("="):
-                celda_.value = re.sub(r"(\d)%(?![0-9A-Za-z])", r"\1 %", celda_.value)
+                celda_.value = re.sub(r"(\d)[ \u00a0]%", r"\1%", celda_.value)
     for nombre in ("ISC_Decreto_3109", "Control_DNIT_2025", "OTROS_y_RENTA_2025", "OTROS_y_RENTA_por_periodo"):
         for c in wb[nombre][1]:
             c.fill = VERDE

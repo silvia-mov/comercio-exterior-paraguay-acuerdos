@@ -15,7 +15,7 @@ anteriores a 2023. El histórico de la ex DNA (digesto.aduana.gov.py) no respond
 
 | Prioridad | Norma | Para qué | Destinaciones | Dónde se buscó |
 |---|---|---|---|---|
-| 1 | Qué conceptos suma la DNIT en OTROS y en RENTA | Confirmar lo que muestran los datos: OTROS coincide con el anticipo de 0,4 % desde octubre de 2018 (Decreto 332/2018, falta la copia oficial) y RENTA con el 1 % de Turismo de Compras desde septiembre de 2024; antes de octubre de 2018 no sabemos qué cobro es OTROS | IC04, IC09, IM04, IM05, IC20 y demás importaciones | Consulta a la DNIT (pedido de información pública) |
+| 1 | Qué conceptos suma la DNIT en OTROS y en RENTA | Confirmar lo que muestran los datos: OTROS coincide con el anticipo de 0,4% desde octubre de 2018 (Decreto 332/2018, falta la copia oficial) y RENTA con el 1% de Turismo de Compras desde septiembre de 2024; antes de octubre de 2018 no sabemos qué cobro es OTROS | IC04, IC09, IM04, IM05, IC20 y demás importaciones | Consulta a la DNIT (pedido de información pública) |
 | 1 | Valores referenciales de prendas, calzados y pelotas, con sus anexos: Resoluciones DNA 323/2016, 460/2016 y 1474/2019, la de 2009 (la OMC cita la 526/2009 y la prensa la 521/2009) y el anexo de la SET 578/2005 | Comparar los valores con los que muestran los datos y saber si DERECHO incluye garantías devueltas (`regimenes_tributos/LEEME.md`) | Importaciones de los capítulos 61 a 64 y NCM 9506.6 | El digesto de la ex DNA no respondió el 23/12/2026; el texto de la 578/2005 está en la DNIT, sin el anexo |
 | 2 | RG DNIT 14/2024 (aprovisionamiento a bordo) | Procedimiento. El Decreto 1952/2024 y el Instructivo GGA 06/2024 ya están en normas/ | AB01, AFC1, DAAB, DAAR, ICAB | No se encontró en el portal de la DNIT ni en la web abierta; pedido de información pública o Gaceta Oficial |
 | 2 | Resolución DNA 515/2015 (remesa expresa) | La página de la DNIT la menciona como adecuación del tratamiento tributario; posible cambio posterior a la Res. DNA 448/2014 | IRE1, IRE2, IRE3, IRE4 | Buscador de la DNIT; falta leerla |
@@ -32,7 +32,7 @@ anteriores a 2023. El histórico de la ex DNA (digesto.aduana.gov.py) no respond
 | Decreto 4672/2005 (reglamento) y sus cambios: Decretos 1394/2014, 859/2023, 1952/2024 y 3465/2025 | Detalle de cada régimen | Release (F02 a F06) |
 | Turismo de Compras: Decretos 2063/2024, 2167/2024 y 3237/2025, y RG DNIT 26/2025 | Identificarlo en los datos | Release (F47) |
 | Vehículos eléctricos: Leyes 4601/2012, 5183/2014 y 6925/2022, y Decreto 11.288/2013 | Arancel 0 en autos y motos eléctricos | Release (F26) |
-| Servicio de valoración (0,5 %): Ley 2422/2004, arts. 263 y 393 inc. a) | Columna SERVICIO | `normas/` |
+| Servicio de valoración (0,5%): Ley 2422/2004, arts. 263 y 393 inc. a) | Columna SERVICIO | `normas/` |
 | Ley 4033/2010 (Arancel Consular) y Ley 7196/2023, que deroga una parte | Columna OTROS | Release (F08 y F09) |
 | Ley 1095/1984 | Tope del arancel | `normas/`. El archivo F07 de la release trae otra ley (1095/1997, forestal) |
 | Decretos del Arancel Nacional de 2022 a 2026 | Arancel por NCM | Release (F10 a F19) |
@@ -40,7 +40,7 @@ anteriores a 2023. El histórico de la ex DNA (digesto.aduana.gov.py) no respond
 | Ley 77/1992 (insulina y medicamentos oncológicos) y Ley 2018/2002 (vehículos y maquinaria usados) | Exoneraciones e importación de usados | Release |
 | Ley 523/1995 y Decretos 15.554/1996, 19.461/2002 y 21.309/2003 | Zonas francas | `normas/` |
 | Ley 1295/1998 | Leasing: IML1, IML2, ICL1, ECL1 | `normas/` y release (F30) |
-| Ley 808/1996, art. 14 inc. c), y Resolución CIEFA 3/2021 | Cobro de 0,25 % sobre la carne exportada | `normas/` |
+| Ley 808/1996, art. 14 inc. c), y Resolución CIEFA 3/2021 | Cobro de 0,25% sobre la carne exportada | `normas/` |
 | Maquila: Leyes 1064/1997 y 7547/2025, y Decretos 9585/2000 y 5714/2026 | Regímenes de maquila | `normas/` y release (F36 y F46) |
 | Resolución DNA 448/2014: remesa expresa, **importación** | IRE1 a IRE3. Documentos y envíos de hasta USD 100: libres de tributos (arts. 14 y 15); de USD 100 a 1.000: pagan (art. 16) | `normas/` (copia más liviana; [original](https://www.dnit.gov.py/documents/20123/1096541/Resolucion-448-2014.pdf/313015fe-1009-8120-b758-a6eb38630651)) |
 | Resolución DNA 136/2018: remesa expresa, **exportación** | ERE1 a ERE3 | `normas/` |
