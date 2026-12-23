@@ -1,8 +1,8 @@
 Prioridad,Norma,Para qué,Destinaciones,Dónde buscar
-1,Qué cobros suma la DNIT en OTROS en la importación,"Cerca de 0,4 % del valor en aduana en casi todos los ítems; puede incluir el canon informático, el Arancel Consular (Ley 4033/2010, en parte derogada por la Ley 7196) u otras tasas","IC04, IC09, IM04, IM05, IC20 y demás importaciones",Consultar a la DNIT
-1,Resolución DNA 525/2006 (canon informático en importaciones menores),Monto del canon; posible parte de la columna OTROS,IM04,No se encontró en el buscador de la DNIT; histórico de la ex DNA (digesto.aduana.gov.py)
-1,Resolución de Hacienda posterior a 1998 con el monto del canon informático,Monto del canon en el despacho general; posible parte de la columna OTROS,IC04 y otras importaciones a consumo,No se encontró; Ministerio de Economía y Finanzas
-2,Convenciones de Viena sobre relaciones diplomáticas y consulares (leyes aprobatorias),El Código Aduanero art. 238 remite a los convenios para el trato tributario,"ID04, ID09",No se encontró en la BACN ni en la Gaceta; Ministerio de Relaciones Exteriores
-3,RG DNIT 14/2024 (aprovisionamiento a bordo),Procedimiento; el Instructivo GGA 06/2024 ya está en normas/,"AB01, AFC1, DAAB, DAAR, ICAB",No se encontró en el portal de la DNIT
-3,Resolución DNA 285/2017 (DSEM),Exportación menor simplificada,DSEM,No se encontró en el buscador de la DNIT; histórico de la ex DNA
-3,Norma de materiales aeronáuticos reemplazados y mantenimiento de aeronaves,Qué se paga,"IMAR, IDMA, ICMA, ERMA, SPA1",Digesto de la DNIT o DINAC
+1,Qué conceptos suma la DNIT en OTROS y en RENTA,"Confirmar lo que muestran los datos de 2025: OTROS coincide con el anticipo del IRE de 0,4 % y RENTA con el 1 % de Turismo de Compras","IC04, IC09, IM04, IM05, IC20 y demás importaciones",Consulta a la DNIT (pedido de información pública)
+2,RG DNIT 14/2024 (aprovisionamiento a bordo),Procedimiento. El Decreto 1952/2024 y el Instructivo GGA 06/2024 ya están en normas/,"AB01, AFC1, DAAB, DAAR, ICAB",No se encontró en el portal de la DNIT ni en la web abierta; pedido de información pública o Gaceta Oficial
+2,Resolución DNA 515/2015 (remesa expresa),La página de la DNIT la menciona como adecuación del tratamiento tributario; posible cambio posterior a la Res. DNA 448/2014,"IRE1, IRE2, IRE3, IRE4",Buscador de la DNIT; falta leerla
+3,Resolución MH 1119/1998 (monto del canon informático),"Antecedente. La escala actual es la de la Res. DNA 549/2014, que la cita",Importaciones y exportaciones,No se encontró en la DNIT ni en la web abierta; pedido de información pública o Gaceta Oficial
+3,Ley 608/1995 y Ley 1685/2001 (matriculación de vehículos),Guardar el PDF. El archivo F31 de la release normas_aduanas trae otra ley (2257/2003),IC03,Texto en Justia; BACN (no respondió el 23/12/2026)
+3,Instructivo 04/2022 (reexportación desde depósito),Procedimiento,EC09,No se encontró en la DNIT
+3,Norma de suministros y provisiones aéreos,Qué se paga,SPA1,Digesto de la DNIT o DINAC

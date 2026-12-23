@@ -11,6 +11,14 @@
 - **Normas**: `NORMAS_A_BUSCAR.md` separa lo que falta de lo ya conseguido. Se agregan las resoluciones DNA 448/2014,
   136/2018, 550/2022, 908/2022 y la parte II de la 1252/2020. La norma de la remesa expresa de importación (IRE1 a
   IRE3) es la 448/2014; la 136/2018, que se citaba antes, es de exportación.
+- **Tributos por régimen**: la columna OTROS de las importaciones coincide con el anticipo del IRE de 0,4 % (prueba con los
+  12 meses de 2025). Antes decía que se pagaban los dos por separado. Es lectura de este proyecto; la DNIT no define la columna.
+  La hoja de control se rehízo ítem por ítem: antes usaba filas agrupadas, que mezclaban tasas (OTROS pasa de 90,6 % a 77,8 %
+  del valor importado que lo pagó, y RENTA fuera de Turismo de Compras de 4,2 % a 0,8 %).
+- **Canon informático**: se agrega la escala general (Res. DNA 549/2014), que también alcanza a las exportaciones. Antes decía
+  que la exportación general no pagaba.
+- **Normas nuevas** en `normas/`: Res. DNA 525/2006, 549/2014, 131/2017 y 285/2017, Leyes 90/1969 y 91/1969, y RG DNIT 30/2025.
+  Zonas francas pasa de "suspendido" a "exento" (Ley 523/1995). Se avisa que dos archivos de la release traen otra ley (F07 y F31).
 - **VUE**: certificados de origen de noviembre de 2026 (USD 801,7 millones) en `datos_vue/2026/` y en `VUE_2026.xlsx`.
   Los gráficos siguen en septiembre, el último mes del BCP.
 - Otros seis Excel con el mismo atraso, rehechos desde su CSV: comercio por acuerdo, concentración, toneladas por año,

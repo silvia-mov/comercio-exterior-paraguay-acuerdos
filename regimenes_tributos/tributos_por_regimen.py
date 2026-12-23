@@ -151,7 +151,9 @@ def excel(anio):
         "'Coincide' si lo que no paga cobró menos de 0,5 % de la base, si lo que paga cobró 1 % o más, "
         "y si lo parcial cobró menos de 5 %. El servicio de valoración y 'Otros' se dejan aparte porque "
         "se cobran también en algunos regímenes suspensivos.",
-        "La DNIT publica el impuesto por ítem; 'Otros' junta varios conceptos que no se pueden separar.",
+        "La DNIT no define la columna 'Otros'. En las importaciones de 2025 coincide con el anticipo de renta de 0,4 % (Decreto "
+        "3182/2019, art. 87) y 'Anticipo de renta' coincide con el 1 % de Turismo de Compras (Decreto 2063/2024). Es lectura de este "
+        "proyecto: ver la hoja OTROS_y_RENTA_2025 de Cobros_y_regimenes_especiales.xlsx.",
         "La tasa promedio de arancel o IVA es menor que la tasa legal porque incluye bienes con 0 %, "
         "exoneraciones (Ley 7548/25 art. 4, ex Ley 60/90) y bienes con IVA del 5 %.",
         "Norma con asterisco (*): no se leyó para armar esta tabla. Las que siguen sin aparecer están en la hoja 'Normas faltantes'. "
