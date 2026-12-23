@@ -19,6 +19,8 @@
   12 meses de 2025). Antes decía que se pagaban los dos por separado. Es lectura de este proyecto; la DNIT no define la columna.
   La hoja de control se rehízo ítem por ítem: antes usaba filas agrupadas, que mezclaban tasas (OTROS pasa de 90,6 % a 77,8 %
   del valor importado que lo pagó, y RENTA fuera de Turismo de Compras de 4,2 % a 0,8 %).
+- **OTROS y RENTA desde 1997**: hoja nueva `OTROS_y_RENTA_por_periodo` y `regimenes_tributos/otros_por_periodo.csv`. El 0,4 % en OTROS
+  aparece recién en octubre de 2018; hasta octubre de 2023 lleva además un monto chico por despacho; antes la columna era otra cosa.
 - **Canon informático**: se agrega la escala general (Res. DNA 549/2014), que también alcanza a las exportaciones. Antes decía
   que la exportación general no pagaba.
 - **Normas nuevas** en `normas/`: Res. DNA 525/2006, 549/2014, 131/2017 y 285/2017, Leyes 90/1969 y 91/1969, y RG DNIT 30/2025.

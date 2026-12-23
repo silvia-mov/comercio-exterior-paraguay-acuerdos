@@ -8,7 +8,8 @@ cada cobro) y los 12 archivos mensuales de datos_dnit/2025 (python python/descar
 - celdas en verde: tasa leída en la norma (como en el original);
 - celdas en crema: tasa observada en lo que cobró la DNIT en 2025, sin norma leída todavía;
 - hoja Control_DNIT_2025: la tasa efectiva que se ve en los datos para cada cobro;
-- hoja OTROS_y_RENTA_2025: qué fórmula explica las columnas OTROS y RENTA.
+- hoja OTROS_y_RENTA_2025: qué fórmula explica las columnas OTROS y RENTA;
+- hoja OTROS_y_RENTA_por_periodo: lo mismo desde 1997 (otros_por_periodo.csv, de otros_por_periodo.py).
 """
 import re
 from concurrent.futures import ProcessPoolExecutor
@@ -147,7 +148,7 @@ def main():
           "autorizó USD 5 en importaciones menores (antecedente: la 549/2014 fija medio jornal y no la deroga con nombre y número; "
           "los dos montos no se suman). La Res. DGA 25/1994 decía que la exportación general no pagaba; la 549/2014, posterior, la "
           "incluye. Lo percibe el Centro de Despachantes de Aduana (CDAP). Es un monto fijo por despacho y la columna OTROS de la DNIT "
-          "crece con el valor: no parece estar en los datos (lectura de este proyecto).", relleno=VERDE)
+          "crece con el valor en 2025: no parece estar en los datos de ese año (lectura de este proyecto).", relleno=VERDE)
     poner("Impuesto selectivo al consumo (ISC) en la importación",
           nota="OJO: son las tasas MÁXIMAS de la ley. La tasa real de cada producto la fija el Decreto 3109/2019 "
                "y sus cambios (copia escaneada, falta leerla). Detalle: hoja Tasas_ISC.")
@@ -159,7 +160,8 @@ def main():
           "aparece dentro de OTROS y la columna IVA queda en 0 (lectura de este proyecto, hoja OTROS_y_RENTA_2025).")
     poner("Anticipo del IRE en la importación", nota="Texto del Decreto 3182/2019 (BACN, extracto en normas/): 0,4% sobre el valor "
           "aduanero más los tributos, sin IVA. Solo contribuyentes del IRE general. En los datos de 2025 esa fórmula coincide con la "
-          "columna OTROS y no con RENTA (hoja OTROS_y_RENTA_2025). Es lectura de este proyecto: la DNIT no define la columna.")
+          "columna OTROS y no con RENTA (hoja OTROS_y_RENTA_2025). En los datos el 0,4% aparece desde octubre de 2018, cuando lo creó el "
+          "Decreto 332/2018 (hoja OTROS_y_RENTA_por_periodo). Es lectura de este proyecto: la DNIT no define la columna.")
 
     poner("Maquila: Ley 1064/1997 (régimen anterior)", "Tributo único de 1%", "Valor agregado en territorio nacional",
           "Ley 1064/1997, art. 29", "Igual tasa que la Ley 7547/2025. Se paga como impuesto interno, no en el despacho.",
@@ -394,7 +396,7 @@ def main():
               "servicio de valoración, sin IVA. Coincide = diferencia de hasta 1 % (mínimo 50 guaraníes).",
               f"Ítems con OTROS y RENTA a la vez: {ambos:,}.".replace(",", "."),
               "La coincidencia con las fórmulas es un cálculo. Que OTROS sea el anticipo del IRE es lectura de este proyecto: la DNIT "
-              "no explica qué conceptos suma esa columna. Solo se probó 2025. En las exportaciones OTROS es otra cosa (carne y zona franca).",
+              "no explica qué conceptos suma esa columna. Otros años: hoja OTROS_y_RENTA_por_periodo. En las exportaciones OTROS es otra cosa (carne y zona franca).",
               "Fuente: DNIT, datos abiertos, Nivel Ítem 2025. Programa: regimenes_tributos/completar_cobros.py."]:
         ho.append([])
         ho.append([t])
@@ -404,6 +406,34 @@ def main():
     for w_, col in zip((14, 40, 12, 12, 16, 12, 14, 80), "ABCDEFGH"):
         ho.column_dimensions[col].width = w_
 
+    # Hoja: las mismas columnas desde 1997 (otros_por_periodo.py).
+    hp = wb.create_sheet("OTROS_y_RENTA_por_periodo")
+    hp.append(["Año", "Período", "Ítems de importación", "% de ítems con OTROS", "OTROS (millones de Gs.)", "Tasa más común de OTROS (% de la base)",
+               "% de ítems con esa tasa", "% de ítems que coincide con 0,4 %", "% de despachos que llega a 0,4 %",
+               "Excedente mediano por despacho sobre 0,4 % (Gs.)", "% de ítems con RENTA", "RENTA (millones de Gs.)",
+               "Tasa más común de RENTA (% de la base)", "% de ítems con esa tasa"])
+    serie = pd.read_csv(CARPETA / "otros_por_periodo.csv", encoding="utf-8-sig")
+    for f in serie.astype(object).where(serie.notna(), None).values.tolist():
+        hp.append(f)
+    for t in ["Importaciones definitivas, un ítem por fila. Base: valor imponible + arancel + ISC + servicio de valoración, sin IVA. Tasas "
+              "redondeadas a dos decimales. Coincide = diferencia de hasta 1 % (mínimo 50 guaraníes). El excedente se calcula solo si más "
+              "de la mitad de los despachos llega al 0,4 %; hasta 1999 varios llegan por montos fijos en despachos chicos, no por esa tasa.",
+              "El 0,4 % aparece en octubre de 2018, cuando lo creó el Decreto 332/2018 (leído en un sitio privado; falta la copia oficial); "
+              "lo mantuvo el Decreto 3182/2019, art. 87. Antes OTROS es otra cosa: no identificamos qué cobro.",
+              "De octubre de 2018 a octubre de 2023 hay además un monto chico por despacho. Desaparece en noviembre de 2023, cuando dejó de "
+              "exigirse la legalización consular de los documentos de carga (Ley 7196/2023). No encontramos una norma que los vincule.",
+              "Noviembre de 2022: la DNIT publicó el arancel en 0 y quedó sumado en OTROS (python/arancel_nov_2022.py).",
+              "Los porcentajes son un cálculo; decir qué cobro es cada uno es lectura de este proyecto. La DNIT no define estas columnas.",
+              "Fuente: DNIT, datos abiertos, Nivel Ítem, enero de 1997 a noviembre de 2026. Programa: regimenes_tributos/otros_por_periodo.py."]:
+        hp.append([])
+        hp.append([t])
+    for c in hp[1]:
+        c.font = Font(name="Arial", size=10, bold=True)
+        c.alignment = Alignment(wrap_text=True, vertical="top")
+    for w_, col in zip((8, 24) + (15,) * 12, "ABCDEFGHIJKLMN"):
+        hp.column_dimensions[col].width = w_
+    hp.freeze_panes = "C2"
+
     # Leeme: colores, avisos y normas que faltan.
     le = wb["Leeme"]
     for t in ["", "Agregado en el repositorio (20/11/2026)",
@@ -411,6 +441,7 @@ def main():
               "Ley 6380/2019, art. 153, num. 5: deroga todas las exoneraciones de impuestos salvo las de su lista (leído con OCR). Leídas en el texto el 20/11/2026: Leyes 808/1996, 302/1993, 4601/2012, 5542/2015 (BACN), 1064/1997, 110/1992, 523/1995, Decretos 11.771/2000 y 11.525/2007 Res. CIEFA 3/2021 y Leyes 4838/2012, 6925/2022, 4427/2012, 1295/1998, 3180/2007, 5501/2015, 921/1996, 7577/2025, 7467/2025, 5372/2014, 285/1993, 5819, 6178 y 6524/2020; tasa de valoración en el Código Aduanero.",
               "Hoja Control_DNIT_2025: la tasa que se ve en los datos para cada cobro, comparada con la norma.",
               "Hoja OTROS_y_RENTA_2025 (23/12/2026): qué fórmula explica las columnas OTROS y RENTA de la DNIT.",
+              "Hoja OTROS_y_RENTA_por_periodo (23/12/2026): las mismas columnas desde 1997.",
               "Las tasas del ISC de cada producto están en la hoja ISC_Decreto_3109 (texto de 2019 del decreto).",
               "El tributo único de maquila (1%) se paga como impuesto interno: no figura en los despachos.",
               "El Código Aduanero (Ley 2422/2004) ya está en la carpeta normas del repositorio."]:
@@ -426,7 +457,7 @@ def main():
                                color=letra.color, underline=letra.u)
             if isinstance(celda_.value, str) and not celda_.value.startswith("="):
                 celda_.value = re.sub(r"(\d)%(?![0-9A-Za-z])", r"\1 %", celda_.value)
-    for nombre in ("ISC_Decreto_3109", "Control_DNIT_2025", "OTROS_y_RENTA_2025"):
+    for nombre in ("ISC_Decreto_3109", "Control_DNIT_2025", "OTROS_y_RENTA_2025", "OTROS_y_RENTA_por_periodo"):
         for c in wb[nombre][1]:
             c.fill = VERDE
     wb.save(CARPETA / "Cobros_y_regimenes_especiales.xlsx")

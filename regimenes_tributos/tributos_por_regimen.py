@@ -153,7 +153,8 @@ def excel(anio):
         "se cobran también en algunos regímenes suspensivos.",
         "La DNIT no define la columna 'Otros'. En las importaciones de 2025 coincide con el anticipo de renta de 0,4 % (Decreto "
         "3182/2019, art. 87) y 'Anticipo de renta' coincide con el 1 % de Turismo de Compras (Decreto 2063/2024). Es lectura de este "
-        "proyecto: ver la hoja OTROS_y_RENTA_2025 de Cobros_y_regimenes_especiales.xlsx.",
+        "proyecto: ver las hojas OTROS_y_RENTA_2025 y OTROS_y_RENTA_por_periodo de Cobros_y_regimenes_especiales.xlsx. El 0,4 % aparece "
+        "recién en octubre de 2018; antes la columna 'Otros' era otra cosa.",
         "La tasa promedio de arancel o IVA es menor que la tasa legal porque incluye bienes con 0 %, "
         "exoneraciones (Ley 7548/25 art. 4, ex Ley 60/90) y bienes con IVA del 5 %.",
         "Norma con asterisco (*): no se leyó para armar esta tabla. Las que siguen sin aparecer están en la hoja 'Normas faltantes'. "

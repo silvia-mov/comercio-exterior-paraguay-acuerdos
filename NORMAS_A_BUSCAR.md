@@ -15,7 +15,7 @@ anteriores a 2023. El histórico de la ex DNA (digesto.aduana.gov.py) no respond
 
 | Prioridad | Norma | Para qué | Destinaciones | Dónde se buscó |
 |---|---|---|---|---|
-| 1 | Qué conceptos suma la DNIT en OTROS y en RENTA | Confirmar lo que muestran los datos de 2025: OTROS coincide con el anticipo del IRE de 0,4 % y RENTA con el 1 % de Turismo de Compras | IC04, IC09, IM04, IM05, IC20 y demás importaciones | Consulta a la DNIT (pedido de información pública) |
+| 1 | Qué conceptos suma la DNIT en OTROS y en RENTA | Confirmar lo que muestran los datos: OTROS coincide con el anticipo de 0,4 % desde octubre de 2018 (Decreto 332/2018, falta la copia oficial) y RENTA con el 1 % de Turismo de Compras desde septiembre de 2024; antes de octubre de 2018 no sabemos qué cobro es OTROS | IC04, IC09, IM04, IM05, IC20 y demás importaciones | Consulta a la DNIT (pedido de información pública) |
 | 2 | RG DNIT 14/2024 (aprovisionamiento a bordo) | Procedimiento. El Decreto 1952/2024 y el Instructivo GGA 06/2024 ya están en normas/ | AB01, AFC1, DAAB, DAAR, ICAB | No se encontró en el portal de la DNIT ni en la web abierta; pedido de información pública o Gaceta Oficial |
 | 2 | Resolución DNA 515/2015 (remesa expresa) | La página de la DNIT la menciona como adecuación del tratamiento tributario; posible cambio posterior a la Res. DNA 448/2014 | IRE1, IRE2, IRE3, IRE4 | Buscador de la DNIT; falta leerla |
 | 3 | Resolución MH 1119/1998 (monto del canon informático) | Antecedente. La escala actual es la de la Res. DNA 549/2014, que la cita | Importaciones y exportaciones | No se encontró en la DNIT ni en la web abierta; pedido de información pública o Gaceta Oficial |
