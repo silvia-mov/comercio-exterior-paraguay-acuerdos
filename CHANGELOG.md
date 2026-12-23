@@ -8,9 +8,10 @@
   ahorro estimado por los acuerdos, de USD 314 a 349 millones; importaciones con ventaja potencial, de 20,4% a 20,5%.
   En los Excel de 2022 (con tablas dinámicas y completo de importaciones) se agrega la columna ARANCEL_NOV_2022_ESTIMADO_GS y se
   corrige el motivo del arancel en las filas que figuraban sin pago (`python/dnit_raw_por_anio.py`). El dato de la DNIT queda igual.
-- **Excel de 2025** (con tablas dinámicas y completo de importaciones): el motivo del arancel y el tipo de IVA se clasifican ítem por ítem antes de
-  sumar. Antes cada fila juntaba varios ítems y quedaba con una sola etiqueta. "Pagó arancel" pasa de USD 7.394 a 7.090 millones y "Sin IVA"
-  de 2.595 a 3.245 (valor imponible). Los totales, los países, los productos y los acuerdos no cambian. Faltan los demás años.
+- **Excel de 2004 a 2026** (con tablas dinámicas y completos de importaciones): el motivo del arancel y el tipo de IVA se clasifican ítem por ítem
+  antes de sumar. Antes cada fila juntaba varios ítems y quedaba con una sola etiqueta. En 2025, "Pagó arancel" pasa de USD 7.394 a 7.090 millones
+  y "Sin IVA" de 2.595 a 3.245 (valor imponible). Los totales, los países, los productos y los acuerdos no cambian en ningún año.
+  En las Notas, el ejemplo de los celulares de 2023 queda en valor CIF (3.095 y 1.722): algunos Excel daban el FOB (3.034 y 1.687).
 - **Turismo de Compras**: la serie 2011 a 2026 se cuenta ítem por ítem y en FOB. Antes usaba filas agrupadas, que juntaban compras con y sin IVA reducido,
   y valores CIF. En 2025 pasa de USD 3.603 a 3.167 millones (BCP: 3.154) y de 20,0% a 18,9% de lo importado. Los celulares de 2025 con IVA reducido
   pasan de 98% a 76%. Cambian los nombres de las columnas del CSV (`python/turismo_compras_serie.py`).
