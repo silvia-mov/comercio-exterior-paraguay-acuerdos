@@ -14,7 +14,7 @@ normas de 2023 en adelante), histórico de la ex DNA (digesto.aduana.gov.py, ca�
 |---|---|---|
 | 1 | ~~Ley 2422/2004, Código Aduanero~~ **Encontrada** en el digesto aduanero de la DNIT ([PDF](https://www.dnit.gov.py/documents/44828/0/1517412693.pdf/c817f24a-046b-8282-7b24-9ba74d935396)); falta una versión con las modificaciones posteriores | Base de todos los regímenes y de qué paga cada uno |
 | 2 | Decreto 4672/2005 (reglamento del Código Aduanero), texto completo. Sus modificaciones (Dec. 859, 1952/2024 y 3465) ya están en el digesto de la DNIT | Detalle de cada régimen |
-| 3 | Ley y decreto del **Régimen de Turismo** + resolución de la DNIT que dice cómo se declara | Pedido del jefe: identificarlo en los datos |
+| 3 | Ley y decreto del **Régimen de Turismo** + resolución de la DNIT que dice cómo se declara | Identificarlo en los datos |
 | 4 | Ley o decreto de incentivo a **vehículos eléctricos e híbridos** | Explica casi todo el arancel 0 "sin identificar" (autos 8703, motos 8711.60) |
 | 5 | ~~Norma del Servicio de Valoración Aduanera (0,5 %)~~ **Resuelto:** Ley 2422/04 arts. 263 y 393 inc. a) | Columna SERVICIO |
 | 6 | Qué cobros suma la DNIT en **OTROS** (≈ 0,4 % en importaciones). Revisar también la Ley 4033/2010 del Arancel Consular (en parte derogada por la Ley 7196) | Columna OTROS (conviene preguntar a la DNIT) |
@@ -25,7 +25,7 @@ normas de 2023 en adelante), histórico de la ex DNA (digesto.aduana.gov.py, ca�
 | # | Norma | Para qué |
 |---|---|---|
 | 8 | Ley 60/1990 de inversiones y su decreto | Bienes de capital con arancel 0 fuera de las listas |
-| 9 | Leyes de exoneración de **medicamentos** y **maquinaria agrícola** que mencionó el jefe | Arancel 0 "sin acuerdo" |
+| 9 | Leyes de exoneración de **medicamentos** y **maquinaria agrícola** | Arancel 0 "sin acuerdo" |
 | 10 | Ley 523/1995 Zonas Francas y Decreto 15.554/1996 | Impuesto de zona franca 0,5 %; ZF01, ZF2I, ZF2E |
 | 11 | Ley 1295/1998 Leasing | Tributos suspendidos (IML1, IML2) |
 | 12 | Ley 608/1995 Regularización | Régimen IC03 |

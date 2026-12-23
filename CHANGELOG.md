@@ -10,6 +10,9 @@
   que los CSV; no tenían la corrección de los acuerdos que no corresponden al destino.
 - Otros seis Excel con el mismo atraso, rehechos desde su CSV: comercio por acuerdo, concentración, toneladas por año,
   utilización por año y productos a 4 y a 8 dígitos. Las columnas HHI y de cantidad de productos quedan como número.
+- Textos: "con acuerdo" es lo que declara el despacho (antes decía "usó efectivamente la preferencia"; no se
+  encontró una definición de esa columna en el portal de la DNIT). En las Notas de `DNIT_<año>.xlsx`, el país de las importaciones es el de
+  procedencia (decía origen). Los números no cambian.
 
 ## 10 de diciembre de 2026
 
@@ -41,7 +44,7 @@
   ALADICUBA pasa a "Cuba (ALADI)". Montos menores a USD 1 millón.
 - Las tablas dinámicas de los Excel se quitaron (cada usuario la arma).
 
-## Sin publicar (próxima v1.1.0)
+## v1.1.0 (3 de diciembre de 2026)
 
 - **Arancel Nacional Vigente frente al AEC** (`arancel_nacional/`): el ANV de Paraguay a octubre de
   2025 pasado de PDF a Excel, con la diferencia ANV − AEC, la explicación de cada lista, la historia

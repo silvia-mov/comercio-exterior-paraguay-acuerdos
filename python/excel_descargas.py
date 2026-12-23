@@ -98,7 +98,8 @@ def dnit(anio):
              "PESO_NETO_KG: peso neto en kilos.",
              "TIPO_ACUERDO y ACUERDO_CONSOLIDADO: preferencia arancelaria declarada en el despacho. 'OMC' y "
              "'Sin acuerdo' pagan el arancel general.",
-             "PAIS: destino (exportación) u origen (importación) según la DNIT.",
+             "PAIS: destino (exportación) o procedencia (importación), columna PAIS PROCEDENCIA/DESTINO de la DNIT. "
+             "La procedencia puede ser distinta del país de origen.",
              "Código y explicación: https://github.com/silvia-mov/comercio-exterior-paraguay-acuerdos"]
     tabla = {"hoja_datos": "Datos", "filas": ["ACUERDO_CONSOLIDADO"], "columnas": ["OPERACION"],
              "filtros": ["PAIS", "PARTIDA"], "valores": [["VALOR_USD", "suma", "Valor (USD)"]]}

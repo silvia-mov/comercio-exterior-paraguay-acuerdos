@@ -9,13 +9,13 @@
 <meta property="og:image:height" content="640">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://silvia-mov.github.io/comercio-exterior-paraguay-acuerdos/img/miniatura_index.png?v=2">
-<meta name="description" content="Cuánto exporta e importa Paraguay usando efectivamente cada acuerdo comercial (MERCOSUR, ALADI y otros). Series 2011-2026 con datos abiertos de la DNIT y certificados de origen de la VUE (MIC). Código libre en Python y R.">
+<meta name="description" content="Cuánto exporta e importa Paraguay declarando cada acuerdo comercial (MERCOSUR, ALADI y otros). Series 2011-2026 con datos abiertos de la DNIT y certificados de origen de la VUE (MIC). Código libre en Python y R.">
 <meta name="keywords" content="comercio exterior Paraguay, exportaciones Paraguay, importaciones Paraguay, acuerdos comerciales, MERCOSUR, ALADI, DNIT datos abiertos, aduana Paraguay, certificados de origen, VUE, preferencias arancelarias, FOB, CIF, NCM">
 <link rel="canonical" href="https://silvia-mov.github.io/comercio-exterior-paraguay-acuerdos/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_PY">
 <meta property="og:title" content="Comercio exterior de Paraguay por acuerdo comercial">
-<meta property="og:description" content="Exportaciones e importaciones de Paraguay que usan efectivamente un acuerdo comercial. Datos abiertos de la DNIT y de la VUE, 2011-2026, con código en Python y R.">
+<meta property="og:description" content="Exportaciones e importaciones de Paraguay que declaran un acuerdo comercial. Datos abiertos de la DNIT y de la VUE, 2011-2026, con código en Python y R.">
 <meta property="og:url" content="https://silvia-mov.github.io/comercio-exterior-paraguay-acuerdos/">
 <script type="application/ld+json">
 {
@@ -203,7 +203,7 @@ small { font-size: max(12px, .75em); }
   <div class="wrap">
     <p class="eyebrow">Datos abiertos · Paraguay · 2011–2026</p>
     <h1>Comercio exterior de Paraguay por acuerdo comercial</h1>
-    <p class="lead">¿Cuánto exporta e importa Paraguay <strong>usando efectivamente</strong> un acuerdo comercial? Series anuales calculadas con los despachos aduaneros públicos de la DNIT y comparadas con los certificados de origen de la VUE.</p>
+    <p class="lead">¿Cuánto exporta e importa Paraguay <strong>declarando</strong> un acuerdo comercial? Series anuales calculadas con los despachos aduaneros públicos de la DNIT y comparadas con los certificados de origen de la VUE.</p>
     <p class="note" style="margin-top:-8px">Última actualización: 20 de noviembre de 2026 · <a href="https://github.com/silvia-mov/comercio-exterior-paraguay-acuerdos/blob/main/CHANGELOG.md">Qué cambió</a>.</p>
     <div class="btns">
       <a class="btn primary" href="https://github.com/silvia-mov/comercio-exterior-paraguay-acuerdos">Ver el código en GitHub</a>
@@ -245,7 +245,7 @@ small { font-size: max(12px, .75em); }
 
   <section id="resultados">
     <h2>Más de la mitad de lo exportado ya usa un acuerdo comercial</h2>
-    <p>La <strong>participación del comercio con acuerdo</strong> es la parte de lo exportado que usó efectivamente una preferencia de un acuerdo comercial (MERCOSUR, acuerdos del MERCOSUR con terceros países y acuerdos ALADI). Se calcula con los despachos de la DNIT: valor FOB de las exportaciones de origen paraguayo, con y sin acuerdo. En esta página la llamamos también "utilización", pero no es la <em>tasa de utilización de preferencias</em> de los estudios académicos, que divide solo por lo que podría usar una preferencia (los productos con rebaja en el acuerdo). Para calcularla haría falta el arancel de cada país comprador, producto por producto, que no está en estos datos.</p>
+    <p>La <strong>participación del comercio con acuerdo</strong> es la parte de lo exportado cuyo despacho declara un acuerdo comercial (MERCOSUR, acuerdos del MERCOSUR con terceros países y acuerdos ALADI). Se calcula con los despachos de la DNIT: valor FOB de las exportaciones de origen paraguayo, con y sin acuerdo. En esta página la llamamos también "utilización", pero no es la <em>tasa de utilización de preferencias</em> de los estudios académicos, que divide solo por lo que podría usar una preferencia (los productos con rebaja en el acuerdo). Para calcularla haría falta el arancel de cada país comprador, producto por producto, que no está en estos datos.</p>
 
     <div class="kpis">
       <div class="kpi"><div class="v">39,3%</div><div class="l">Exportado con acuerdo en 2011</div></div>
@@ -465,7 +465,7 @@ python python/procesar_despachos.py --anios 2021</code></pre>
   <section id="preguntas">
     <h2>Preguntas frecuentes</h2>
     <details><summary>¿Por qué la VUE no coincide con las exportaciones con acuerdo?</summary><p>Porque la VUE registra todos los certificados de origen emitidos, también los de envíos que no usan una preferencia. Además, la VUE usa el país de destino final y la DNIT el país declarado en el despacho, y la fecha de la VUE es la de emisión del certificado, no la de cancelación del despacho.</p></details>
-    <details><summary>¿Qué es la "utilización" de los acuerdos en esta página?</summary><p>Es la participación del comercio con acuerdo: la parte de lo exportado que usó efectivamente una preferencia arancelaria. No es la tasa de utilización de preferencias de los estudios académicos, que divide solo por el comercio que podría usar una preferencia; para eso haría falta el arancel de cada país comprador, producto por producto. Una tasa baja con un socio con el que hay acuerdo puede indicar que los productos no tienen preferencia, que el arancel ya es cero para todos o que cumplir las reglas de origen no conviene.</p></details>
+    <details><summary>¿Qué es la "utilización" de los acuerdos en esta página?</summary><p>Es la participación del comercio con acuerdo: la parte de lo exportado cuyo despacho declara un acuerdo comercial. La preferencia la aplica la aduana del país de destino, y ese dato no está en la DNIT. No es la tasa de utilización de preferencias de los estudios académicos, que divide solo por el comercio que podría usar una preferencia; para eso haría falta el arancel de cada país comprador, producto por producto. Una tasa baja con un socio con el que hay acuerdo puede indicar que los productos no tienen preferencia, que el arancel ya es cero para todos o que cumplir las reglas de origen no conviene.</p></details>
     <details><summary>¿Qué diferencia hay entre "OMC" y "sin acuerdo"?</summary><p>En la práctica, ninguna: en los dos casos se paga el arancel general, sin rebaja. <strong>Sin acuerdo</strong> quiere decir que el despacho no pidió ninguna preferencia; es lo normal cuando no hay acuerdo con ese país, o cuando lo hay pero no se usó. <strong>OMC</strong> quiere decir que se invocó el trato que Paraguay da a todos los miembros de la Organización Mundial del Comercio (el "trato de nación más favorecida"), que no es una rebaja: es el mismo arancel general que paga cualquiera. Por eso en esta página los dos cuentan como "sin acuerdo". La DNIT tiene un código aparte para "OMC" y no publica la regla de cuándo se usa; pesa menos del 1% de las importaciones y casi nada en las exportaciones. Hay una tercera etiqueta, "sin dato de acuerdo", cuando el despacho no informa nada en ese campo; son montos mínimos: nunca llega al 0,04% de lo exportado o de lo importado en un año (el máximo es 0,035% de las importaciones de 2026, enero a septiembre).</p></details>
     <details id="acuerdos-dnit"><summary>¿Están todos los acuerdos de Paraguay en los datos de la DNIT?</summary>
       <p>No todos. <strong>Sí aparecen</strong>: el MERCOSUR, los acuerdos bilaterales con Argentina y Brasil, los acuerdos del MERCOSUR con Chile, Bolivia, Perú, la Comunidad Andina, Colombia, Cuba, Israel, Egipto, la SACU y la Unión Europea (desde 2026), el acuerdo con México y la Preferencia Arancelaria Regional de ALADI.</p>

@@ -46,8 +46,10 @@ nombre único (`ACUERDO_CONSOLIDADO`) y a un **tipo**:
 | `PREFERENCIAL` | Acuerdos del MERCOSUR con terceros (Chile, Bolivia, Perú, Colombia, Israel, Egipto, etc.) y acuerdos ALADI (bilaterales AAP.CE 13 y 74, AAP.R 38, Preferencia Arancelaria Regional). | Sí |
 | `SIN_ACUERDO` | Sin preferencia: se pagó el arancel general (NMF / OMC). | No |
 
-**"Con acuerdo" significa que el despacho efectivamente usó la preferencia**, no solo que el
-país socio tiene un acuerdo con Paraguay. Por ejemplo, una venta a Chile declarada `SIN ACUERDO`
+**"Con acuerdo" significa que el despacho declara un acuerdo preferencial** en la columna `ACUERDO` de la
+DNIT, no solo que el país socio tiene un acuerdo con Paraguay. No se encontró una definición de esa columna en
+el portal de datos abiertos (el diccionario solo da su nombre y tipo). En exportaciones, la preferencia la aplica la aduana del país de destino, y ese dato
+no está aquí. Por ejemplo, una venta a Chile declarada `SIN ACUERDO`
 (porque el exportador no presentó el certificado de origen) cuenta como *sin acuerdo*.
 
 ### "OMC", "Sin acuerdo" y "Sin dato de acuerdo"

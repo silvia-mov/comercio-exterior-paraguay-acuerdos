@@ -2,7 +2,7 @@
 
 # Comercio exterior de Paraguay por acuerdo comercial
 
-**¿Cuánto exporta e importa Paraguay usando efectivamente cada acuerdo comercial?**<br>
+**¿Cuánto exporta e importa Paraguay declarando cada acuerdo comercial?**<br>
 Con datos abiertos de la DNIT (aduanas), la VUE (MIC), el BCP y UN Comtrade, 2011–2026.<br>
 Por país, por producto y por acuerdo, con una [página web](https://silvia-mov.github.io/comercio-exterior-paraguay-acuerdos/) con buscadores en lenguaje simple.
 
@@ -30,7 +30,7 @@ Por país, por producto y por acuerdo, con una [página web](https://silvia-mov.
   <img alt="Tasa de utilización por país socio, 2011-2026" src="docs/img/utilizacion_socios_light.png">
 </picture>
 
-La **tasa de utilización** es la parte de lo exportado que usó efectivamente una preferencia de un
+La **tasa de utilización** es la parte de lo exportado cuyo despacho declara una preferencia de un
 acuerdo comercial: pasó de **40 % en 2011 a 56–65 % desde 2016**. Se calcula con los despachos de
 la DNIT (numerador y denominador de la misma fuente). 2026: enero a septiembre.
 
@@ -118,7 +118,7 @@ Se generan con `python docs/figuras.py` a partir de `salidas/por_acuerdo/` (un r
 ## Para qué sirve
 
 Para medir, con **datos abiertos y métodos públicos**, cuánto exporta e importa Paraguay
-**usando efectivamente cada acuerdo comercial**, y compararlo con el comercio sin preferencia.
+**declarando cada acuerdo comercial**, y compararlo con el comercio sin preferencia.
 
 - **Abierto**: usa solo los datos públicos de la DNIT; cualquiera puede repetir los cálculos.
 - **Transparente**: cada decisión (qué regímenes se cuentan, cómo se agrupan los acuerdos, qué
