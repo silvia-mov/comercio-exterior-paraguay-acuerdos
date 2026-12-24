@@ -36,6 +36,7 @@ NOMBRES_CORTOS = {
     "ALADI Bilateral Argentina (AAP.CE 13)": "Argentina (AAP.CE 13)",
     "ALADI Bilateral Brasil (AAP.CE 74)": "Brasil (AAP.CE 74)",
     "ALADI Bilateral México (AAP.R 38)": "México (AAP.R 38)",
+    "Acuerdo que no corresponde al destino": "No corresponde al destino",
     "ALADI Preferencia Arancelaria Regional (PAR 4)": "ALADI PAR 4",
 }
 

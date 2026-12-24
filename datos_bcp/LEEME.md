@@ -2,7 +2,7 @@
 
 Reportes del **Sistema Informático de Comercio Exterior (SICEX)** del Banco Central del Paraguay
 (<https://apps.bcp.gov.py:8444/>), de acceso público y gratuito. Una carpeta por año con el
-reporte tal como lo exporta el SICEX.
+reporte tal como lo exporta el SICEX. El año 2026 sale de otra publicación del BCP, la Serie detallada (ver abajo).
 
 **Fuente: Banco Central del Paraguay (BCP), SICEX.** Este repositorio no está asociado al BCP ni
 cuenta con su participación o apoyo.
@@ -37,7 +37,21 @@ total general.
 | `2023/BCP_DATOS_MENSUALES_2023_A_8D.csv` | Exportaciones 2023, enero a diciembre | noviembre de 2026 |
 | `2024/BCP_DATOS_MENSUALES_2024_A_8D.csv` | Exportaciones 2024, enero a diciembre | noviembre de 2026 |
 | `2025/BCP_DATOS_MENSUALES_2025_A_8D.csv` | Exportaciones 2025, enero a diciembre | noviembre de 2026 |
-| `2026/BCP_DATOS_MENSUALES_2026_A_8D.csv` | Exportaciones 2026, enero a diciembre | noviembre de 2026 |
+| `2026/BCP_DATOS_MENSUALES_2026_A_8D.csv` | Exportaciones 2026, enero a noviembre (Serie detallada) | diciembre de 2026 |
+
+## 2026: Serie detallada
+
+El archivo de 2026 se arma con el Excel "Exp. Partida País, Ene-Nov 2026" que el BCP publica en
+<https://www.bcp.gov.py/serie-detallada1>. `python/bcp_serie_detallada.py` lo pasa al formato del SICEX:
+
+- El Excel trae el código nacional de 11 dígitos: se suman los que comparten los mismos 8 dígitos y el mismo país.
+- Debajo del cuadro principal, el Excel repite la electricidad en un segundo cuadro. No se suma, porque ya está
+  en el primero. Así cada mes da lo mismo que la fila "Total" del BCP (USD 12.347,1 millones de enero a noviembre).
+- Las descripciones son las del SICEX; en los códigos que el SICEX no traía en otros años, la del Excel.
+
+Comparado con el archivo del SICEX que había antes (enero a septiembre, bajado en noviembre), los kilos coinciden mes
+por mes y los dólares difieren 0,03% o menos, salvo septiembre (0,54%), por la electricidad, que el BCP corrigió. También cambió el
+país de destino de algunas filas. Son las correcciones que el BCP hace mientras los datos son preliminares.
 
 ## Lo que hay que saber antes de usarlos
 

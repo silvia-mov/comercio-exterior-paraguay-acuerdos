@@ -32,7 +32,7 @@ Por país, por producto y por acuerdo, con una [página web](https://silvia-mov.
 
 La **tasa de utilización** es la parte de lo exportado cuyo despacho declara una preferencia de un
 acuerdo comercial: pasó de **40% en 2011 a 56–65% desde 2016**. Se calcula con los despachos de
-la DNIT (numerador y denominador de la misma fuente). 2026: enero a septiembre.
+la DNIT (numerador y denominador de la misma fuente). 2026: enero a noviembre.
 
 ### Las cuatro fuentes coinciden
 
@@ -88,7 +88,7 @@ Los nombres cortos de los productos ("Soja en grano", "Carne bovina fresca") est
 
 En `docs/descargas/` hay un Excel por año (2011–2026) de cada fuente, en Calibri 10, con tres hojas:
 **Datos**, **Tabla dinámica** (ya armada) y **Notas**. DNIT: resumen por producto (NCM 8 dígitos),
-país y acuerdo (los despachos completos superan el millón de filas de Excel). BCP: SICEX por mes,
+país y acuerdo (los despachos completos superan el millón de filas de Excel). BCP: SICEX (2026: Serie detallada) por mes,
 producto y país. VUE: los 12 archivos mensuales unidos, sin cambiar los valores. Se rehacen con:
 
 ```bash
@@ -170,6 +170,8 @@ terceros y acuerdos ALADI. Sin electricidad (no pasa por la aduana). Detalle en 
 ├── python/leer_vue.py             # junta los archivos de la VUE en una tabla
 ├── python/cruzar_dnit_vue.py      # cruce DNIT (despachos) vs. VUE (certificados de origen)
 ├── python/leer_bcp.py             # lee los reportes del SICEX del BCP
+├── python/bcp_serie_detallada.py  # pasa el Excel de la Serie detallada del BCP al formato del SICEX (2026)
+├── python/resumen_desde_publicado.py  # arma los resúmenes de años anteriores para actualizar solo el año en curso
 ├── python/descargar_comtrade.py   # descarga UN Comtrade por API (datos de Paraguay y espejo)
 ├── python/cruzar_fuentes.py       # cruce de las cuatro fuentes y tasa de utilización
 ├── python/resumen_productos.py    # resumen por producto (NCM) de un año de despachos

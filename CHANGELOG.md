@@ -2,6 +2,14 @@
 
 ## 24 de diciembre de 2026
 
+- **2026 llega a noviembre** (antes, a septiembre) en los gráficos, la comparación entre fuentes, los Excel y el buscador. De enero a noviembre,
+  USD 6.688 millones de los 10.790 exportados declararon un acuerdo (62,0%). El dato del BCP de 2026 sale ahora de su Serie detallada
+  (https://www.bcp.gov.py/serie-detallada1), pasada al formato del SICEX con `python/bcp_serie_detallada.py`; el BCP corrigió algunos meses y
+  destinos (ver `datos_bcp/LEEME.md`). El Régimen de Turismo del BCP también llega a noviembre: USD 3.751 millones, 20,2% de lo importado.
+- **Corrección en 2026**: la cifra de enero a septiembre (61,6%) contaba como "con acuerdo" USD 13 millones declarados con un acuerdo que no corresponde al
+  destino. Con la regla que ya se usaba en los demás años era 61,5%. La tabla por socio deja de incluir países sin acuerdo (por ejemplo, India o Belice).
+- **Destinos de 2016 y 2017** en `concentracion.csv`: 142 y 144 países (decía 141 y 143), porque Sudán se contaba junto con "sin dato".
+  Los demás totales de 2011 a 2025 no cambian. `python/resumen_desde_publicado.py` permite actualizar solo el año en curso.
 - **Remesa expresa de hasta USD 100 (IRE2)**: la tabla de tributos por régimen decía "libre de tributos". Está libre solo del arancel; el IVA se paga
   desde el 14/09/2015 (Resoluciones DNA 515/2015 y 1057/2019, guardadas en `normas/`). No cambia ninguna cifra: los datos abiertos no traen
   estas operaciones.

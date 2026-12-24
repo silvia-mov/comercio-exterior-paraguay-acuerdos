@@ -108,18 +108,27 @@ def dnit(anio):
 
 
 # --- BCP: SICEX mensual a 8 dígitos ----------------------------------------------------------------
+BCP_SERIE_DETALLADA = {2026}      # años armados con python/bcp_serie_detallada.py
+
+
 def bcp(anio):
     if not (RAIZ / "datos_bcp" / str(anio)).exists():
         return None
     d = leer_bcp.leer([anio]).sort_values(["MES", "NCM", "PAIS"])
     d["ELECTRICIDAD"] = d["ELECTRICIDAD"].map({True: "SI", False: "NO"})
     meses = int(d["MES"].max())
-    notas = [f"Exportaciones de Paraguay {anio} por mes, producto y país (BCP, SICEX)",
+    if anio in BCP_SERIE_DETALLADA:
+        fuente = "Serie detallada, Exp. Partida País (https://www.bcp.gov.py/serie-detallada1)"
+        origen = ("Los códigos de 11 dígitos del BCP están sumados por NCM de 8 dígitos y país, una fila por mes (se quitan "
+                  "las filas en cero). El total es el del BCP.")
+    else:
+        fuente = "Sistema Informático de Comercio Exterior (SICEX)"
+        origen = ("Es el mismo archivo del SICEX pasado a una fila por mes, código NCM de 8 dígitos y país (sin "
+                  "cambiar los valores; se quitan las filas en cero).")
+    notas = [f"Exportaciones de Paraguay {anio} por mes, producto y país (BCP)",
              f"Meses incluidos: {meses}." + (" Año incompleto." if meses < 12 else ""),
-             "Fuente: Banco Central del Paraguay (BCP), Sistema de Información de Comercio Exterior (SICEX). "
-             "Datos preliminares durante los 2 años siguientes.",
-             "Es el mismo archivo del SICEX pasado a una fila por mes, código NCM de 8 dígitos y país (sin "
-             "cambiar los valores; se quitan las filas en cero).",
+             f"Fuente: Banco Central del Paraguay (BCP), {fuente}. Datos preliminares durante los 2 años siguientes.",
+             origen,
              "FOB_DOLAR: valor FOB en dólares. KILOS_NETOS: peso neto.",
              "ELECTRICIDAD: SI para la NCM 2716 (energía eléctrica de Itaipú y Yacyretá), que no pasa por la aduana.",
              "CODIGO_PAIS: código de país de la DNIT, para cruzar con los otros archivos.",

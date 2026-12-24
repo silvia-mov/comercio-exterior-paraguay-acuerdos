@@ -28,6 +28,10 @@ CORTO = {"MERCOSUR intrazona (ACE 18)": "MERCOSUR (ACE 18)", "ALADI Bilateral Br
          "ALADI Preferencia Arancelaria Regional (PAR 4)": "ALADI PAR 4"}
 
 
+NOMBRES_MES = ["", "enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre",
+               "noviembre"]
+
+
 def hhi(valores):
     s = valores / valores.sum()
     return float((s ** 2).sum() * 10000)
@@ -69,6 +73,8 @@ def main():
     ton.columns = ["MILES_TON_SIN_ACUERDO" if not c else "MILES_TON_CON_ACUERDO" for c in ton.columns]
     ton = ton.reset_index()
     ton["MESES"] = ton["AÑO"].map(meses)
+    incompletos = meses[meses < 12]
+    parcial = f" * {incompletos.index[0]}: enero a {NOMBRES_MES[incompletos.iloc[0]]}." if len(incompletos) else ""
     ton["USD_POR_TON_CON_ACUERDO"] = prods[prods["CON"]].groupby("AÑO")["VALOR_USD"].sum().values / (ton["MILES_TON_CON_ACUERDO"] * 1000)
     ton.round(2).to_csv(DATOS / "toneladas_por_anio.csv", index=False, encoding="utf-8-sig")
 
@@ -120,7 +126,7 @@ def main():
         titulo(fig, t, f"Cada vez más productos usan un acuerdo: {int(c0['PRODUCTOS_CON_ACUERDO'])} en {int(c0['AÑO'])}, "
                f"{int(u['PRODUCTOS_CON_ACUERDO'])} en {int(u['AÑO'])}",
                "Cantidad de productos (partidas de 4 dígitos de la NCM) exportados por Paraguay, en total y con al menos un envío "
-               "con acuerdo. Despachos de la DNIT. * 2026: enero a septiembre.")
+               "con acuerdo. Despachos de la DNIT." + parcial)
         leyenda(fig, t, 0.08, 0.77, [("Productos exportados", t["menta"], "●"), ("Productos exportados con acuerdo", t["verde2"], "●")])
         guardar(fig, "diversificacion", modo)
 
@@ -137,7 +143,7 @@ def main():
         titulo(fig, t, f"En toneladas, el {coma(pc(tc.iloc[-1]), 0)}% de lo exportado en {int(tc.iloc[-1]['AÑO'])} usó un acuerdo "
                f"(en {int(tc.iloc[0]['AÑO'])}, el {coma(pc(tc.iloc[0]), 0)}%)",
                "Exportaciones de Paraguay en miles de toneladas (peso neto), con y sin acuerdo. Despachos de la DNIT. "
-               "Separa la cantidad del precio: un año con soja cara sube los dólares, no las toneladas. * 2026: enero a septiembre.")
+               "Separa la cantidad del precio: un año con soja cara sube los dólares, no las toneladas." + parcial)
         leyenda(fig, t, 0.08, 0.77, [("Con acuerdo", t["verde"], "■"), ("Sin acuerdo", t["rosa_claro"], "■")])
         guardar(fig, "toneladas", modo)
     print(conc[["AÑO", "HHI_PRODUCTOS_CON_ACUERDO", "HHI_PRODUCTOS_SIN_ACUERDO", "TOP5_PRODUCTOS_PCT", "HHI_DESTINOS_CON_ACUERDO",

@@ -231,6 +231,7 @@ def acuerdos_ultimo_anio(anio=2025):
     d = pd.read_csv(DATOS / "comercio_por_acuerdo.csv", encoding="utf-8-sig")
     d = d[d["AÑO"] == anio].copy()
     d["con"] = d["TIPO_ACUERDO"].isin(["PREFERENCIAL", "MERCOSUR_INTRAZONA"])
+    meses = int(pd.read_csv(DATOS / "utilizacion_por_anio.csv", encoding="utf-8-sig").set_index("AÑO")["MESES"][anio])
     pct = {op: 100 * d.loc[(d["OPERACION"] == op) & d["con"], "VALOR_USD"].sum() / d.loc[d["OPERACION"] == op, "VALOR_USD"].sum()
            for op in ("EXPORTACION", "IMPORTACION")}
     d["Acuerdo"] = d["ACUERDO_CONSOLIDADO"].replace(NOMBRES_CORTOS)
@@ -246,7 +247,7 @@ def acuerdos_ultimo_anio(anio=2025):
                    f"En {anio}, el {pct['EXPORTACION']:.0f}% de lo exportado y el {pct['IMPORTACION']:.0f}% de lo importado usaron un acuerdo comercial",
                    w, {"intro": f"Comercio de Paraguay según el acuerdo declarado en el despacho, {anio}. Millones de USD. Se puede ordenar "
                                 "cada columna y buscar un acuerdo. Solo acuerdos con al menos USD 1 millón en alguna de las dos columnas."
-                                + (" 2026: enero a septiembre." if anio == 2026 else ""),
+                                + (f" {anio}: enero a {MES[meses]}." if meses < 12 else ""),
                        "number-format": "0,0.[0]"},
                    {"columns": {"Exportado (FOB)": {**col, "barColor": VERDE}, "Importado (CIF)": {**col, "barColor": VERDE2},
                                 "Tipo": {"alignment": "left"}},

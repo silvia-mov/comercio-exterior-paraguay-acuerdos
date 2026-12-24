@@ -39,7 +39,7 @@ def main():
         "El año en curso tiene solo los meses indicados en MESES (los mismos en todas las fuentes).",
         "DNIT: regímenes definitivos, origen paraguayo, destino declarado en el despacho.",
         "VUE: certificados de origen (todos, con y sin preferencia), destino final.",
-        "BCP: estadística oficial (SICEX), todos los regímenes, destino final; incluye electricidad (NCM 2716).",
+        "BCP: estadística oficial (SICEX; 2026, Serie detallada: https://www.bcp.gov.py/serie-detallada1), todos los regímenes, destino final; incluye electricidad (NCM 2716).",
         "Por acuerdo: exportaciones (FOB) e importaciones (CIF) según el acuerdo declarado en el despacho (DNIT); "
         "el año en curso tiene los meses publicados por la DNIT.",
         "Espejo: lo que los demás países declaran haber importado desde Paraguay (UN Comtrade), solo total anual.",
