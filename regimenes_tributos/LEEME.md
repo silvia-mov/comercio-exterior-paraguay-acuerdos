@@ -53,7 +53,9 @@ La columna no significó lo mismo todos los años (1997 a noviembre de 2026, hoj
 | Noviembre de 2023 en adelante | 0,4%, en el 94% de los ítems al principio y más del 98% desde 2024 |
 
 El 0,4% aparece el mismo mes en que lo creó el Decreto 332/2018 (vigente desde el 1 de octubre de 2018, Gaceta Oficial
-N° 189, copia en `normas/`). El Decreto 3182/2019 lo mantuvo. El monto chico desaparece en noviembre de 2023, cuando
+N° 189, copia en `normas/`). En los datos empieza una semana después: de los ítems con IVA de 10% oficializados del 1 al 7 de octubre
+lo tienen 7 de 12.588, y desde el 8 de octubre 44.667 de 44.943. El 0,6% de RENTA termina en la misma fecha (`octubre_2018_por_dia.csv` y `.xlsx`).
+No encontramos una explicación oficial de esa semana. El Decreto 3182/2019 mantuvo el 0,4%. El monto chico desaparece en noviembre de 2023, cuando
 dejó de exigirse la legalización consular de los documentos de carga (Ley 7196/2023); podría ser ese arancel, pero no
 encontramos una norma que lo diga.
 
@@ -69,7 +71,7 @@ norma y dato es lectura de este proyecto.
 |---|---|---|
 | Mayo de 1999 a noviembre de 2005 | No encontramos la norma | 3,05% hasta mayo de 2005 y 2,03% de junio a noviembre de 2005 |
 | Diciembre de 2005 a septiembre de 2018 | Anticipo del Impuesto a la Renta de 0,6% en el Régimen de Turismo (Decreto 6406/2005, art. 3, vigente desde noviembre de 2005; lo mantuvo el Decreto 6649/2016) | 0,6%. De 2006 a septiembre de 2018, el 98,5% de los ítems con RENTA tiene también IVA reducido |
-| Octubre de 2018 a agosto de 2024 | El Decreto 332/2018, art. 9, derogó ese 0,6% desde el 1 de octubre de 2018 | Casi vacía desde noviembre de 2018. En octubre todavía hay 1.593 ítems |
+| Octubre de 2018 a agosto de 2024 | El Decreto 332/2018, art. 9, derogó ese 0,6% desde el 1 de octubre de 2018 | Casi vacía desde noviembre de 2018. En octubre, el 0,6% está solo en los despachos oficializados hasta el día 5 |
 | Septiembre de 2024 en adelante | Anticipo de 1% (Decreto 2063/2024) | 1% |
 
 **IVA reducido.** El IVA es de 10% sobre una parte de la base; esa parte cambió varias veces:
@@ -122,10 +124,26 @@ La tasa no sería mayor: sería la misma, aplicada sobre un valor más alto que 
   Los ítems de más de 1.000% son 40 en 2025.
 - De 2004 a 2006, cerca de la mitad no se explica así y abarca electrónica, máquinas y otros productos. No identificamos el motivo.
 
+**Comparación con la lista oficial (2025)**
+
+La lista vigente en los datos es la del anexo de la Resolución DNA 323/2016 (desde el 1 de julio de 2016), con los cambios de la 1474/2019.
+Se tomaron los productos que tienen un solo valor en la lista (`valores_referenciales_lista.csv`) y los 7.039 ítems de 2025 que pagaron más que la
+tasa normal en esos productos. En el 91,7% el arancel da el valor de la lista más el flete, el seguro y los ajustes del ítem, con hasta 2% de
+diferencia. Ejemplo: vestidos NCM 6204.43.00, USD 3,60 en la lista y 3,60 según el arancel. Resultado por producto en
+`valores_referenciales_2025.csv` y `.xlsx`, programa `valores_referenciales.py`.
+
+No coinciden los demás artículos confeccionados (NCM 6307.90.90, 208 ítems) ni los suéteres de otras materias textiles (NCM 6110.90.00, 50 ítems);
+no sabemos por qué. No se compararon los productos con varios valores (por ejemplo, adultos y niños) ni los abrigos de las partidas 62.01 y 62.02,
+que cambiaron de código.
+
+La Resolución DNA 722/2009, del 12 de noviembre de 2009, fijó otra lista para prendas de cualquier origen por 90 días, el mismo mes en que
+aumentan los casos en los datos. Las resoluciones están en `normas/`.
+
 **Por verificar**
 
-- La lista de valores por producto: no encontramos el anexo de ninguna resolución, así que no pudimos comparar valor por valor.
-- Si DERECHO incluye garantías que después se devuelven. Los datos no lo dicen.
+- Si DERECHO incluye garantías que después se devuelven. Los datos no lo dicen. Según la Resolución 323/2016 (arts. 3 y 4), quien no está de acuerdo
+  con el valor deja una garantía en efectivo por la diferencia y tiene 30 días para justificar el precio.
+- Las listas anteriores: el anexo de la SET 578/2005 y las Resoluciones DNA 521/2009, 526/2009, 89/2010, 96/2015 y 151/2015.
 
 ## Cobros y regímenes especiales (por ley)
 

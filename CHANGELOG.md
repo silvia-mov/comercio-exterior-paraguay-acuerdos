@@ -8,7 +8,11 @@
 - **Columnas OTROS y RENTA**: conseguida la copia oficial del Decreto 332/2018 (0,4%). El 0,6% de RENTA hasta septiembre de 2018 coincide con el
   anticipo de renta del Régimen de Turismo (Decreto 6406/2005), que ese decreto derogó. Tabla nueva, mes por mes desde 1997, con las tasas de
   RENTA y del IVA reducido (`regimenes_tributos/iva_reducido_por_mes.csv` y `.xlsx`), comparadas con cada decreto en `regimenes_tributos/LEEME.md`.
-  Once decretos guardados en `normas/`. No cambia ninguna cifra publicada.
+  Once decretos guardados en `normas/`. No cambia ninguna cifra publicada. En los datos el cambio ocurre el 8 de octubre de 2018, una semana
+  después de la vigencia del decreto (`regimenes_tributos/octubre_2018_por_dia.csv` y `.xlsx`).
+- **Valores referenciales de la aduana**: conseguidas las listas de las Resoluciones DNA 722/2009, 323/2016 y 1474/2019. En 2025, el 91,7% de los
+  7.039 ítems que pagaron más que la tasa normal coincide con el valor de la lista (`regimenes_tributos/valores_referenciales_2025.csv` y `.xlsx`).
+  Antes era una lectura sin la lista oficial. También se guardó la RG DNIT 14/2024 (aprovisionamiento a bordo).
 
 ## 23 de diciembre de 2026
 
@@ -26,7 +30,7 @@
   y valores CIF. En 2025 pasa de USD 3.603 a 3.167 millones (BCP: 3.154) y de 20,0% a 18,9% de lo importado. Los celulares de 2025 con IVA reducido
   pasan de 98% a 76%. Cambian los nombres de las columnas del CSV (`python/turismo_compras_serie.py`).
 - **Aranceles de más de 35% del valor declarado**: revisados de 1997 a noviembre de 2026 (`regimenes_tributos/arancel_alto.py`, CSV y Excel por año).
-  Casi todos son ropa, calzado y pelotas de origen asiático y coinciden con el uso de valores referenciales; falta la lista oficial de valores.
+  Casi todos son ropa, calzado y pelotas de origen asiático y coinciden con el uso de valores referenciales; la lista oficial de valores se consiguió el 24 de diciembre.
   No cambia ningún dato publicado.
 - Excel nuevo por año, 2004–2026, con tablas dinámicas ya armadas (por acuerdo, por país, a 6 y a 8 dígitos):
   `docs/descargas/compacto/`, primer botón en la página de aduana. Programas en `python/compacto/`.
