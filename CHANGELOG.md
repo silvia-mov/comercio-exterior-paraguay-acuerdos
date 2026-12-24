@@ -1,5 +1,11 @@
 # Versiones
 
+## 24 de diciembre de 2026
+
+- **Remesa expresa de hasta USD 100 (IRE2)**: la tabla de tributos por régimen decía "libre de tributos". Está libre solo del arancel; el IVA se paga
+  desde el 14/09/2015 (Resoluciones DNA 515/2015 y 1057/2019, guardadas en `normas/`). No cambia ninguna cifra: los datos abiertos no traen
+  estas operaciones.
+
 ## 23 de diciembre de 2026
 
 - **Arancel de noviembre de 2022**: el archivo de la DNIT trae la columna DERECHO en 0 en los 96.387 ítems de importación de
