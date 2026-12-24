@@ -12,7 +12,7 @@
   después de la vigencia del decreto (`regimenes_tributos/octubre_2018_por_dia.csv` y `.xlsx`).
 - **Valores referenciales de la aduana**: conseguidas las listas de las Resoluciones DNA 722/2009, 323/2016 y 1474/2019. En 2025, el 91,7% de los
   7.039 ítems que pagaron más que la tasa normal coincide con el valor de la lista (`regimenes_tributos/valores_referenciales_2025.csv` y `.xlsx`).
-  Antes era una lectura sin la lista oficial. También se guardó la RG DNIT 14/2024 (aprovisionamiento a bordo).
+  Antes era una lectura sin la lista oficial. También se guardaron la RG DNIT 14/2024 (aprovisionamiento a bordo) y la Ley 1685/2001 (vehículos, Gaceta Oficial).
 
 ## 23 de diciembre de 2026
 
