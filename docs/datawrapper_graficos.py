@@ -276,7 +276,7 @@ def turismo_compras():
                               "Total con IVA reducido": {"symbols": {"enabled": True, "on": "every", "style": "fill"}}},
                     "labeling": "right", "label-colors": True, "label-margin": 170, "y-grid-format": "0", "tooltip-number-format": "0.0",
                     "custom-range-y": [0, 30], "interpolation": "linear", "x-grid": "off", "plotHeightMode": "fixed", "plotHeightFixed": 300},
-                   (nota + " " if nota else "") + "BCP: Anexo Estadístico, Cuadro 52a; divide por la importación registrada, un total mayor que el de los despachos definitivos.")
+                   (nota + " " if nota else "") + "BCP: Anexo Estadístico, Cuadro 52a (2026: Serie detallada); divide por la importación registrada, un total mayor que el de los despachos definitivos.")
 
 
 def con_y_sin_acuerdo():
