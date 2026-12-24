@@ -52,11 +52,42 @@ La columna no significó lo mismo todos los años (1997 a noviembre de 2026, hoj
 | Noviembre de 2022 | Igual, más el arancel del mes, que la DNIT publicó en 0 en su columna (`python/arancel_nov_2022.py`) |
 | Noviembre de 2023 en adelante | 0,4%, en el 94% de los ítems al principio y más del 98% desde 2024 |
 
-El 0,4% aparece el mismo mes en que lo creó el Decreto 332/2018 (vigente desde el 1 de octubre de 2018, leído en un sitio
-privado; falta la copia oficial). El Decreto 3182/2019 lo mantuvo. El monto chico desaparece en noviembre de 2023, cuando
+El 0,4% aparece el mismo mes en que lo creó el Decreto 332/2018 (vigente desde el 1 de octubre de 2018, Gaceta Oficial
+N° 189, copia en `normas/`). El Decreto 3182/2019 lo mantuvo. El monto chico desaparece en noviembre de 2023, cuando
 dejó de exigirse la legalización consular de los documentos de carga (Ley 7196/2023); podría ser ese arancel, pero no
-encontramos una norma que lo diga. RENTA también cambió: 0,6% de 2006 a septiembre de 2018, casi vacía hasta agosto de 2024
-y 1% desde septiembre de 2024 (Turismo de Compras).
+encontramos una norma que lo diga.
+
+## Columna RENTA e IVA reducido: qué decía la norma y qué muestran los datos
+
+La tasa de los datos es la más común del período, sobre la base sin IVA (`iva_reducido_por_mes.csv` y `.xlsx`, mes por mes desde 1997,
+programa `iva_reducido_por_mes.py`). La DNIT no define la columna RENTA ni marca las compras de este régimen: la relación entre
+norma y dato es lectura de este proyecto.
+
+**RENTA**
+
+| Período | Norma | Datos |
+|---|---|---|
+| Mayo de 1999 a noviembre de 2005 | No encontramos la norma | 3,05% hasta mayo de 2005 y 2,03% de junio a noviembre de 2005 |
+| Diciembre de 2005 a septiembre de 2018 | Anticipo del Impuesto a la Renta de 0,6% en el Régimen de Turismo (Decreto 6406/2005, art. 3, vigente desde noviembre de 2005; lo mantuvo el Decreto 6649/2016) | 0,6%. De 2006 a septiembre de 2018, el 98,5% de los ítems con RENTA tiene también IVA reducido |
+| Octubre de 2018 a agosto de 2024 | El Decreto 332/2018, art. 9, derogó ese 0,6% desde el 1 de octubre de 2018 | Casi vacía desde noviembre de 2018. En octubre todavía hay 1.593 ítems |
+| Septiembre de 2024 en adelante | Anticipo de 1% (Decreto 2063/2024) | 1% |
+
+**IVA reducido.** El IVA es de 10% sobre una parte de la base; esa parte cambió varias veces:
+
+| Período | Norma | Tasa según la norma | Datos |
+|---|---|---|---|
+| Noviembre de 2005 a junio de 2019 | Decreto 6406/2005, art. 3: base de 15% | 1,5% | 1,5% |
+| Junio de 2019 a octubre de 2021 | Decreto 1931/2019, art. 15: base de 10%, prorrogada por el Decreto 3781/2020, que cita al 3107/2019, y luego hasta el 31/10/2021 (Decreto 5225/2021, citado en el 6441/2021) | 1% | 1% |
+| Noviembre de 2021 | Sin prórroga vigente: vuelve la base de 15% | 1,5% | 1,5% |
+| 9 de diciembre de 2021 a junio de 2022 | Decretos 6441/2021 y 6885/2022: base de 10% | 1% | 1% |
+| Julio a octubre de 2022 | Decreto 6885/2022, art. 4: base de 15% | 1,5% | 1,5% |
+| Noviembre de 2022 | Decreto 8048/2022: base de 10% | 1% | 1,06%, porque ese mes el arancel figura en 0 y la base queda más baja |
+| Diciembre de 2022 a abril de 2023 | Decretos 8048/2022, 8635/2022 y 8895/2023: base de 5% | 0,5% | 0,5% |
+| Mayo de 2023 a agosto de 2024 | Decreto 8895/2023, art. 2: base de 15% | 1,5% | 1,5% |
+| Septiembre de 2024 en adelante | Decreto 2063/2024, art. 7: base de 12,5% | 1,25% | 1,25% |
+
+Antes de noviembre de 2005 los datos ya muestran 1,5% (desde 1999); no leímos la norma de esos años. Los decretos están en `normas/`,
+salvo el 5225/2021 y el 4643/2020 (otra prórroga), que solo vimos citados.
 
 ## Aranceles que superan el 35% del valor declarado
 

@@ -5,6 +5,10 @@
 - **Remesa expresa de hasta USD 100 (IRE2)**: la tabla de tributos por régimen decía "libre de tributos". Está libre solo del arancel; el IVA se paga
   desde el 14/09/2015 (Resoluciones DNA 515/2015 y 1057/2019, guardadas en `normas/`). No cambia ninguna cifra: los datos abiertos no traen
   estas operaciones.
+- **Columnas OTROS y RENTA**: conseguida la copia oficial del Decreto 332/2018 (0,4%). El 0,6% de RENTA hasta septiembre de 2018 coincide con el
+  anticipo de renta del Régimen de Turismo (Decreto 6406/2005), que ese decreto derogó. Tabla nueva, mes por mes desde 1997, con las tasas de
+  RENTA y del IVA reducido (`regimenes_tributos/iva_reducido_por_mes.csv` y `.xlsx`), comparadas con cada decreto en `regimenes_tributos/LEEME.md`.
+  Once decretos guardados en `normas/`. No cambia ninguna cifra publicada.
 
 ## 23 de diciembre de 2026
 

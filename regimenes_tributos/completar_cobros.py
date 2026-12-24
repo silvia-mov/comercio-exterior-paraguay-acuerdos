@@ -418,8 +418,11 @@ def main():
     for t in ["Importaciones definitivas, un ítem por fila. Base: valor imponible + arancel + ISC + servicio de valoración, sin IVA. Tasas "
               "redondeadas a dos decimales. Coincide = diferencia de hasta 1% (mínimo 50 guaraníes). El excedente se calcula solo si más "
               "de la mitad de los despachos llega al 0,4%; hasta 1999 varios llegan por montos fijos en despachos chicos, no por esa tasa.",
-              "El 0,4% aparece en octubre de 2018, cuando lo creó el Decreto 332/2018 (leído en un sitio privado; falta la copia oficial); "
+              "El 0,4% aparece en octubre de 2018, cuando lo creó el Decreto 332/2018 (Gaceta Oficial N° 189, copia en normas/); "
               "lo mantuvo el Decreto 3182/2019, art. 87. Antes OTROS es otra cosa: no identificamos qué cobro.",
+              "RENTA: el 0,6% coincide con el anticipo de renta del Régimen de Turismo (Decreto 6406/2005, art. 3), que el Decreto 332/2018 "
+              "derogó desde el 1 de octubre de 2018; el 1% desde septiembre de 2024 es el del Decreto 2063/2024. De 2006 a septiembre de "
+              "2018, el 98,5% de los ítems con RENTA tiene también IVA reducido (iva_reducido_por_mes.csv).",
               "De octubre de 2018 a octubre de 2023 hay además un monto chico por despacho. Desaparece en noviembre de 2023, cuando dejó de "
               "exigirse la legalización consular de los documentos de carga (Ley 7196/2023). No encontramos una norma que los vincule.",
               "Noviembre de 2022: la DNIT publicó el arancel en 0 y quedó sumado en OTROS (python/arancel_nov_2022.py).",

@@ -15,7 +15,7 @@ anteriores a 2023. El histórico de la ex DNA (digesto.aduana.gov.py) no respond
 
 | Prioridad | Norma | Para qué | Destinaciones | Dónde se buscó |
 |---|---|---|---|---|
-| 1 | Qué conceptos suma la DNIT en OTROS y en RENTA | Confirmar lo que muestran los datos: OTROS coincide con el anticipo de 0,4% desde octubre de 2018 (Decreto 332/2018, falta la copia oficial) y RENTA con el 1% de Turismo de Compras desde septiembre de 2024; antes de octubre de 2018 no sabemos qué cobro es OTROS | IC04, IC09, IM04, IM05, IC20 y demás importaciones | Consulta a la DNIT (pedido de información pública) |
+| 1 | Qué conceptos suma la DNIT en OTROS y en RENTA | Confirmar lo que muestran los datos: OTROS coincide con el anticipo de 0,4% desde octubre de 2018 (Decreto 332/2018) y RENTA con los anticipos de Turismo de Compras: 0,6% hasta septiembre de 2018 (Decreto 6406/2005) y 1% desde septiembre de 2024 (Decreto 2063/2024). No sabemos qué cobro es OTROS antes de octubre de 2018 ni RENTA antes de noviembre de 2005 | IC04, IC09, IM04, IM05, IC20 y demás importaciones | Consulta a la DNIT (pedido de información pública) |
 | 1 | Valores referenciales de prendas, calzados y pelotas, con sus anexos: Resoluciones DNA 323/2016, 460/2016 y 1474/2019, la de 2009 (la OMC cita la 526/2009 y la prensa la 521/2009) y el anexo de la SET 578/2005 | Comparar los valores con los que muestran los datos y saber si DERECHO incluye garantías devueltas (`regimenes_tributos/LEEME.md`) | Importaciones de los capítulos 61 a 64 y NCM 9506.6 | El digesto de la ex DNA no respondió el 23/12/2026; el texto de la 578/2005 está en la DNIT, sin el anexo |
 | 2 | RG DNIT 14/2024 (aprovisionamiento a bordo) | Procedimiento. El Decreto 1952/2024 y el Instructivo GGA 06/2024 ya están en normas/ | AB01, AFC1, DAAB, DAAR, ICAB | No se encontró en el portal de la DNIT ni en la web abierta; pedido de información pública o Gaceta Oficial |
 | 3 | Resolución MH 1119/1998 (monto del canon informático) | Antecedente. La escala actual es la de la Res. DNA 549/2014, que la cita | Importaciones y exportaciones | No se encontró en la DNIT ni en la web abierta; pedido de información pública o Gaceta Oficial |
@@ -30,6 +30,8 @@ anteriores a 2023. El histórico de la ex DNA (digesto.aduana.gov.py) no respond
 | Ley 2422/2004, Código Aduanero | Base de todos los regímenes | `normas/` y release |
 | Decreto 4672/2005 (reglamento) y sus cambios: Decretos 1394/2014, 859/2023, 1952/2024 y 3465/2025 | Detalle de cada régimen | Release (F02 a F06) |
 | Turismo de Compras: Decretos 2063/2024, 2167/2024 y 3237/2025, y RG DNIT 26/2025 | Identificarlo en los datos | Release (F47) |
+| Régimen de Turismo anterior: Decretos 6406/2005, 6649/2016, 6827/2017 y 1931/2019, y cambios temporales del IVA: Decretos 3781/2020, 6441/2021, 6885/2022, 8048/2022, 8635/2022 y 8895/2023 | Columna RENTA hasta 2018 y tasas del IVA reducido | `normas/` |
+| Decreto 332/2018 (Gaceta Oficial N° 189): anticipo de renta de 0,4% en la importación | Columna OTROS desde octubre de 2018 | `normas/` (4 páginas de la [Gaceta](https://www.gacetaoficial.gov.py/index/getDocumento/56916)) |
 | Vehículos eléctricos: Leyes 4601/2012, 5183/2014 y 6925/2022, y Decreto 11.288/2013 | Arancel 0 en autos y motos eléctricos | Release (F26) |
 | Servicio de valoración (0,5%): Ley 2422/2004, arts. 263 y 393 inc. a) | Columna SERVICIO | `normas/` |
 | Ley 4033/2010 (Arancel Consular) y Ley 7196/2023, que deroga una parte | Columna OTROS | Release (F08 y F09) |
