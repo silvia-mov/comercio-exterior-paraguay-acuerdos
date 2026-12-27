@@ -1,5 +1,13 @@
 # Versiones
 
+## Sin publicar
+
+- **Excel anuales de la DNIT (2004–2026) con columnas limpias**, en el repositorio dnit-datos-anuales: nombres sin espacios e iguales en todos
+  los años (`FOB_USD`, `PAIS_PROC_DESTINO`, `IMPONIBLE_GS`...), país con una sola forma (código de 2 letras + nombre; la DNIT escribió algunos
+  de dos maneras, como «COLOMBIA» y «CO - COLOMBIA»), columna `NCM_8` y hoja nueva «Columnas» con el nombre original de cada una. Ningún valor
+  cambió. Programa nuevo: `python/limpiar_dnit_anual.py` (lo usa `python/dnit_raw_por_anio.py`). Los programas que leen esos Excel
+  siguen funcionando con una lectura compatible (`leer_dnit_anual`). Las cifras de la página no cambian: ya se agrupaban por código de país.
+
 ## 24 de diciembre de 2026
 
 - **2026 llega a noviembre** (antes, a septiembre) en los gráficos, la comparación entre fuentes, los Excel y el buscador. De enero a noviembre,

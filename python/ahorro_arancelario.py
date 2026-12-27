@@ -21,6 +21,41 @@ import pandas as pd
 
 import arancel_nov_2022
 
+
+# Desde el 26/12/2026 los Excel anuales de la DNIT tienen columnas limpias (PAIS_PROC_DESTINO, FOB_USD...).
+# Esta función los lee con los nombres de antes, para que este programa siga igual. El país vuelve como «CO - COLOMBIA».
+_DNIT_NUEVO = {"AÑO": "ANIO", "MEDIO TRANSPORTE": "MEDIO_TRANSPORTE", "UNIDAD MEDIDA ESTADISTICA": "UNIDAD_ESTADISTICA",
+               "CANTIDAD ESTADISTICA": "CANTIDAD_ESTADISTICA", "KILO NETO": "KILO_NETO", "FOB DOLAR": "FOB_USD",
+               "FLETE DOLAR": "FLETE_USD", "SEGURO DOLAR": "SEGURO_USD", "IMPONIBLE DOLAR": "IMPONIBLE_USD",
+               "IMPONIBLE GS": "IMPONIBLE_GS", "DERECHO": "DERECHO_GS", "ISC": "ISC_GS", "SERVICIO": "SERVICIO_GS",
+               "RENTA": "RENTA_GS", "IVA": "IVA_GS", "OTROS": "OTROS_GS", "PAIS ORIGEN": "PAIS_ORIGEN",
+               "PAIS PROCEDENCIA/DESTINO": "PAIS_PROC_DESTINO", "DESC CAPITULO": "DESC_CAPITULO",
+               "DESC PARTIDA": "DESC_PARTIDA", "DESC POSICION": "DESC_POSICION"}
+_DNIT_VIEJO = {v: k for k, v in _DNIT_NUEVO.items()}
+
+
+def leer_dnit_anual(ruta, sheet_name="Datos", usecols=None, **kw):
+    import pandas as pd
+    kw.setdefault("engine", "calamine")
+    if sheet_name is None:
+        return {k: v.rename(columns=_DNIT_VIEJO) for k, v in pd.read_excel(ruta, sheet_name=None, **kw).items()}
+    cab = pd.read_excel(ruta, sheet_name=sheet_name, nrows=0, engine=kw["engine"]).columns
+    if "PAIS_PROC_DESTINO" not in cab:          # archivo con el formato anterior
+        return pd.read_excel(ruta, sheet_name=sheet_name, usecols=usecols, **kw)
+    uc = None
+    if usecols is not None:
+        uc = []
+        for c in usecols:
+            n = _DNIT_NUEVO.get(c, c)
+            uc += [n] + (["COD_" + n] if n in ("PAIS_ORIGEN", "PAIS_PROC_DESTINO") else [])
+    kw.pop("keep_default_na", None); kw.pop("na_values", None)
+    d = pd.read_excel(ruta, sheet_name=sheet_name, usecols=uc, keep_default_na=False, na_values=[""], **kw)
+    for n in ("PAIS_ORIGEN", "PAIS_PROC_DESTINO"):
+        if n in d and "COD_" + n in d:
+            cod = d.pop("COD_" + n).fillna("").astype(str)
+            d[n] = (cod + " - " + d[n].fillna("").astype(str)).where(cod != "", d[n])
+    return d.rename(columns=_DNIT_VIEJO)
+
 RAIZ = Path(__file__).resolve().parent.parent
 MERCOSUR = {"ARGENTINA", "BRASIL", "URUGUAY"}
 AEC = pd.read_csv(RAIZ / "config" / "aec_por_anio.csv.gz", dtype={"NCM": str})
@@ -41,7 +76,7 @@ def main():
         ruta = RAIZ / "salidas" / "dnit_anual" / f"DNIT_{a}_importacion.xlsx"
         if not ruta.exists():
             continue
-        d = pd.read_excel(ruta, sheet_name="Datos", engine="calamine",
+        d = leer_dnit_anual(ruta, sheet_name="Datos", engine="calamine",
                           usecols=["SE_CUENTA", "DESTINACION", "PAIS ORIGEN", "POSICION", "ACUERDO", "MOTIVO_ARANCEL",
                                    "IMPONIBLE DOLAR", "IMPONIBLE GS", "DERECHO"])
         if a == 2022:                               # la DNIT publicó en 0 el arancel de noviembre de 2022
@@ -62,7 +97,7 @@ def main():
         g = g[g["DERECHO_USD"] > 0].reset_index().assign(AÑO=a)
         prods.append(g)
         # exportaciones al MERCOSUR
-        e = pd.read_excel(RAIZ / "salidas" / "dnit_anual" / f"DNIT_{a}_exportacion.xlsx", sheet_name="Datos", engine="calamine",
+        e = leer_dnit_anual(RAIZ / "salidas" / "dnit_anual" / f"DNIT_{a}_exportacion.xlsx", sheet_name="Datos", engine="calamine",
                           usecols=["SE_CUENTA", "PAIS ORIGEN", "PAIS PROCEDENCIA/DESTINO", "POSICION", "ACUERDO", "FOB DOLAR"])
         e = e[(e["SE_CUENTA"] == "SI") & pais(e["PAIS ORIGEN"]).eq("PARAGUAY")
               & pais(e["PAIS PROCEDENCIA/DESTINO"]).isin(MERCOSUR)].copy()

@@ -16,6 +16,7 @@ from pathlib import Path
 import pandas as pd
 
 import arancel_nov_2022 as nov
+import limpiar_dnit_anual as limpieza
 
 RAIZ = Path(__file__).resolve().parent.parent
 CLAVES = ["AÑO", "OPERACION", "DESTINACION", "REGIMEN", "ADUANA", "MEDIO TRANSPORTE", "PAIS ORIGEN",
@@ -224,17 +225,15 @@ def main():
                      nota_listas,
                      nov.NOTA if a == 2022 and op == "IMPORTACION" else "",
                      "Valores en dólares, salvo IMPONIBLE GS y los impuestos (DERECHO a OTROS), en guaraníes."]
-            with pd.ExcelWriter(salida / nombre, engine="xlsxwriter") as w:
-                b = w.book
-                b.formats[0].set_font_name("Calibri"); b.formats[0].set_font_size(10)
-                for hoja, df in (("Datos", datos), ("Descripciones", desc), ("Regímenes", reg)):
-                    df.to_excel(w, sheet_name=hoja, index=False)
-                    w.sheets[hoja].freeze_panes(1, 0)
-                    w.sheets[hoja].autofilter(0, 0, len(df), len(df.columns) - 1)
-                pd.DataFrame({"Notas": [n for n in notas if n]}).to_excel(w, sheet_name="Notas", index=False)
+            # Columnas limpias y país con una sola forma (limpiar_dnit_anual.py)
+            datos = limpieza.limpiar(datos)
+            limpieza.escribir(salida / nombre, {
+                "Datos": datos, "Columnas": limpieza.hoja_columnas(datos),
+                "Descripciones": desc.rename(columns=limpieza.RENOMBRAR), "Regímenes": reg,
+                "Notas": pd.DataFrame({"Notas": limpieza.notas_limpias([n for n in notas if n])})})
             lista.append({"archivo": str(salida / nombre), "hoja_datos": "Datos", "filas": ["ACUERDO"],
-                          "columnas": [], "filtros": ["SE_CUENTA", "PAIS PROCEDENCIA/DESTINO", "DESTINACION"],
-                          "valores": [["FOB DOLAR", "suma", "FOB (USD)"]]})
+                          "columnas": [], "filtros": ["SE_CUENTA", "PAIS_PROC_DESTINO", "DESTINACION"],
+                          "valores": [["FOB_USD", "suma", "FOB (USD)"]]})
             print(f"{nombre}: {len(datos):,} filas", flush=True)
         shutil.rmtree(carpeta, ignore_errors=True)
     # Sin tabla dinámica: cada usuario la arma si la necesita.
