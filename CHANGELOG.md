@@ -2,6 +2,8 @@
 
 ## Sin publicar
 
+- **Página de aduana**, cifras de los textos comparadas con los datos: la diferencia con el BCP en Turismo de Compras se informa desde 2011 (de 1% a 8,5%);
+  antes empezaba en 2012 (de 1% a 7,4%).
 - **Cifras de los textos de la página principal, comparadas una por una con los datos.** En "destino en la aduana y destino final" (2025), lo que la
   aduana anota hacia Argentina es USD 540 millones de harina de soja, 470 de aceite y 237 de maíz (decía 504, 437 y 218): faltaban los despachos en que la DNIT escribe
   "AR - ARGENTINA" en lugar de "ARGENTINA". Los combustibles no explican esa diferencia: son de origen extranjero y no entran en las cifras de la página.
