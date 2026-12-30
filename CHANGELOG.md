@@ -2,6 +2,8 @@
 
 ## Sin publicar
 
+- **Aclaración sobre los destinos del BCP** en "destino en la aduana y destino final": son preliminares durante dos años. Comparadas dos versiones de 2025
+  (enero y noviembre de 2026), el total sin electricidad es el mismo y Argentina baja USD 177 millones, que pasan a otros países.
 - **Página de aduana**, cifras de los textos comparadas con los datos: la diferencia con el BCP en Turismo de Compras se informa desde 2011 (de 1% a 8,5%);
   antes empezaba en 2012 (de 1% a 7,4%).
 - **Cifras de los textos de la página principal, comparadas una por una con los datos.** En "destino en la aduana y destino final" (2025), lo que la
