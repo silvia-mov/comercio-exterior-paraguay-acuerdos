@@ -1,6 +1,8 @@
 # Versiones
 
-## Sin publicar
+## v1.2.0 (30 de diciembre de 2026)
+
+Incluye también todo lo que sigue hasta el 10 de diciembre de 2026 (cambios posteriores a la v1.1.0).
 
 - **Aclaración sobre los destinos del BCP** en "destino en la aduana y destino final": son preliminares durante dos años. Comparadas dos versiones de 2025
   (enero y noviembre de 2026), el total sin electricidad es el mismo y Argentina baja USD 177 millones, que pasan a otros países.
