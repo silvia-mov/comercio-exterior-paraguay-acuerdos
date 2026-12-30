@@ -48,7 +48,7 @@ la DNIT (numerador y denominador de la misma fuente). 2026: enero a noviembre.
 | **BCP** (SICEX) | Estadística oficial: todos los regímenes, destino final, incluye electricidad | NCM 8 dígitos |
 | **Espejo** (UN Comtrade) | Lo que cada país declara haber comprado a Paraguay (CIF) | SA 6 dígitos |
 
-Sin electricidad, la DNIT queda entre el 94% y el 101% del total oficial del BCP en todos los
+Sin electricidad, la DNIT queda entre el 95% y el 101% del total oficial del BCP en todos los
 años, y el espejo entre el 94% y el 106%: los datos abiertos de aduanas sirven para medir el
 comercio. La VUE se aparta en 2022 (valores atípicos en sus archivos) y desde 2023 cubre menos.
 

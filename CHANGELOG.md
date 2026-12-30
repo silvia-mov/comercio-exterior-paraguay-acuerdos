@@ -2,6 +2,11 @@
 
 ## Sin publicar
 
+- **Cifras de los textos de la página principal, comparadas una por una con los datos.** En "destino en la aduana y destino final" (2025), lo que la
+  aduana anota hacia Argentina es USD 540 millones de harina de soja, 470 de aceite y 237 de maíz (decía 504, 437 y 218): faltaban los despachos en que la DNIT escribe
+  "AR - ARGENTINA" en lugar de "ARGENTINA". Los combustibles no explican esa diferencia: son de origen extranjero y no entran en las cifras de la página.
+  También: toneladas con acuerdo en 2011, 48% (decía 49%); DNIT frente al BCP, de 95% a 101% (decía 94%); Perú, de 18% a 41% (decía 35%). Los gráficos y los
+  archivos de datos no cambian: ya agrupaban por código de país.
 - **Excel anuales de la DNIT (2004–2026) con columnas limpias**, en el repositorio dnit-datos-anuales: nombres sin espacios e iguales en todos
   los años (`FOB_USD`, `PAIS_PROC_DESTINO`, `IMPONIBLE_GS`...), país con una sola forma (código de 2 letras + nombre; la DNIT escribió algunos
   de dos maneras, como «COLOMBIA» y «CO - COLOMBIA»), columna `NCM_8` y hoja nueva «Columnas» con el nombre original de cada una. Ningún valor
